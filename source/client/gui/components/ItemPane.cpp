@@ -4,6 +4,9 @@
 #include "client/renderer/entity/ItemRenderer.hpp"
 #include "renderer/EnableScissorTest.hpp"
 
+static const TextureAtlasSprite SPRITE_BUTTON          = TextureAtlasSprite(20, 32, 8, 8, "gui/spritesheet.png", 128, 128);
+static const TextureAtlasSprite SPRITE_BUTTON_SELECTED = TextureAtlasSprite(28, 32, 8, 8, "gui/spritesheet.png", 128, 128);
+
 ItemPane::ItemPane(ICallback& callback, Minecraft& mc, const IntRectangle& areaRect, int itemCount, int bottom, int screenHeight, bool isVertical)
     : ScrollingPane(
         (isVertical ? FLAG_NOSCROLLH : FLAG_NOSCROLLV) | FLAG_SCROLLFADE,
@@ -22,38 +25,6 @@ ItemPane::ItemPane(ICallback& callback, Minecraft& mc, const IntRectangle& areaR
     m_area.right += 4.0f;
     m_area.top = 0.0f;
     m_area.bottom = bottom;
-
-    m_sprite         = TextureAtlasSprite(20, 32, 8, 8, "gui/spritesheet.png", 128, 128);
-    m_spriteSelected = TextureAtlasSprite(28, 32, 8, 8, "gui/spritesheet.png", 128, 128);
-
-    //m_pPatchLayer = ninePatchFactory.sub_A9E38(rect1);
-    //m_pPatchLayer2 = ninePatchFactory.sub_A9E38(rect2);
-
-    /*if ((areaRect.w + 4) != m_sprite.w || m_sprite.h != 22)
-    {
-        m_pPatchLayer->m_size.x = areaRect.w + 4;
-        m_pPatchLayer->m_size.y = 22;
-
-        v23 = 0;
-        do
-        {
-            v24 = v23++;
-            m_pPatchLayer->buildQuad(v24);
-        } while (v23 != 9);
-    }
-
-    if ((areaRect.w + 4) != m_spriteSelected.w || m_spriteSelected.h != 22)
-    {
-        m_pPatchLayer2->m_size.x = areaRect.w + 4;
-        m_pPatchLayer2->m_size.y = 22;
-
-        v26 = 0;
-        do
-        {
-            v27 = v26++;
-            m_pPatchLayer2->buildQuad(v27);
-        } while (v26 != 9);
-    }*/
 }
 
 void ItemPane::_drawScrollBar(ScrollBar& scrollBar)
@@ -94,11 +65,11 @@ void ItemPane::renderBatch(std::vector<GridItem>& items, float a)
         {
             const GridItem& item = items[i];
 
-            TextureAtlasSprite* pSprite;
+            const TextureAtlasSprite* pSprite;
             if (item.isSelected)
-                pSprite = &m_spriteSelected;
+                pSprite = &SPRITE_BUTTON_SELECTED;
             else
-                pSprite = &m_sprite;
+                pSprite = &SPRITE_BUTTON;
 
             float x = Gui::FloorAlignToScreenPixel(item.screenPos.x - 1.0f);
             float y = Gui::FloorAlignToScreenPixel(item.screenPos.y);

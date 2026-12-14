@@ -17,6 +17,9 @@ InvalidLicenseScreen::InvalidLicenseScreen(int error, bool bHasQuitButton) :
 {
 	if (bHasQuitButton)
 		m_btnOk.setMessage("Quit");
+
+	// prevents a crash
+	m_bDeletePrevious = false;
 }
 
 void InvalidLicenseScreen::_buttonClicked(Button* pButton)

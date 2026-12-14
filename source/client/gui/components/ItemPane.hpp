@@ -2,15 +2,22 @@
 
 #include "client/renderer/Textures.hpp"
 #include "world/inventory/Container.hpp"
+#include "world/item/crafting/Recipe.hpp"
 #include "ScrollingPane.hpp"
 
 class CItem
 {
 public:
 	ItemStack* m_pItemStack;
+	//_DWORD dword4;
+	//_DWORD dword8;
+	Recipe* m_pRecipe;
 	std::string m_subtext;
+	std::string m_itemName2;
 	int m_unknown;
+	//_DWORD dword44;
 	int m_count;
+	//std::vector m_ingredients;
 };
 
 class ItemPane : public ScrollingPane
@@ -38,6 +45,4 @@ protected:
 	ICallback& m_callback;
 	int m_screenHeight;
 	bool m_bVertical;
-	TextureAtlasSprite m_sprite;
-	TextureAtlasSprite m_spriteSelected;
 };

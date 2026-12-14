@@ -788,6 +788,12 @@
     <ClInclude Include="$(MC_ROOT)\source\client\gui\components\THeader_Pocket.hpp">
       <Filter>Header Files\GUI\Components</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\source\client\gui\components\CraftButton_Pocket.hpp">
+      <Filter>Header Files\GUI\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\source\client\gui\screens\inventory\CraftingScreen_Pocket.hpp">
+      <Filter>Header Files\GUI\Screens</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="$(MC_ROOT)\source\client\gui\components\AvailableGamesList.cpp">
@@ -1428,6 +1434,12 @@
     </ClCompile>
     <ClCompile Include="$(MC_ROOT)\source\client\gui\IntRectangle.cpp">
       <Filter>Source Files\GUI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\source\client\gui\components\CraftButton_Pocket.cpp">
+      <Filter>Source Files\GUI\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\source\client\gui\screens\inventory\CraftingScreen_Pocket.cpp">
+      <Filter>Source Files\GUI\Screens\Inventory</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

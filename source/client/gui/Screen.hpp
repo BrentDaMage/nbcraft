@@ -135,6 +135,7 @@ public:
 	virtual void renderBackground();
 	virtual void renderDirtBackground(int vo);
 	virtual bool renderGameBehind() const { return true; }
+	virtual bool closeOnPlayerHurt() const { return false; }
 	virtual bool isPauseScreen() { return true; }
 	virtual bool isErrorScreen() { return false; }
 	virtual bool isInGameScreen() { return true; }

@@ -296,6 +296,8 @@
     <ClInclude Include="$(MC_ROOT)\source\client\gui\components\InventoryPane_Pocket.hpp" />
     <ClInclude Include="$(MC_ROOT)\source\client\gui\components\THeader_Pocket.hpp" />
     <ClInclude Include="$(MC_ROOT)\source\client\gui\screens\inventory\InventoryScreen_Pocket.hpp" />
+    <ClInclude Include="..\..\..\source\client\gui\components\CraftButton_Pocket.hpp" />
+    <ClInclude Include="..\..\..\source\client\gui\screens\inventory\CraftingScreen_Pocket.hpp" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="$(MC_ROOT)\source\client\app\App.cpp" />
@@ -510,6 +512,8 @@
     <ClCompile Include="$(MC_ROOT)\source\client\gui\components\THeader_Pocket.cpp" />
     <ClCompile Include="$(MC_ROOT)\source\client\gui\IntRectangle.cpp" />
     <ClCompile Include="$(MC_ROOT)\source\client\gui\screens\inventory\InventoryScreen_Pocket.cpp" />
+    <ClCompile Include="..\..\..\source\client\gui\components\CraftButton_Pocket.cpp" />
+    <ClCompile Include="..\..\..\source\client\gui\screens\inventory\CraftingScreen_Pocket.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Common\Common.vcxproj">

@@ -67,6 +67,7 @@ public:
     void render(float partialTicks) override;
     void onClose() override;
     void tick() override;
+    bool closeOnPlayerHurt() const override { return true; }
     bool isPauseScreen() override;
     void pointerPressed(const MenuPointer& pointer, MouseButtonType button) override;
     void pointerReleased(const MenuPointer& pointer, MouseButtonType button) override;
