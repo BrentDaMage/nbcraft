@@ -82,6 +82,7 @@ bool Screen::_replaceElement(GuiElement& element, GuiElement::ID id)
 		return false;
 
 	GuiElement*& oldElement = m_elements[id];
+	element.setId(id);
 	element.m_uiTheme = m_uiTheme;
 	element.setNavigable(oldElement->isNavigable());
 	oldElement = &element;
