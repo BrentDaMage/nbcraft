@@ -34,7 +34,7 @@ void ImageButton::_renderImage(Minecraft& mc, bool isPressed)
     if (m_image.name.empty() || !pTextureData)
         return;
 
-    Color color = isEnabled() ? 0xFFFFFFFF : 0xFF808080;
+    Color color = _getImageColor();
 
     t.begin(4);
     t.color(color);
@@ -100,6 +100,11 @@ void ImageButton::_renderMessage(Minecraft& mc, bool isPressed)
     drawCenteredString(font, message, m_xPos + (m_width / 2), m_yPos + m_image.yOffset + yOffset, color);
 }
 
+Color ImageButton::_getImageColor() const
+{
+    return isEnabled() ? 0xFFFFFFFF : 0xFF808080;
+}
+
 void ImageButton::renderBg(Minecraft* pMinecraft, const MenuPointer& pointer)
 {
 }
@@ -108,8 +113,7 @@ void ImageButton::render(Minecraft* pMinecraft, const MenuPointer& pointer)
 {
 	if (!isVisible()) return;
 
-	if (!pMinecraft->m_pScreen->doElementTabbing())
-		setSelected(isHovered(pMinecraft, pointer));
+    _applySelectFromHover(*pMinecraft, pointer);
 
 	if (m_color.a == 0.0f)
 		return;

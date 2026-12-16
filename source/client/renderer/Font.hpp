@@ -17,7 +17,7 @@
 
 class Font
 {
-protected:
+public:
 	class Materials
 	{
 	public:
@@ -56,6 +56,8 @@ private:
 	std::string m_fileName;
 	Options* m_pOptions;
 	Textures* m_pTextures;
+
+public:
 	Materials m_materials;
 };
 

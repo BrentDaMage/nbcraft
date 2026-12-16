@@ -224,12 +224,18 @@ void ScreenRenderer::blitNineSlice(Textures& textures, const std::string& sprite
 
 void ScreenRenderer::drawCenteredString(Font& font, const std::string& str, int cx, int cy, const Color& color)
 {
+    if (str.empty())
+        return;
+
     int width = font.width(str);
     font.drawShadow(str, cx - width / 2, cy, color);
 }
 
 void ScreenRenderer::drawString(Font& font, const std::string& str, int cx, int cy, const Color& color)
 {
+    if (str.empty())
+        return;
+
     font.drawShadow(str, cx, cy, color);
 }
 

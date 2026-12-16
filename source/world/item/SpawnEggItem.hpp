@@ -21,7 +21,7 @@ public:
 	SpawnEggItem(int itemID);
 
 public:
-	std::string getHovertextName(ItemStack& item) const override;
+	std::string getHovertextName(const ItemStack& item) const override;
 	Color getColor(const ItemStack* itemStack = nullptr, int layer = 0) const override;
 	bool useOn(ItemStack& itemStack, Player& player, const TilePos& pos, Facing::Name face) const override;
 

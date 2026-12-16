@@ -23,7 +23,7 @@ protected:
 	void _renderBgPocket(Minecraft*, const MenuPointer& pointer);
 	void _renderBgConsole(Minecraft*, const MenuPointer& pointer);
 	void _renderMessage(Font&);
-	void _renderMessageConsole(Font&);
+	void _renderMessageConsole(Font&, Timer&);
 
 public:
 	Button(int x, int y, int width, int height, const std::string& text);
@@ -32,6 +32,9 @@ public:
 
 public:
 	Type getType() const override { return TYPE_BUTTON; }
+
+protected:
+	virtual void _applySelectFromHover(Minecraft&, const MenuPointer& pointer);
 
 public:
 	virtual int  getYImage(bool bHovered);

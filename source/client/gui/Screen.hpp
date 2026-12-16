@@ -77,6 +77,7 @@ public:
 
 protected:
 	void _addElement(GuiElement& element, bool navigable = true);
+	bool _replaceElement(GuiElement& element, GuiElement::ID id);
 	void _selectCurrentElement();
 	void _deselectCurrentElement();
 	void _playSelectSound();
@@ -86,7 +87,7 @@ protected:
 	bool _useController() const;
 
 public:
-	void init(Minecraft*, int, int);
+	void init(Minecraft*, int width, int height);
 	void setSize(int width, int height);
 	void centerMenuPointer();
 	void onRender(float f);

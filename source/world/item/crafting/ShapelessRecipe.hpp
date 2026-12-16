@@ -10,9 +10,9 @@ public:
     ShapelessRecipe(const ItemStack& result, const std::vector<ItemStack>& ingredients);
     virtual ~ShapelessRecipe();
 
-    bool matches(Container* container) override;
-    const std::vector<ItemStack>& getIngredients() override;
-    const ItemStack& getResultItem() override;
+    bool matches(Container* container) const override;
+    const std::vector<ItemStack>& getIngredients() const override;
+    const ItemStack& getResultItem() const override;
     int size() const override;
 
 private:

@@ -1,9 +1,8 @@
 #pragma once
 
-#include "ImageButton.hpp"
+#include "Button.hpp"
 
-// @TODO: does this even really need to inherit ImageButton?
-class CraftButton_Pocket : public ImageButton
+class CraftButton_Pocket : public Button
 {
 public:
 	CraftButton_Pocket();

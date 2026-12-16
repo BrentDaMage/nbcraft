@@ -4,9 +4,12 @@
 
 #include "client/gui/Screen.hpp"
 #include "client/gui/components/CraftButton_Pocket.hpp"
+#include "client/gui/components/Button.hpp"
 #include "client/gui/components/ImageButton.hpp"
 #include "client/gui/components/ItemPane.hpp"
+#include "world/item/crafting/Recipes.hpp"
 
+// originally called CraftAutoScreen
 class CraftingScreen_Pocket : public Screen, public ItemPane::ICallback
 {
 protected:
@@ -16,13 +19,12 @@ protected:
         CategoryButton();
 
     protected:
-        void _renderBg(Minecraft*, const MenuPointer& pointer);
+        void _applySelectFromHover(Minecraft&, const MenuPointer& pointer) override;
+        Color _getImageColor() const override { return Color::WHITE; }
 
     public:
+        void renderBg(Minecraft*, const MenuPointer& pointer) override;
         bool isSecondImage(bool isPressed) const override { return false; }
-
-    public:
-        Button** m_ppActiveBtn;
     };
 
 public:
@@ -31,14 +33,20 @@ public:
 
 protected:
     void _clearCategoryItems();
-    void _onItemSelected(CItem* pCItem);
+    void _recheckRecipes();
+    void _selectCategory(int categoryId);
+    void _onItemSelected(CItem* pCItem, int categoryId);
     void _craftSelectedItem();
+    void _addItem(const Recipe& recipe, Recipes::Group_Pocket group);
 
     void _setupPositions() override;
     void _buttonClicked(Button* pButton) override;
 
 public:
     std::string getDescriptionString(const ItemStack& itemStack) const;
+
+    void render(float a) override;
+    void init() override;
 
     bool renderGameBehind() const override { return false; }
     bool closeOnPlayerHurt() const override { return true; }
@@ -48,8 +56,8 @@ public:
     std::vector<CItem*>& getItems(const ItemPane& itemPane) override;
 
 protected:
-    std::vector<CategoryButton> m_categoryButtons;
-    std::vector<CItem*> m_itemSets2;
+    std::vector<CategoryButton*> m_categoryButtons;
+    std::vector<CItem*> m_items;
     std::vector<std::vector<CItem*>> m_itemsByCategory;
     int m_categoryId;
     CItem* m_pSelectedItem;
@@ -61,5 +69,4 @@ protected:
     int m_gridHeight;
     ItemPane* m_pItemPane;
     IntRectangle m_itemPaneRect;
-    Button* m_pActiveCategoryBtn;
 };

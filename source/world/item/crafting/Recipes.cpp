@@ -15,52 +15,52 @@ void Recipes::addTools(const ItemStack& material, Item* sword, Item* pickaxe, It
                             " # ",
                             " # ", ItemStack(pickaxe))
         .add('X', material)
-        .add('#', Item::stick), GC_TOOLS, 0);
+        .add('#', Item::stick), GC_TOOLS, GP_TOOLS, 0);
 
     add(ShapedRecipeBuilder("X",
                             "#",
                             "#", ItemStack(shovel))
         .add('X', material)
-        .add('#', Item::stick), GC_TOOLS, 1);
+        .add('#', Item::stick), GC_TOOLS, GP_TOOLS, 1);
 
     add(ShapedRecipeBuilder("XX",
         "X#",
         " #", ItemStack(axe))
         .add('X', material)
-        .add('#', Item::stick), GC_TOOLS, 2);
+        .add('#', Item::stick), GC_TOOLS, GP_TOOLS, 2);
 
     add(ShapedRecipeBuilder("XX",
                             " #",
                             " #", ItemStack(hoe))
         .add('X', material)
-        .add('#', Item::stick), GC_TOOLS, 3);
+        .add('#', Item::stick), GC_TOOLS, GP_TOOLS, 3);
 
     add(ShapedRecipeBuilder("X",
         "X",
         "#", ItemStack(sword))
         .add('X', material)
-        .add('#', Item::stick), GC_TOOLS, 9);
+        .add('#', Item::stick), GC_TOOLS, GP_TOOLS, 9);
 }
 
-void Recipes::addArmor(const ItemStack& material, Item* helmet, Item* chestplate, Item* leggings, Item* boots, Group_Console group)
+void Recipes::addArmor(const ItemStack& material, Item* helmet, Item* chestplate, Item* leggings, Item* boots, Group_Console groupConsole, Group_Pocket groupPocket)
 {
     add(ShapedRecipeBuilder("XXX",
                             "X X", ItemStack(helmet))
-        .add('X', material), group, 0);
+        .add('X', material), groupConsole, groupPocket, 0);
 
     add(ShapedRecipeBuilder("X X",
                             "XXX",
                             "XXX", ItemStack(chestplate))
-        .add('X', material), group, 1);
+        .add('X', material), groupConsole, groupPocket, 1);
 
     add(ShapedRecipeBuilder("XXX",
                             "X X",
                             "X X", ItemStack(leggings))
-        .add('X', material), group, 2);
+        .add('X', material), groupConsole, groupPocket, 2);
 
     add(ShapedRecipeBuilder("X X",
                             "X X", ItemStack(boots))
-        .add('X', material), group, 3);
+        .add('X', material), groupConsole, groupPocket, 3);
 }
 
 void Recipes::addOre(const ItemStack& material, Tile* block, int unprocessGroup)
@@ -68,10 +68,10 @@ void Recipes::addOre(const ItemStack& material, Tile* block, int unprocessGroup)
     add(ShapedRecipeBuilder("XXX",
                             "XXX",
                             "XXX", ItemStack(block))
-        .add('X', material), GC_DECORATION, 2);
+        .add('X', material), GC_DECORATION, GP_DECORATION, 2);
 
     add(ShapedRecipeBuilder("X", ItemStack(material.getId(), 9, material.getAuxValue()))
-        .add('X', block), GC_DECORATION, unprocessGroup);
+        .add('X', block), GC_DECORATION, GP_DECORATION, unprocessGroup);
 }
 
 bool Recipes::IsAnyAuxValue(int itemId)
@@ -106,83 +106,83 @@ Recipes::Recipes()
 #if MC_VERSION >= MC_VER_BETA(1, 7, 0)
     add(ShapedRecipeBuilder("A ",
                             " A", ItemStack(Item::shears, 1))
-        .add('A', Item::ironIngot), GC_TOOLS, 4);
+        .add('A', Item::ironIngot), GC_TOOLS, GP_TOOLS, 4);
 #endif
 
     add(ShapedRecipeBuilder("A ",
                             " B", ItemStack(Item::flintAndSteel, 1))
         .add('A', Item::ironIngot)
-        .add('B', Item::flint), GC_TOOLS, 4);
+        .add('B', Item::flint), GC_TOOLS, GP_TOOLS, 4);
 
     add(ShapedRecipeBuilder("X#X",
                             "#X#",
                             "X#X", ItemStack(Tile::tnt, 1))
         .add('X', Item::sulphur)
-        .add('#', Tile::sand), GC_TOOLS, 5);
+        .add('#', Tile::sand), GC_TOOLS, GP_TOOLS, 5);
 
     add(ShapedRecipeBuilder("  #",
                             " #X",
                             "# X", ItemStack(Item::fishingRod, 1))
         .add('#', Item::stick)
-        .add('X', Item::string), GC_TOOLS, 6);
+        .add('X', Item::string), GC_TOOLS, GP_TOOLS, 6);
 
     add(ShapedRecipeBuilder(" #X",
                             "# X",
                             " #X", ItemStack(Item::bow))
         .add('X', Item::string)
-        .add('#', Item::stick), GC_TOOLS, 7);
+        .add('#', Item::stick), GC_TOOLS, GP_TOOLS, 7);
 
     add(ShapedRecipeBuilder("X",
                             "#",
                             "Y", ItemStack(Item::arrow, 4))
         .add('Y', Item::feather)
         .add('X', Item::flint)
-        .add('#', Item::stick), GC_TOOLS, 7);
+        .add('#', Item::stick), GC_TOOLS, GP_TOOLS, 7);
 
     add(ShapedRecipeBuilder("# #",
                             " # ", ItemStack(Item::bucket_empty, 1))
-        .add('#', Item::ironIngot), GC_TOOLS, 8);
+        .add('#', Item::ironIngot), GC_TOOLS, GP_TOOLS, 8);
 
     add(ShapedRecipeBuilder("# #",
                             " # ", ItemStack(Item::bowl, 4))
-        .add('#', Tile::wood), GC_TOOLS, 8);
+        .add('#', Tile::wood), GC_TOOLS, GP_TOOLS, 8);
 
     add(ShapedRecipeBuilder("X",
                             "#", ItemStack(Tile::torch, 4))
         .add('X', ItemStack(Item::coal, 1, 1))
-        .add('#', Item::stick), GC_TOOLS, 10);
+        .add('#', Item::stick), GC_TOOLS, GP_TOOLS, 10);
 
     add(ShapedRecipeBuilder("X",
                             "#", ItemStack(Tile::torch, 4))
         .add('X', Item::coal)
-        .add('#', Item::stick), GC_TOOLS, 10);
+        .add('#', Item::stick), GC_TOOLS, GP_TOOLS, 10);
 
     add(ShapedRecipeBuilder("##",
                             "##", ItemStack(Tile::glowstone))
-        .add('#', Item::yellowDust), GC_TOOLS, 10);
+        .add('#', Item::yellowDust), GC_TOOLS, GP_TOOLS, 10);
 
     add(ShapedRecipeBuilder("A",
         "B", ItemStack(Tile::pumpkinLantern, 1))
         .add('A', Tile::pumpkin)
-        .add('B', Tile::torch), GC_TOOLS, 10);
+        .add('B', Tile::torch), GC_TOOLS, GP_TOOLS, 10);
 
     add(ShapedRecipeBuilder(" # ",
                             "#X#",
                             " # ", ItemStack(Item::clock, 1))
         .add('#', Item::goldIngot)
-        .add('X', Item::redStone), GC_TOOLS, 11);
+        .add('X', Item::redStone), GC_TOOLS, GP_TOOLS, 11);
 
     add(ShapedRecipeBuilder(" # ",
                             "#X#",
                             " # ", ItemStack(Item::compass, 1))
         .add('#', Item::ironIngot)
-        .add('X', Item::redStone), GC_TOOLS, 11);
+        .add('X', Item::redStone), GC_TOOLS, GP_TOOLS, 11);
 
     add(ShapedRecipeBuilder("###",
                             "#X#",
                             "###", ItemStack(Item::map, 1))
         .add('#', Item::paper)
-        .add('X', Item::compass), GC_TOOLS, 11);
+        .add('X', Item::compass), GC_TOOLS, GP_TOOLS, 11);
 
     // ArmorRecipes
     addArmor(ItemStack(Item::leather),   Item::helmet_cloth,   Item::chestplate_cloth,   Item::leggings_cloth,   Item::boots_cloth);
@@ -193,98 +193,98 @@ Recipes::Recipes()
 
     // StructureRecipes
     add(ShapedRecipeBuilder("#", ItemStack(Tile::wood, 4))
-        .add('#', Tile::treeTrunk), GC_STRUCTURES, 0);
+        .add('#', Tile::treeTrunk), GC_STRUCTURES, GP_STRUCTURES, 0);
 
     add(ShapedRecipeBuilder("#",
                             "#", ItemStack(Item::stick, 4))
-        .add('#', Tile::wood), GC_STRUCTURES, 1);
+        .add('#', Tile::wood), GC_STRUCTURES, GP_STRUCTURES, 1);
 
     add(ShapedRecipeBuilder("##",
                             "##", ItemStack(Tile::sandStone))
-        .add('#', Tile::sand), GC_STRUCTURES, 2);
+        .add('#', Tile::sand), GC_STRUCTURES, GP_STRUCTURES, 2);
 
     add(ShapedRecipeBuilder("##",
                             "##", ItemStack(Tile::snow, 1))
-        .add('#', Item::snowBall), GC_STRUCTURES, 2);
+        .add('#', Item::snowBall), GC_STRUCTURES, GP_STRUCTURES, 2);
 
     add(ShapedRecipeBuilder("##",
                             "##", ItemStack(Tile::clay, 1))
-        .add('#', Item::clay), GC_STRUCTURES, 2);
+        .add('#', Item::clay), GC_STRUCTURES, GP_STRUCTURES, 2);
 
     add(ShapedRecipeBuilder("##",
                             "##", ItemStack(Tile::redBrick, 1))
-        .add('#', Item::brick), GC_STRUCTURES, 2);
+        .add('#', Item::brick), GC_STRUCTURES, GP_STRUCTURES, 2);
 
     add(ShapedRecipeBuilder("##",
                             "##", ItemStack(Tile::craftingTable))
-        .add('#', Tile::wood), GC_STRUCTURES, 3);
+        .add('#', Tile::wood), GC_STRUCTURES, GP_STRUCTURES, 3);
 
     add(ShapedRecipeBuilder("###",
                             "# #",
                             "###", ItemStack(Tile::furnace))
-        .add('#', Tile::stoneBrick), GC_STRUCTURES, 4);
+        .add('#', Tile::stoneBrick), GC_STRUCTURES, GP_STRUCTURES, 4);
 
     add(ShapedRecipeBuilder("###",
                             "# #",
                             "###", ItemStack(Tile::chest))
-        .add('#', Tile::wood), GC_STRUCTURES, 5);
+        .add('#', Tile::wood), GC_STRUCTURES, GP_STRUCTURES, 5);
 
     add(ShapedRecipeBuilder("###",
                             "XXX", ItemStack(Item::bed))
         .add('#', Tile::cloth)
-        .add('X', Tile::wood), GC_STRUCTURES, 6);
+        .add('X', Tile::wood), GC_STRUCTURES, GP_STRUCTURES, 6);
 
     add(ShapedRecipeBuilder("###",
                             "###", ItemStack(Tile::fence, 2))
-        .add('#', Item::stick), GC_STRUCTURES, 7);
+        .add('#', Item::stick), GC_STRUCTURES, GP_STRUCTURES, 7);
 
 #if MC_VERSION >= MC_VER_BETA(1, 8, 0)
     add(ShapedRecipeBuilder("#W#",
         "#W#", ItemStack(Tile::fenceGate, 1))
         .add('#', Item::stick)
-        .add('W', Tile::wood), GC_STRUCTURES, 7);
+        .add('W', Tile::wood), GC_STRUCTURES, GP_STRUCTURES, 7);
 #endif
 
     add(ShapedRecipeBuilder("# #",
         "###",
         "# #", ItemStack(Tile::ladder, 2))
-        .add('#', Item::stick), GC_STRUCTURES, 8);
+        .add('#', Item::stick), GC_STRUCTURES, GP_STRUCTURES, 8);
 
     add(ShapedRecipeBuilder("##",
                             "##",
                             "##", ItemStack(Item::door_wood, 1))
-        .add('#', Tile::wood), GC_STRUCTURES, 9);
+        .add('#', Tile::wood), GC_STRUCTURES, GP_STRUCTURES, 9);
 
     add(ShapedRecipeBuilder("##",
                             "##",
                             "##", ItemStack(Item::door_iron, 1))
-        .add('#', Item::ironIngot), GC_STRUCTURES, 9);
+        .add('#', Item::ironIngot), GC_STRUCTURES, GP_STRUCTURES, 9);
 
     add(ShapedRecipeBuilder("###",
                             "###", ItemStack(Tile::trapDoor, 2))
-        .add('#', Tile::wood), GC_STRUCTURES, 9);
+        .add('#', Tile::wood), GC_STRUCTURES, GP_STRUCTURES, 9);
 
     add(ShapedRecipeBuilder("#  ",
                             "## ",
                             "###", ItemStack(Tile::stairs_wood, 4))
-        .add('#', Tile::wood), GC_STRUCTURES, 10);
+        .add('#', Tile::wood), GC_STRUCTURES, GP_STRUCTURES, 10);
 
     add(ShapedRecipeBuilder("#  ",
                             "## ",
                             "###", ItemStack(Tile::stairs_stone, 4))
-        .add('#', Tile::stoneBrick), GC_STRUCTURES, 10);
+        .add('#', Tile::stoneBrick), GC_STRUCTURES, GP_STRUCTURES, 10);
 
     add(ShapedRecipeBuilder("###", ItemStack(Tile::stoneSlabHalf, 3, 2))
-        .add('#', Tile::wood), GC_STRUCTURES, 11);
+        .add('#', Tile::wood), GC_STRUCTURES, GP_STRUCTURES, 11);
 
     add(ShapedRecipeBuilder("###", ItemStack(Tile::stoneSlabHalf, 3, 1))
-        .add('#', Tile::sandStone), GC_STRUCTURES, 11);
+        .add('#', Tile::sandStone), GC_STRUCTURES, GP_STRUCTURES, 11);
 
     add(ShapedRecipeBuilder("###", ItemStack(Tile::stoneSlabHalf, 3))
-        .add('#', Tile::rock), GC_STRUCTURES, 11);
+        .add('#', Tile::rock), GC_STRUCTURES, GP_STRUCTURES, 11);
 
     add(ShapedRecipeBuilder("###", ItemStack(Tile::stoneSlabHalf, 3, 3))
-        .add('#', Tile::stoneBrick), GC_STRUCTURES, 11);
+        .add('#', Tile::stoneBrick), GC_STRUCTURES, GP_STRUCTURES, 11);
 
     // FoodRecipes
     add(ShapedRecipeBuilder("YX#", ItemStack(Item::mushroomStew, 1))
@@ -319,18 +319,18 @@ Recipes::Recipes()
     add(ShapedRecipeBuilder("X",
                             "#", ItemStack(Tile::lever, 1))
         .add('X', Item::stick)
-        .add('#', Tile::stoneBrick), GC_MECHANISM, 0);
+        .add('#', Tile::stoneBrick), GC_MECHANISM, GP_STRUCTURES, 0);
 
     add(ShapedRecipeBuilder("X",
                             "#", ItemStack(Tile::notGate_on, 1))
         .add('X', Item::redStone)
-        .add('#', Item::stick), GC_MECHANISM, 1);
+        .add('#', Item::stick), GC_MECHANISM, GP_STRUCTURES, 1);
 
     add(ShapedRecipeBuilder("#X#",
                             "III", ItemStack(Item::diode, 1))
         .add('#', Tile::notGate_on)
         .add('X', Item::redStone)
-        .add('I', Tile::rock), GC_MECHANISM, 2);
+        .add('I', Tile::rock), GC_MECHANISM, GP_STRUCTURES, 2);
 
     add(ShapedRecipeBuilder(
 #if MC_VERSION >= MC_VER_RELEASE(1, 4, 2)
@@ -340,20 +340,20 @@ Recipes::Recipes()
         "#"
 #endif
         , ItemStack(Tile::button, 1))
-        .add('#', Tile::rock) , GC_MECHANISM, 3);
+        .add('#', Tile::rock) , GC_MECHANISM, GP_STRUCTURES, 3);
 
     add(ShapedRecipeBuilder("##", ItemStack(Tile::pressurePlate_wood, 1))
-        .add('#', Tile::wood), GC_MECHANISM, 4);
+        .add('#', Tile::wood), GC_MECHANISM, GP_STRUCTURES, 4);
 
     add(ShapedRecipeBuilder("##", ItemStack(Tile::pressurePlate_stone, 1))
-        .add('#', Tile::rock), GC_MECHANISM, 4);
+        .add('#', Tile::rock), GC_MECHANISM, GP_STRUCTURES, 4);
 
     add(ShapedRecipeBuilder("###",
                             "#X#",
                             "#R#", ItemStack(Tile::dispenser, 1))
         .add('#', Tile::stoneBrick)
         .add('X', Item::bow)
-        .add('R', Item::redStone), GC_MECHANISM, 5);
+        .add('R', Item::redStone), GC_MECHANISM, GP_STRUCTURES, 5);
 
 #if MC_VERSION >= MC_VER_BETA(1, 7, 0)
     //add(ShapedRecipeBuilder("###",
@@ -405,74 +405,74 @@ Recipes::Recipes()
     {
         add(ShapelessRecipeBuilder(ItemStack(Tile::cloth, 1, ClothTile::getColorFromData(i)))
             .add(ItemStack(Item::dye_powder, 1, i))
-            .add(ItemStack(Tile::cloth, 1, 0)), GC_DECORATION, 0);
+            .add(ItemStack(Tile::cloth, 1, 0)), GC_DECORATION, GP_DECORATION, 0);
     }
 
     add(ShapedRecipeBuilder("###",
                             "###",
                             "###", ItemStack(Tile::cloth, 1))
-        .add('#', Item::string), GC_DECORATION, 0);
+        .add('#', Item::string), GC_DECORATION, GP_DECORATION, 0);
 
     add(ShapelessRecipeBuilder(ItemStack(Item::dye_powder, 2, 11))
-        .add(Tile::flower), GC_DECORATION, 1);
+        .add(Tile::flower), GC_DECORATION, GP_DECORATION, 1);
 
     add(ShapelessRecipeBuilder(ItemStack(Item::dye_powder, 2, 1))
-        .add(Tile::rose), GC_DECORATION, 1);
+        .add(Tile::rose), GC_DECORATION, GP_DECORATION, 1);
 
     add(ShapelessRecipeBuilder(ItemStack(Item::dye_powder, 3, 15))
-        .add(Item::bone), GC_DECORATION, 1);
+        .add(Item::bone), GC_DECORATION, GP_DECORATION, 1);
 
     add(ShapelessRecipeBuilder(ItemStack(Item::dye_powder, 2, 9))
         .add(ItemStack(Item::dye_powder, 1, 1))
-        .add(ItemStack(Item::dye_powder, 1, 15)), GC_DECORATION, 1);
+        .add(ItemStack(Item::dye_powder, 1, 15)), GC_DECORATION, GP_DECORATION, 1);
 
     add(ShapelessRecipeBuilder(ItemStack(Item::dye_powder, 2, 14))
         .add(ItemStack(Item::dye_powder, 1, 1))
-        .add(ItemStack(Item::dye_powder, 1, 11)), GC_DECORATION, 1);
+        .add(ItemStack(Item::dye_powder, 1, 11)), GC_DECORATION, GP_DECORATION, 1);
 
     add(ShapelessRecipeBuilder(ItemStack(Item::dye_powder, 2, 10))
         .add(ItemStack(Item::dye_powder, 1, 2))
-        .add(ItemStack(Item::dye_powder, 1, 15)), GC_DECORATION, 1);
+        .add(ItemStack(Item::dye_powder, 1, 15)), GC_DECORATION, GP_DECORATION, 1);
 
     add(ShapelessRecipeBuilder(ItemStack(Item::dye_powder, 2, 8))
         .add(ItemStack(Item::dye_powder, 1, 0))
-        .add(ItemStack(Item::dye_powder, 1, 15)), GC_DECORATION, 1);
+        .add(ItemStack(Item::dye_powder, 1, 15)), GC_DECORATION, GP_DECORATION, 1);
 
     add(ShapelessRecipeBuilder(ItemStack(Item::dye_powder, 2, 7))
         .add(ItemStack(Item::dye_powder, 1, 8))
-        .add(ItemStack(Item::dye_powder, 1, 15)), GC_DECORATION, 1);
+        .add(ItemStack(Item::dye_powder, 1, 15)), GC_DECORATION, GP_DECORATION, 1);
 
     add(ShapelessRecipeBuilder(ItemStack(Item::dye_powder, 3, 7))
         .add(ItemStack(Item::dye_powder, 1, 0))
         .add(ItemStack(Item::dye_powder, 1, 15))
-        .add(ItemStack(Item::dye_powder, 1, 15)), GC_DECORATION, 1);
+        .add(ItemStack(Item::dye_powder, 1, 15)), GC_DECORATION, GP_DECORATION, 1);
 
     add(ShapelessRecipeBuilder(ItemStack(Item::dye_powder, 2, 12))
         .add(ItemStack(Item::dye_powder, 1, 4))
-        .add(ItemStack(Item::dye_powder, 1, 15)), GC_DECORATION, 1);
+        .add(ItemStack(Item::dye_powder, 1, 15)), GC_DECORATION, GP_DECORATION, 1);
 
     add(ShapelessRecipeBuilder(ItemStack(Item::dye_powder, 2, 6))
         .add(ItemStack(Item::dye_powder, 1, 4))
-        .add(ItemStack(Item::dye_powder, 1, 2)), GC_DECORATION, 1);
+        .add(ItemStack(Item::dye_powder, 1, 2)), GC_DECORATION, GP_DECORATION, 1);
 
     add(ShapelessRecipeBuilder(ItemStack(Item::dye_powder, 2, 5))
         .add(ItemStack(Item::dye_powder, 1, 4))
-        .add(ItemStack(Item::dye_powder, 1, 1)), GC_DECORATION, 1);
+        .add(ItemStack(Item::dye_powder, 1, 1)), GC_DECORATION, GP_DECORATION, 1);
 
     add(ShapelessRecipeBuilder(ItemStack(Item::dye_powder, 2, 13))
         .add(ItemStack(Item::dye_powder, 1, 5))
-        .add(ItemStack(Item::dye_powder, 1, 9)), GC_DECORATION, 1);
+        .add(ItemStack(Item::dye_powder, 1, 9)), GC_DECORATION, GP_DECORATION, 1);
 
     add(ShapelessRecipeBuilder(ItemStack(Item::dye_powder, 3, 13))
         .add(ItemStack(Item::dye_powder, 1, 4))
         .add(ItemStack(Item::dye_powder, 1, 1))
-        .add(ItemStack(Item::dye_powder, 1, 9)), GC_DECORATION, 1);
+        .add(ItemStack(Item::dye_powder, 1, 9)), GC_DECORATION, GP_DECORATION, 1);
 
     add(ShapelessRecipeBuilder(ItemStack(Item::dye_powder, 4, 13))
         .add(ItemStack(Item::dye_powder, 1, 4))
         .add(ItemStack(Item::dye_powder, 1, 1))
         .add(ItemStack(Item::dye_powder, 1, 1))
-        .add(ItemStack(Item::dye_powder, 1, 15)), GC_DECORATION, 1);
+        .add(ItemStack(Item::dye_powder, 1, 15)), GC_DECORATION, GP_DECORATION, 1);
 
     // OreRecipes
     addOre(ItemStack(Item::goldIngot), Tile::goldBlock);

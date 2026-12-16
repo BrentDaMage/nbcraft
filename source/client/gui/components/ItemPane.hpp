@@ -8,16 +8,16 @@
 class CItem
 {
 public:
-	ItemStack* m_pItemStack;
+	const ItemStack* m_pItemStack;
 	//_DWORD dword4;
 	//_DWORD dword8;
-	Recipe* m_pRecipe;
+	const Recipe* m_pRecipe;
 	std::string m_subtext;
 	std::string m_itemName2;
 	int m_unknown;
 	//_DWORD dword44;
 	int m_count;
-	//std::vector m_ingredients;
+	//std::vector<ItemStack*> m_ingredients;
 };
 
 class ItemPane : public ScrollingPane

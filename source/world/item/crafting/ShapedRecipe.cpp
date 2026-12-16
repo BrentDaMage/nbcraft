@@ -12,7 +12,7 @@ ShapedRecipe::~ShapedRecipe()
 {
 }
 
-bool ShapedRecipe::matches(Container* container)
+bool ShapedRecipe::matches(Container* container) const
 {
     CraftingContainer* craftingContainer = (CraftingContainer*)container;
     if (!craftingContainer) return false;
@@ -32,12 +32,12 @@ bool ShapedRecipe::matches(Container* container)
     return false;
 }
 
-const std::vector<ItemStack>& ShapedRecipe::getIngredients()
+const std::vector<ItemStack>& ShapedRecipe::getIngredients() const
 {
     return m_ingredients;
 }
 
-const ItemStack& ShapedRecipe::getResultItem()
+const ItemStack& ShapedRecipe::getResultItem() const
 {
 	return m_result;
 }
@@ -47,7 +47,7 @@ int ShapedRecipe::size() const
 	return m_width * m_height;
 }
 
-bool ShapedRecipe::matches(CraftingContainer* container, int i, int j, bool lenient)
+bool ShapedRecipe::matches(CraftingContainer* container, int i, int j, bool lenient) const
 {
     for (int x = 0; x < 3; ++x)
     {

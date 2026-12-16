@@ -27,7 +27,7 @@ std::string DyePowderItem::getDescriptionId() const
 	return Item::getDescriptionId() + "." + DyeColor::IDS[0];
 }
 
-std::string DyePowderItem::getDescriptionId(ItemStack& item) const
+std::string DyePowderItem::getDescriptionId(const ItemStack& item) const
 {
 	return Item::getDescriptionId() + "." + DyeColor::IDS[item.getAuxValue()];
 }

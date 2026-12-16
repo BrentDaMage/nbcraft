@@ -52,7 +52,7 @@ SpawnEggItem::SpawnEggItem(int itemID) : Item(itemID)
 	m_maxDamage = 0;
 }
 
-std::string SpawnEggItem::getHovertextName(ItemStack& item) const
+std::string SpawnEggItem::getHovertextName(const ItemStack& item) const
 {
 	std::string entityName = "entity.unknown.name";
 	EntityType::ID entityTypeId = (EntityType::ID)item.getAuxValue();

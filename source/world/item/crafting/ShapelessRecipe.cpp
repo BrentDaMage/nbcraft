@@ -11,7 +11,7 @@ ShapelessRecipe::~ShapelessRecipe()
 {
 }
 
-bool ShapelessRecipe::matches(Container* container)
+bool ShapelessRecipe::matches(Container* container) const
 {
     CraftingContainer* craftingContainer = (CraftingContainer*)container;
     if (!craftingContainer) return false;
@@ -46,12 +46,12 @@ bool ShapelessRecipe::matches(Container* container)
     return ings.empty();
 }
 
-const std::vector<ItemStack>& ShapelessRecipe::getIngredients()
+const std::vector<ItemStack>& ShapelessRecipe::getIngredients() const
 {
     return m_ingredients;
 }
 
-const ItemStack& ShapelessRecipe::getResultItem()
+const ItemStack& ShapelessRecipe::getResultItem() const
 {
     return m_result;
 }

@@ -32,6 +32,7 @@ public:
 protected:
 	virtual void _renderImage(Minecraft&, bool isPressed);
 	virtual void _renderMessage(Minecraft&, bool isPressed);
+	virtual Color _getImageColor() const;
 
 public:
 	void renderBg(Minecraft*, const MenuPointer& pointer) override;

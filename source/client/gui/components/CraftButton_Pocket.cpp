@@ -5,7 +5,7 @@ static const TextureAtlasSprite SPRITE_BUTTON          = TextureAtlasSprite(112,
 static const TextureAtlasSprite SPRITE_BUTTON_SELECTED = TextureAtlasSprite(120, 0, 8, 67, "gui/spritesheet.png", 128, 128);
 
 CraftButton_Pocket::CraftButton_Pocket()
-	: ImageButton(Util::EMPTY_STRING)
+	: Button(Util::EMPTY_STRING)
 {
 }
 

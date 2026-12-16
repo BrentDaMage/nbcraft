@@ -10,22 +10,22 @@ SingleInputRecipe::~SingleInputRecipe()
 {
 }
 
-bool SingleInputRecipe::matches(Container* container)
+bool SingleInputRecipe::matches(Container* container) const
 {
     return matches(container->getItem(0));
 }
 
-bool SingleInputRecipe::matches(const ItemStack& input)
+bool SingleInputRecipe::matches(const ItemStack& input) const
 {
     return input.getId() == m_ingredients[0].getId() && (m_ingredients[0].getAuxValue() == -1 || input.getAuxValue() == m_ingredients[0].getAuxValue());
 }
 
-const std::vector<ItemStack>& SingleInputRecipe::getIngredients()
+const std::vector<ItemStack>& SingleInputRecipe::getIngredients() const
 {
     return m_ingredients;
 }
 
-const ItemStack& SingleInputRecipe::getResultItem()
+const ItemStack& SingleInputRecipe::getResultItem() const
 {
     return m_result;
 }

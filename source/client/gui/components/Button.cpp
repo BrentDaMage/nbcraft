@@ -55,6 +55,11 @@ void Button::_renderBgConsole(Minecraft* mc, const MenuPointer& pointer)
 
 void Button::_renderMessage(Font& font)
 {
+	const std::string& message = getMessage();
+
+	if (message.empty())
+		return;
+
 	Color textColor;
 	if (!isEnabled())
 		textColor = Color(160, 160, 160, m_color.a); // 0xFFA0A0A0
@@ -62,16 +67,21 @@ void Button::_renderMessage(Font& font)
 		textColor = Color(255, 255, 160, m_color.a); // 0xFFFFA0U
 	else
 		textColor = Color(224, 224, 224, m_color.a); // 0xE0E0E0U
-	drawCenteredString(font, getMessage(), m_xPos + m_width / 2, m_yPos + (m_height - 8) / 2, textColor);
+	drawCenteredString(font, message, m_xPos + m_width / 2, m_yPos + (m_height - 8) / 2, textColor);
 }
 
-void Button::_renderMessageConsole(Font& font)
+void Button::_renderMessageConsole(Font& font, Timer& timer)
 {
+	const std::string& message = getMessage();
+
+	if (message.empty())
+		return;
+
 	Color textColor;
 	if (hasFocus())
 	{
-		float timer = (getTimeMs() % 1200) / 1200.0f;
-		textColor = Color(220, 220, Mth::round((0.5f - (timer >= 0.5f ? 1 - timer : timer)) * 220));
+		float fTime = (timer.getTimeMs() % 1200) / 1200.0f;
+		textColor = Color(220, 220, Mth::round((0.5f - (fTime >= 0.5f ? 1 - fTime : fTime)) * 220));
 	}
 	else if (isSelected())
 	{
@@ -84,8 +94,8 @@ void Button::_renderMessageConsole(Font& font)
 		textColor.a *= 0.5f;
 //		textColor = Color(167, 167, 167); // @PARITY-LCE: In TU2 the text is colored gray instead of having reduced transparency.
 
-	int textWidth = font.width(getMessage()) * 2;
-	font.drawScalableShadow(getMessage(), m_xPos + (m_width - textWidth) / 2, m_yPos + (m_height - 16) / 2, textColor);
+	int textWidth = font.width(message) * 2;
+	font.drawScalableShadow(message, m_xPos + (m_width - textWidth) / 2, m_yPos + (m_height - 16) / 2, textColor);
 }
 
 Button::Button(int x, int y, int width, int height, const std::string& text)
@@ -119,6 +129,12 @@ Button::Button(const std::string& text)
 	m_height = 24;
 }
 
+void Button::_applySelectFromHover(Minecraft& mc, const MenuPointer& pointer)
+{
+	if (!mc.m_pScreen->doElementTabbing())
+		setSelected(isHovered(&mc, pointer));
+}
+
 int Button::getYImage(bool bHovered)
 {
 	if (!isEnabled()) return 0;
@@ -146,8 +162,7 @@ void Button::render(Minecraft* pMinecraft, const MenuPointer& pointer)
 {
 	if (!isVisible()) return;
 
-	if (!pMinecraft->m_pScreen->doElementTabbing())
-		setSelected(isHovered(pMinecraft, pointer));
+	_applySelectFromHover(*pMinecraft, pointer);
 
 	if (m_color.a == 0.0f)
 		return;
@@ -158,7 +173,7 @@ void Button::render(Minecraft* pMinecraft, const MenuPointer& pointer)
 	Font& font = *pMinecraft->m_pFont;
 
 	if (m_uiTheme == UI_CONSOLE)
-		_renderMessageConsole(font);
+		_renderMessageConsole(font, pMinecraft->m_timer);
 	else
 		_renderMessage(font);
 }

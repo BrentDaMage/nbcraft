@@ -72,9 +72,21 @@ void Screen::_addElement(GuiElement& element, bool navigable)
 {
 	element.setId(m_elements.size());
 	element.setNavigable(navigable);
-	m_elements.push_back(&element);
-
 	element.m_uiTheme = m_uiTheme;
+	m_elements.push_back(&element);
+}
+
+bool Screen::_replaceElement(GuiElement& element, GuiElement::ID id)
+{
+	if (id < 0 || id >= m_elements.size())
+		return false;
+
+	GuiElement*& oldElement = m_elements[id];
+	element.m_uiTheme = m_uiTheme;
+	element.setNavigable(oldElement->isNavigable());
+	oldElement = &element;
+
+	return true;
 }
 
 void Screen::_selectCurrentElement()

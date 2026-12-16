@@ -147,6 +147,15 @@ public:
         GC_COUNT
     };
 
+    enum Group_Pocket
+    {
+        GP_STRUCTURES,
+        GP_TOOLS,
+        GP_FOOD_ARMOUR,
+        GP_DECORATION,
+        GP_COUNT
+    };
+
 public:
     Recipes();
     ~Recipes();
@@ -161,13 +170,14 @@ public:
     }
 
     //@NOTE: -1 as the group index just adds to the end of the recipe list
-    void add(Recipe* recipe, Group_Console group = GC_DECORATION, int slotIndex = -1)
+    void add(Recipe* recipe, Group_Console groupConsole = GC_DECORATION, Group_Pocket groupPocket = GP_DECORATION, int slotIndex = -1)
     {
         m_recipes.push_back(recipe);
 
-        if (group >= GC_COUNT) return;
+        if (groupConsole >= GC_COUNT) return;
+        if (groupPocket >= GC_COUNT) return;
 
-        std::vector<RecipeList>& recipeLists = m_recipesByConsoleGroup[group];
+        std::vector<RecipeList>& recipeLists = m_recipesByConsoleGroup[groupConsole];
 
         if (slotIndex >= 0)
         {
@@ -184,15 +194,17 @@ public:
             recipeList.push_back(recipe);
             recipeLists.push_back(recipeList);
         }
+
+        m_recipesByPocketGroup[groupPocket].push_back(recipe);
     }
 
-    void add(RecipeBuilder& recipe, Group_Console group = GC_DECORATION, int slotIndex = -1)
+    void add(RecipeBuilder& recipe, Group_Console groupConsole = GC_DECORATION, Group_Pocket groupPocket = GP_DECORATION, int slotIndex = -1)
     {
-        add(recipe.build(), group, slotIndex);
+        add(recipe.build(), groupConsole, groupPocket, slotIndex);
     }
 
     void addTools(const ItemStack& material, Item* sword, Item* pickaxe, Item* axe, Item* shovel, Item* hoe);
-    void addArmor(const ItemStack& material, Item* helmet, Item* chestplate, Item* leggings, Item* boots, Group_Console = GC_ARMOUR);
+    void addArmor(const ItemStack& material, Item* helmet, Item* chestplate, Item* leggings, Item* boots, Group_Console = GC_ARMOUR, Group_Pocket = GP_FOOD_ARMOUR);
     void addOre(const ItemStack& material, Tile* block, int unprocessGroup = 3);
 
     const ItemStack& getItemFor(CraftingContainer* container)
@@ -216,4 +228,5 @@ private:
 public:
     RecipeList m_recipes;
     std::vector<RecipeList> m_recipesByConsoleGroup[GC_COUNT];
+    RecipeList m_recipesByPocketGroup[GP_COUNT];
 };

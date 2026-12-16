@@ -716,7 +716,7 @@ std::string Item::getDescription() const
 	return m_DescriptionID;
 }
 
-std::string Item::getDescription(ItemStack* inst) const
+std::string Item::getDescription(const ItemStack* inst) const
 {
 	return m_DescriptionID;
 }
@@ -726,7 +726,7 @@ std::string Item::getDescriptionId() const
 	return m_DescriptionID;
 }
 
-std::string Item::getDescriptionId(ItemStack& inst) const
+std::string Item::getDescriptionId(const ItemStack& inst) const
 {
 	return m_DescriptionID;
 }
@@ -751,12 +751,12 @@ std::string Item::getHovertextName() const
 	return getName();
 }
 
-std::string Item::getName(ItemStack& stack) const
+std::string Item::getName(const ItemStack& stack) const
 {
 	return getDescriptionId(stack) + ".name";
 }
 
-std::string Item::getHovertextName(ItemStack& stack) const
+std::string Item::getHovertextName(const ItemStack& stack) const
 {
 	return getName(stack);
 }

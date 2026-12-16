@@ -11,5 +11,7 @@ public:
 public:
     void pushStartScreen() override;
     void pushInventoryScreen(Player*) override;
+    void pushPlayerCraftingScreen(Player*) override;
     void pushCreativeScreen(Player*) override;
+    void pushCraftingScreen(Player*, const TilePos&) override;
 };

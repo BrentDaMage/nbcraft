@@ -8,11 +8,11 @@ public:
     SingleInputRecipe(const ItemStack& ingredient, const ItemStack& result);
     virtual ~SingleInputRecipe();
 
-    bool matches(Container* container) override;
-    bool matches(const ItemStack& input);
+    bool matches(Container* container) const override;
+    bool matches(const ItemStack& input) const;
 
-    const std::vector<ItemStack>& getIngredients() override;
-    const ItemStack& getResultItem() override;
+    const std::vector<ItemStack>& getIngredients() const override;
+    const ItemStack& getResultItem() const override;
     int size() const override;
 
 private:

@@ -26,7 +26,7 @@ std::string TileItem::getDescriptionId() const
 	return Tile::tiles[m_tile]->getDescriptionId();
 }
 
-std::string TileItem::getDescriptionId(ItemStack& itemStack) const
+std::string TileItem::getDescriptionId(const ItemStack& itemStack) const
 {
 	return Tile::tiles[m_tile]->getDescriptionId();
 }

@@ -11,7 +11,7 @@ ClothItem::ClothItem(int id) : TileItem(id)
 	m_bStackedByData = true;
 }
 
-std::string ClothItem::getDescriptionId(ItemStack& item) const
+std::string ClothItem::getDescriptionId(const ItemStack& item) const
 {
 	return TileItem::getDescriptionId(item) + "." + DyeColor::IDS[ClothTile::getColorFromData(item.getAuxValue())];
 }

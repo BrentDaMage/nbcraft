@@ -52,13 +52,14 @@ void ItemPane::renderBatch(std::vector<GridItem>& items, float a)
     Tesselator& t = Tesselator::instance;
 
     {
+        float renderScale = Minecraft::GetRenderScaleMultiplier();
         mce::EnableScissorTest scissor(
-            m_scale * m_xPos,
-            m_screenHeight - (m_scale * (m_height + m_yPos)),
-            m_scale * m_width,
-            m_scale * m_height);
+            renderScale * (m_scale * m_xPos),
+            renderScale * (m_screenHeight - (m_scale * (m_height + m_yPos))),
+            renderScale * (m_scale * m_width),
+            renderScale * (m_scale * m_height));
 
-        t.begin(0);
+        t.begin(36 * items.size());
         t.voidBeginAndEndCalls(true);
 
         for (size_t i = 0; i < items.size(); i++)
@@ -98,9 +99,9 @@ void ItemPane::renderBatch(std::vector<GridItem>& items, float a)
         //t.voidBeginAndEndCalls(false);
         //t.draw();
 
-
-        t.begin(0);
-        t.voidBeginAndEndCalls(true);
+        // just a guess, since we can't easily tell how many vertices a string of text will be comprised of
+        /*t.begin(200 * items.size());
+        t.voidBeginAndEndCalls(true);*/
 
         for (size_t i = 0; i < items.size(); i++)
         {
@@ -117,11 +118,14 @@ void ItemPane::renderBatch(std::vector<GridItem>& items, float a)
                 y = Gui::FloorAlignToScreenPixel(yOffs + 6.0f);
                 font.drawShadow(cItem.m_subtext, x, y, 0xFFF0F0F0);
 
-                t.scale2d(0.6667f, 0.6667f);
+                {
+                    MatrixStack::Ref matrix = MatrixStack::World.push();
+                    matrix->scale(Vec3(0.66667f, 0.66667f, 1.0f));
 
-                x = Gui::FloorAlignToScreenPixel((((float)m_itemRect.w + xOffs) - (float)(4 * countStr.size())) * 1.5f);
-                y = Gui::FloorAlignToScreenPixel((((float)m_itemRect.h + yOffs) - 8.0f) * 1.5f);
-                font.drawShadow(countStr, x, y, 0xFFF0F0F0);
+                    x = Gui::FloorAlignToScreenPixel((((float)m_itemRect.w + xOffs) - (float)(4 * countStr.size())) * 1.5f);
+                    y = Gui::FloorAlignToScreenPixel((((float)m_itemRect.h + yOffs) - 8.0f) * 1.5f);
+                    font.drawShadow(countStr, x, y, 0xFFF0F0F0);
+                }
             }
             else
             {
@@ -133,17 +137,19 @@ void ItemPane::renderBatch(std::vector<GridItem>& items, float a)
                 y = Gui::FloorAlignToScreenPixel(yOffs + 6.0f);
                 font.draw(cItem.m_subtext, x, y, 0xC0635558);
 
-                t.scale2d(0.6667f, 0.6667f);
+                {
+                    MatrixStack::Ref matrix = MatrixStack::World.push();
+                    matrix->scale(Vec3(0.66667f, 0.66667f, 1.0f));
 
-                x = Gui::FloorAlignToScreenPixel((((float)m_itemRect.w + xOffs) - (float)(4 * countStr.size())) * 1.5f);
-                y = Gui::FloorAlignToScreenPixel((((float)m_itemRect.h + yOffs) - 8.0f) * 1.5f);
-                font.draw(countStr, x, y, 0xC0635558);
+                    x = Gui::FloorAlignToScreenPixel((((float)m_itemRect.w + xOffs) - (float)(4 * countStr.size())) * 1.5f);
+                    y = Gui::FloorAlignToScreenPixel((((float)m_itemRect.h + yOffs) - 8.0f) * 1.5f);
+                    font.draw(countStr, x, y, 0xC0635558);
+                }
             }
-            t.resetScale();
         }
 
-        t.voidBeginAndEndCalls(false);
-        t.draw(m_materials.ui_texture_and_color);
+        /*t.voidBeginAndEndCalls(false);
+        t.draw(font.m_materials.ui_text);*/
 
         if (m_bVertical)
         {
