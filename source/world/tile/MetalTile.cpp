@@ -13,6 +13,8 @@
 MetalTile::MetalTile(int ID, int texture, Material* pMtl) : Tile(ID, pMtl)
 {
 	m_TextureFrame = texture;
+
+	setRealDescriptionId("desc.block");
 }
 
 // @NOTE: I think the MCPE devs were left dumbfounded by this. "Why did notch

@@ -23,6 +23,8 @@ StairTile::StairTile(int id, Tile* pTile) : Tile(id, pTile->m_TextureFrame, pTil
 	setDestroyTime(pTile->m_hardness);
 	setExplodeable(pTile->m_blastResistance / 3.0f);
 	setSoundType(*pTile->m_pSound);
+
+	setRealDescriptionId("desc.stairs");
 }
 
 void StairTile::addAABBs(TileSource& source, const TilePos& pos, const AABB* aabb, std::vector<AABB>& out)

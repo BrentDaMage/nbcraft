@@ -230,7 +230,17 @@ void CraftingScreen_Pocket::_buttonClicked(Button* pButton)
 
 std::string CraftingScreen_Pocket::getDescriptionString(const ItemStack& itemStack) const
 {
-    return "";
+    const Language& lang = Language::singleton();
+    std::string key = itemStack.getItem()->getRealDescriptionId(itemStack);
+    std::string shortKey = key + ".short";
+
+    if (lang.has(shortKey))
+        return Language::get(shortKey);
+
+    if (!lang.has(key))
+        return key + " : couldn't find desc";
+
+    return Language::get(key);
 }
 
 void CraftingScreen_Pocket::render(float a)
@@ -314,8 +324,10 @@ void CraftingScreen_Pocket::render(float a)
         m_description,
         m_btnCraft.m_xPos,
         (m_btnCraft.m_yPos + m_btnCraft.m_height + 6),
+        0xFFF0F0F0,
         m_btnCraft.m_width,
-        0xFFF0F0F0);
+        8,
+        true);
 }
 
 void CraftingScreen_Pocket::init()
@@ -351,7 +363,7 @@ void CraftingScreen_Pocket::init()
         pBtn->setId(id);
     }
 
-    int gridSize = m_gridWidth + m_gridHeight;
+    int gridSize = m_gridWidth * m_gridHeight;
     Recipes& recipes = Recipes::singleton();
     for (size_t i = 0; i < Recipes::GP_COUNT; i++)
     {

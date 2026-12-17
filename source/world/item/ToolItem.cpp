@@ -17,6 +17,20 @@ ToolItem::ToolItem(int id, Tool::Type type, Tier& tier) :
 {
 	m_maxStackSize = 1;
 	m_maxDamage = tier.m_uses;
+
+	std::string realDesc;
+	switch (type)
+	{
+	case Tool::PICKAXE: realDesc = "desc.pickaxe"; break;
+	case Tool::SHOVEL:  realDesc = "desc.shovel";  break;
+	case Tool::HATCHET: realDesc = "desc.hatchet"; break;
+	case Tool::SWORD:   realDesc = "desc.sword";   break;
+	case Tool::SHEARS:  realDesc = "desc.sword";   break;
+	default:                                       break;
+	}
+
+	if (!realDesc.empty())
+		setRealDescriptionId(realDesc);
 }
 
 bool ToolItem::_canDestroyTile(const Tile* tile) const

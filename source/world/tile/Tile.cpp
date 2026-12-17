@@ -138,14 +138,19 @@ bool Tile::isCubeShaped() const
 	return true;
 }
 
+std::string Tile::getName() const
+{
+	return getDescriptionId();
+}
+
 std::string Tile::getDescriptionId() const
 {
 	return m_descriptionID;
 }
 
-std::string Tile::getName() const
+std::string Tile::getRealDescriptionId() const
 {
-	return getDescriptionId();
+	return m_realDescriptionId;
 }
 
 Tile* Tile::setSoundType(const Tile::SoundType& st)
@@ -157,6 +162,12 @@ Tile* Tile::setSoundType(const Tile::SoundType& st)
 Tile* Tile::setDescriptionId(const std::string& x)
 {
 	m_descriptionID = TILE_DESCRIPTION_PREFIX + x;
+	return this;
+}
+
+Tile* Tile::setRealDescriptionId(const std::string& x)
+{
+	m_realDescriptionId = x;
 	return this;
 }
 
@@ -471,13 +482,15 @@ void Tile::initTiles()
 		->init()
 		->setDestroyTime(0.0f)
 		->setSoundType(Tile::SOUND_GRASS)
-		->setDescriptionId("flower");
+		->setDescriptionId("flower")
+		->setRealDescriptionId("desc.flower");
 
 	Tile::rose = (new Bush(TILE_ROSE, TEXTURE_ROSE))
 		->init()
 		->setDestroyTime(0.0f)
 		->setSoundType(Tile::SOUND_GRASS)
-		->setDescriptionId("rose");
+		->setDescriptionId("rose")
+		->setRealDescriptionId("desc.flower");
 
 	Tile::mushroom1 = (new Bush(TILE_MUSHROOM_1, TEXTURE_MUSHROOM_BROWN))
 		->init()
@@ -527,7 +540,8 @@ void Tile::initTiles()
 		->setDestroyTime(2.0f)
 		->setExplodeable(10.0f)
 		->setSoundType(Tile::SOUND_STONE)
-		->setDescriptionId("brick");
+		->setDescriptionId("brick")
+		->setRealDescriptionId("item.brick.desc");
 
 	Tile::tnt = (new TntTile(TILE_TNT, TEXTURE_TNT_SIDE))
 		->init()

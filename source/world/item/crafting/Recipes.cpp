@@ -290,11 +290,11 @@ Recipes::Recipes()
     add(ShapedRecipeBuilder("YX#", ItemStack(Item::mushroomStew, 1))
         .add('X', Tile::mushroom1)
         .add('Y', Tile::mushroom2)
-        .add('#', Item::bowl), GC_FOOD);
+        .add('#', Item::bowl), GC_FOOD, GP_FOOD_ARMOUR);
 
     add(ShapedRecipeBuilder("#X#", ItemStack(Item::cookie, 1))
         .add('X', ItemStack(Item::dye_powder, 1, 3))
-        .add('#', Item::wheat), GC_FOOD);
+        .add('#', Item::wheat), GC_FOOD, GP_FOOD_ARMOUR);
 
     add(ShapedRecipeBuilder("AAA",
                             "BEB",
@@ -302,19 +302,19 @@ Recipes::Recipes()
         .add('A', Item::milk)
         .add('B', Item::sugar)
         .add('C', Item::wheat)
-        .add('E', Item::egg), GC_FOOD);
+        .add('E', Item::egg), GC_FOOD, GP_FOOD_ARMOUR);
 
     add(ShapedRecipeBuilder("#", ItemStack(Item::sugar, 1))
-        .add('#', Item::reeds), GC_FOOD);
+        .add('#', Item::reeds), GC_FOOD, GP_FOOD_ARMOUR);
 
     add(ShapedRecipeBuilder("###", ItemStack(Item::bread, 1))
-        .add('#', Item::wheat), GC_FOOD);
+        .add('#', Item::wheat), GC_FOOD, GP_FOOD_ARMOUR);
 
     add(ShapedRecipeBuilder("###",
                             "#X#",
                             "###", ItemStack(Item::apple_gold, 1))
         .add('#', Tile::goldBlock)
-        .add('X', Item::apple), GC_FOOD);
+        .add('X', Item::apple), GC_FOOD, GP_FOOD_ARMOUR);
 
     add(ShapedRecipeBuilder("X",
                             "#", ItemStack(Tile::lever, 1))

@@ -76,10 +76,13 @@ public: // Methods
 	virtual bool isHandEquipped() const;
 	virtual bool isMirroredArt() const;
 	virtual Item* setDescriptionId(const std::string& desc);
+	virtual Item* setRealDescriptionId(const std::string& desc);
 	virtual std::string getDescription() const;
 	virtual std::string getDescription(const ItemStack*) const;
 	virtual std::string getDescriptionId() const;
 	virtual std::string getDescriptionId(const ItemStack&) const;
+	virtual std::string getRealDescriptionId() const;
+	virtual std::string getRealDescriptionId(const ItemStack&) const;
 	virtual Item* setCraftingRemainingItem(Item*);
 	virtual Item* getCraftingRemainingItem() const;
 	virtual bool hasCraftingRemainingItem() const;
@@ -102,6 +105,7 @@ public: // Methods
 
 private:
 	std::vector<int> m_icons;
+	std::string m_realDescriptionId;
 	
 public: // Item class fields
 	int m_itemID;

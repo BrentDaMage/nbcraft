@@ -17,6 +17,8 @@ StoneSlabTile::StoneSlabTile(int id, bool full) : Tile(id, TEXTURE_STONE_SLAB_TO
 		setShape(0, 0, 0, 1, 0.5f, 1);
 
 	setLightBlock(255);
+
+	setRealDescriptionId("desc.slab");
 }
 
 bool StoneSlabTile::isSolidRender() const

@@ -19,6 +19,8 @@ TileItem::TileItem(int id) : Item(id)
 	id += 256;
 	m_tile = id;
 	setIcon(Tile::tiles[id]->getTexture(Facing::NORTH));
+
+	setRealDescriptionId(Tile::tiles[m_tile]->getRealDescriptionId());
 }
 
 std::string TileItem::getDescriptionId() const

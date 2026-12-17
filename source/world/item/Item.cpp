@@ -126,6 +126,12 @@ Item* Item::setDescriptionId(const std::string& desc)
 	return this;
 }
 
+Item* Item::setRealDescriptionId(const std::string& desc)
+{
+	m_realDescriptionId = desc;
+	return this;
+}
+
 Item* Item::handEquipped()
 {
 	//@NOTE: This refers to the in-hand renderer when one is in 3rd person mode.
@@ -381,11 +387,13 @@ void Item::initItems()
 
 	Item::ironIngot = NEW_ITEM(ITEM_INGOT_IRON)
 		->setIcon(7, 1)
-		->setDescriptionId("ingotIron");
+		->setDescriptionId("ingotIron")
+		->setRealDescriptionId("desc.ingot");
 
 	Item::goldIngot = NEW_ITEM(ITEM_INGOT_GOLD)
 		->setIcon(7, 2)
-		->setDescriptionId("ingotGold");
+		->setDescriptionId("ingotGold")
+		->setRealDescriptionId("desc.ingot");
 
 	Item::stick = NEW_ITEM(ITEM_STICK)
 		->setIcon(5, 3)
@@ -418,7 +426,8 @@ void Item::initItems()
 
 	Item::reeds = NEW_X_ITEM(TilePlanterItem, ITEM_REEDS, TILE_REEDS)
 		->setIcon(11, 1)
-		->setDescriptionId("reeds");
+		->setDescriptionId("reeds")
+		->setRealDescriptionId("tile.reeds.desc");
 
 	Item::wheat = NEW_ITEM(ITEM_WHEAT)
 		->setIcon(9, 1)
@@ -450,7 +459,8 @@ void Item::initItems()
 
 	Item::door_wood = NEW_X_ITEM(DoorItem, ITEM_DOOR_WOOD, Material::wood)
 		->setIcon(11, 2)
-		->setDescriptionId("doorWood");
+		->setDescriptionId("doorWood")
+		->setRealDescriptionId("tile.doorWood.desc");
 
 	Item::bucket_empty = NEW_X_ITEM(BucketItem, ITEM_BUCKET, TILE_AIR)
 		->setIcon(10, 4)
@@ -484,11 +494,13 @@ void Item::initItems()
 
 	Item::door_iron = NEW_X_ITEM(DoorItem, ITEM_DOOR_IRON, Material::metal)
 		->setIcon(12, 2)
-		->setDescriptionId("doorIron");
+		->setDescriptionId("doorIron")
+		->setRealDescriptionId("tile.doorIron.desc");
 	
 	Item::redStone = NEW_X_ITEMN(RedStoneItem, ITEM_REDSTONE)
 		->setIcon(8, 3)
-		->setDescriptionId("redstone");
+		->setDescriptionId("redstone")
+		->setRealDescriptionId("tile.redstone.desc");
 
 	Item::snowBall = NEW_X_ITEMN(SnowballItem, ITEM_SNOWBALL)
 		->setIcon(14, 0)
@@ -573,11 +585,13 @@ void Item::initItems()
 	Item::cake = NEW_X_ITEM(TilePlanterItem, ITEM_CAKE, TILE_CAKE)
 		->setIcon(13, 1)
 		->setMaxStackSize(1)
-		->setDescriptionId("cake");
+		->setDescriptionId("cake")
+		->setRealDescriptionId("tile.cake.desc");
 
 	Item::bed = NEW_ITEM(ITEM_BED)
 		->setIcon(13, 2)
-		->setDescriptionId("bed");
+		->setDescriptionId("bed")
+		->setRealDescriptionId("tile.bed.desc");
 
 	Item::diode = NEW_X_ITEM(TilePlanterItem, ITEM_DIODE, TILE_REPEATER_OFF)
 		->setIcon(6, 5)
@@ -590,7 +604,8 @@ void Item::initItems()
 
 	Item::sign = NEW_ITEM(ITEM_SIGN)
 		->setIcon(10, 2)
-		->setDescriptionId("sign");
+		->setDescriptionId("sign")
+		->setRealDescriptionId("tile.sign.desc");
 
 	Item::painting = NEW_ITEM(ITEM_PAINTING)
 		->setIcon(10, 1)
@@ -729,6 +744,16 @@ std::string Item::getDescriptionId() const
 std::string Item::getDescriptionId(const ItemStack& inst) const
 {
 	return m_DescriptionID;
+}
+
+std::string Item::getRealDescriptionId() const
+{
+	return m_realDescriptionId.empty() ? getDescriptionId() + ".desc" : m_realDescriptionId;
+}
+
+std::string Item::getRealDescriptionId(const ItemStack& inst) const
+{
+	return m_realDescriptionId.empty() ? getDescriptionId(inst) + ".desc" : m_realDescriptionId;
 }
 
 Item* Item::getCraftingRemainingItem() const

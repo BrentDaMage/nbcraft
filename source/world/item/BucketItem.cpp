@@ -8,6 +8,8 @@ BucketItem::BucketItem(int id, TileID content) : Item(id)
 	m_maxStackSize = 1;
     m_maxDamage = 64;
     m_content = content;
+
+    setRealDescriptionId("desc.bucket");
 }
 
 bool BucketItem::use(ItemStack& item, Mob& user) const

@@ -4,6 +4,7 @@
 
 WeaponItem::WeaponItem(int id, Tier& tier) : ToolItem(id, Tool::SWORD, tier), m_attackDamage(4 + tier.m_damage)
 {
+	setRealDescriptionId("desc.sword");
 }
 
 float WeaponItem::getDestroySpeed(ItemStack& itemStack, const Tile* tile) const

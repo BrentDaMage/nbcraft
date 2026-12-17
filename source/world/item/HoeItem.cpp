@@ -7,6 +7,8 @@ HoeItem::HoeItem(int id, ToolItem::Tier& tier) : Item(id)
 {
 	m_maxStackSize = 1;
 	m_maxDamage = tier.m_uses;
+
+    setRealDescriptionId("desc.hoe");
 }
 
 bool HoeItem::useOn(ItemStack& itemStack, Player& player, const TilePos& pos, Facing::Name face) const

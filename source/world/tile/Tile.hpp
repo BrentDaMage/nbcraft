@@ -118,7 +118,9 @@ public: // virtual functions
 	virtual bool canSurvive(const TileSource&, const TilePos& pos) const;
 	virtual std::string getName() const;
 	virtual std::string getDescriptionId() const;
+	virtual std::string getRealDescriptionId() const;
 	virtual Tile* setDescriptionId(std::string const&);
+	virtual Tile* setRealDescriptionId(std::string const&);
 	virtual void triggerEvent(TileSource&, const TileEvent& event);
 	virtual Tile* setSoundType(Tile::SoundType const&);
 	virtual Tile* setLightBlock(Brightness_t);
@@ -294,6 +296,10 @@ public: // static variables
 		* cake,
 		* trapDoor;
 
+protected:
+	RenderLayer m_renderLayer;
+	std::string m_realDescriptionId;
+
 public:
 	int m_TextureFrame;
 	TileID m_ID;
@@ -308,9 +314,6 @@ public:
 	int m_requiredToolLevel;
 	AABB m_aabbReturned;
 	std::string m_descriptionID;
-
-protected:
-	RenderLayer m_renderLayer;
 };
 
 class FullTile

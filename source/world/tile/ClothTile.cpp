@@ -11,6 +11,8 @@
 
 ClothTile::ClothTile(int id) : Tile(id, TEXTURE_CLOTH_64, Material::cloth)
 {
+	// all cloth share the same description
+	setRealDescriptionId("tile.cloth.desc");
 }
 
 int ClothTile::getTexture(Facing::Name face, TileData data) const

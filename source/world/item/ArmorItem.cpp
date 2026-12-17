@@ -25,6 +25,18 @@ ArmorItem::ArmorItem(int id, Tier& tier, EquipmentSlot slot) : Item(id), m_textu
 {
 	m_maxDamage = healthPerSlot[3 - slot] * 3 << tier.m_level;
 	m_maxStackSize = 1;
+
+	std::string realDesc;
+	switch (slot)
+	{
+	case SLOT_HEAD:  realDesc = "desc.helmet";     break;
+	case SLOT_CHEST: realDesc = "desc.chestplate"; break;
+	case SLOT_LEGS:  realDesc = "desc.leggings";   break;
+	case SLOT_FEET:  realDesc = "desc.boots";      break;
+	default:                                       break;
+	}
+
+	setRealDescriptionId(realDesc);
 }
 
 Item::EquipmentSlot ArmorItem::getEquipmentSlot() const

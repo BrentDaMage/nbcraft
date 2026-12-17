@@ -9,5 +9,4 @@ public:
 
 public:
 	std::string getDescriptionId(const ItemStack& inst) const override;
-
 };
