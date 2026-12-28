@@ -66,9 +66,9 @@ void InventoryScreen_Pocket::_buttonClicked(Button* pButton)
 		m_pMinecraft->setScreen(nullptr);
 	else if (pButton->getId() == m_btnMenu.getId())
 		m_pMinecraft->getScreenChooser()->pushPauseScreen();
-	/*else if (pButton->getId() == m_btnCraft.getId())
-		m_pMinecraft->setScreen(new CraftAutoScreen(m_pPlayer));
-	else if (pButton->getId() == m_btnArmor.getId())
+	else if (pButton->getId() == m_btnCraft.getId())
+		m_pMinecraft->getScreenChooser()->pushPlayerCraftingScreen(m_pPlayer);
+	/*else if (pButton->getId() == m_btnArmor.getId())
 		m_pMinecraft->setScreen(new ArmorScreen(m_pPlayer));*/
 }
 
@@ -124,7 +124,6 @@ void InventoryScreen_Pocket::init()
 	_addElement(m_btnExit);
 	if (!m_pPlayer->isCreative())
 	{
-		m_btnCraft.setEnabled(false);
 		m_btnArmor.setEnabled(false);
 		_addElement(m_btnCraft);
 		//_addElement(m_btnArmor); // showing this covers the THeader text
