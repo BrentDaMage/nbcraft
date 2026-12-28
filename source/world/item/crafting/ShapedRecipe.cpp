@@ -6,6 +6,15 @@ ShapedRecipe::ShapedRecipe(int width, int height, const ItemStack& result, const
     m_result(result),
     m_ingredients(ingredients)
 {
+    int size = width * height;
+    if (size > 0)
+    {
+        for (size_t i = 0; i < m_ingredients.size(); i++)
+        {
+            const ItemStack& itemStack = m_ingredients[i];
+            m_itemPack.add(itemStack);
+        }
+    }
 }
 
 ShapedRecipe::~ShapedRecipe()

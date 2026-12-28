@@ -13,6 +13,7 @@ public:
 
     bool matches(Container* container) const override;
     const std::vector<ItemStack>& getIngredients() const override;
+    const ItemPack& getItemPack() const override { return m_itemPack; }
     const ItemStack& getResultItem() const override;
     int size() const override;
 
@@ -28,4 +29,5 @@ private:
     int m_width, m_height;
     ItemStack m_result;
     std::vector<ItemStack> m_ingredients;
+    ItemPack m_itemPack;
 };

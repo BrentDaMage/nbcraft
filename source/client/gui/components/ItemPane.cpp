@@ -3,6 +3,7 @@
 #include "client/gui/Gui.hpp"
 #include "client/renderer/entity/ItemRenderer.hpp"
 #include "renderer/EnableScissorTest.hpp"
+#include "renderer/ShaderConstants.hpp"
 
 static const TextureAtlasSprite SPRITE_BUTTON          = TextureAtlasSprite(20, 32, 8, 8, "gui/spritesheet.png", 128, 128);
 static const TextureAtlasSprite SPRITE_BUTTON_SELECTED = TextureAtlasSprite(28, 32, 8, 8, "gui/spritesheet.png", 128, 128);
@@ -46,6 +47,8 @@ void ItemPane::renderBatch(std::vector<GridItem>& items, float a)
     const std::vector<CItem*> cItems = m_callback.getItems(*this);
     if (cItems.empty())
         return;
+
+    currentShaderColor = Color::WHITE;
 
     Font& font = *m_minecraft.m_pFont;
     Textures& textures = *m_minecraft.m_pTextures;
@@ -93,7 +96,7 @@ void ItemPane::renderBatch(std::vector<GridItem>& items, float a)
 
             float x = Gui::FloorAlignToScreenPixel((m_itemRect.w + item.screenPos.x) - 16.0f);
             float y = Gui::FloorAlignToScreenPixel(item.screenPos.y + 2.0f);
-            ItemRenderer::singleton().renderGuiItem(m_minecraft, *cItem.m_pItemStack, x, y);
+            ItemRenderer::singleton().renderGuiItem(m_minecraft, *cItem.pItemStack, x, y);
         }
 
         //t.voidBeginAndEndCalls(false);
@@ -107,16 +110,16 @@ void ItemPane::renderBatch(std::vector<GridItem>& items, float a)
         {
             const GridItem& item = items[i];
             const CItem& cItem = *cItems[item.id];
-            std::string countStr = Util::toString(cItem.m_count);
+            std::string countStr = Util::toString(cItem.count);
             int xOffs = item.screenPos.x - 1.0f;
             int yOffs = item.screenPos.y;
             int x, y;
 
-            if (cItem.m_unknown > 0)
+            if (cItem.maxCraftCount > 0)
             {
                 x = Gui::FloorAlignToScreenPixel(xOffs + 2.0f);
                 y = Gui::FloorAlignToScreenPixel(yOffs + 6.0f);
-                font.drawShadow(cItem.m_subtext, x, y, 0xFFF0F0F0);
+                font.drawShadow(cItem.subtext, x, y, 0xFFF0F0F0);
 
                 {
                     MatrixStack::Ref matrix = MatrixStack::World.push();
@@ -131,11 +134,11 @@ void ItemPane::renderBatch(std::vector<GridItem>& items, float a)
             {
                 x = Gui::FloorAlignToScreenPixel(xOffs + 3.0f);
                 y = Gui::FloorAlignToScreenPixel(yOffs + 7.0f);
-                font.draw(cItem.m_subtext, x, y, 0xC0AAAAAA);
+                font.draw(cItem.subtext, x, y, 0xC0AAAAAA);
 
                 x = Gui::FloorAlignToScreenPixel(xOffs + 2.0f);
                 y = Gui::FloorAlignToScreenPixel(yOffs + 6.0f);
-                font.draw(cItem.m_subtext, x, y, 0xC0635558);
+                font.draw(cItem.subtext, x, y, 0xC0635558);
 
                 {
                     MatrixStack::Ref matrix = MatrixStack::World.push();

@@ -70,12 +70,69 @@ CraftingScreen_Pocket::~CraftingScreen_Pocket()
 
 void CraftingScreen_Pocket::_clearCategoryItems()
 {
+    // Our version just doesn't have this, I don't remember why
     //m_categoryItems.clear();
 }
 
 void CraftingScreen_Pocket::_recheckRecipes()
 {
-    // @TODO
+    ItemPack itemPack;
+    LocalPlayer* pPlayer = m_pMinecraft->m_pLocalPlayer;
+
+    if (pPlayer && pPlayer->m_pInventory)
+    {
+        Inventory& inventory = *pPlayer->m_pInventory;
+        size_t containerSize = inventory.getContainerSize();
+        for (Container::StackID i = 0; i < containerSize; i++)
+        {
+            ItemStack& itemStack = inventory.getItem(i);
+            itemPack.add(itemStack);
+        }
+    }
+    else
+    {
+        // logic from 0.3.3
+        for (int i = 0; i < 50; i++)
+        {
+            int id;
+            do 
+            {
+                id = Mth::random(512);
+            } while (!Item::items[id]);
+
+            ItemStack itemStack(Item::items[id], 1, 0);
+            int v49 = Mth::random(10);
+            if (v49 > 0)
+            {
+                for (int j = 0; j != v49; ++j)
+                    itemPack.add(itemStack);
+            }
+        }
+    }
+    //itemPack.print();
+
+    std::vector<ItemStack> itemStacks;
+
+    for (size_t i = 0; i < m_items.size(); i++)
+    {
+        CItem& cItem = *m_items[i];
+        cItem.ingredients.clear();
+        cItem.maxCraftCount = cItem.pRecipe->getMaxCraftCount(itemPack);
+        cItem.count = itemPack.getCount(*cItem.pItemStack);
+
+        size_t numItems = cItem.pRecipe->getItemPack().getItemStacks(itemStacks);
+
+        for (size_t j = 0; j < numItems; j++)
+        {
+            const ItemStack& itemStack = itemStacks[j];
+            CItem::IngredientDisplay disp;
+            {
+                disp.itemStack = itemStack;
+                disp.count = itemPack.getCount(itemStack);
+            }
+            cItem.ingredients.push_back(disp);
+        }
+    }
 }
 
 void CraftingScreen_Pocket::_selectCategory(int categoryId)
@@ -102,7 +159,7 @@ void CraftingScreen_Pocket::_selectCategory(int categoryId)
 void CraftingScreen_Pocket::_onItemSelected(CItem* pCItem, int categoryId)
 {
     m_pSelectedItem = pCItem;
-    m_description = getDescriptionString(*pCItem->m_pItemStack);
+    m_description = getDescriptionString(*pCItem->pItemStack);
 
     // dumb logic, blame Mojang
     if (m_categoryId != categoryId)
@@ -145,13 +202,13 @@ void CraftingScreen_Pocket::_addItem(const Recipe& recipe, Recipes::Group_Pocket
 
     CItem* pCItem = new CItem();
     {
-        pCItem->m_pItemStack = &resultItem;
-        pCItem->m_pRecipe = &recipe;
-        pCItem->m_subtext = itemName;
-        pCItem->m_itemName2 = itemName;
-        pCItem->m_unknown = 0;
+        pCItem->pItemStack = &resultItem;
+        pCItem->pRecipe = &recipe;
+        pCItem->subtext = itemName;
+        pCItem->itemName2 = itemName;
+        pCItem->maxCraftCount = 0;
         //pCItem->dword44 = 0;
-        pCItem->m_count = 0;
+        pCItem->count = 0;
     }
 
     m_items.push_back(pCItem);
@@ -273,18 +330,18 @@ void CraftingScreen_Pocket::render(float a)
     float v16 = (float(m_btnCraft.m_xPos) + (v14 * 0.5f)) - 8.0f;
     float v17 = (float(m_btnCraft.m_yPos) + (v15 * 0.5f)) - 9.0f;
 
-    const Recipe& recipe = *m_pSelectedItem->m_pRecipe;
-    const std::vector<ItemStack>& ingredients = recipe.getIngredients();
+    const Recipe& recipe = *m_pSelectedItem->pRecipe;
+    const std::vector<CItem::IngredientDisplay>& ingredients = m_pSelectedItem->ingredients;
     
     /*t.begin(0);
     t.voidBeginAndEndCalls(true);*/
 
     for (size_t i = 0; i < ingredients.size(); i++)
     {
-        ItemStack itemStack = ingredients[i];
+        ItemStack itemStack = ingredients[i].itemStack;
         if (itemStack.getAuxValue() == -1)
             itemStack.setAuxValue(0);
-        ItemRenderer::singleton().renderGuiItem(mc, itemStack, int(v16 + ((i & 1) * v14)), int(v17 + ((i & 1) * v15)));
+        ItemRenderer::singleton().renderGuiItem(mc, itemStack, int(v16 + ((i & 1) * v14)), int(v17 + ((i >> 1) * v15)));
     }
 
     /*t.voidBeginAndEndCalls(false);
@@ -299,13 +356,13 @@ void CraftingScreen_Pocket::render(float a)
 
         for (size_t i = 0; i < ingredients.size(); i++)
         {
-            ItemStack itemStack = ingredients[i];
-            ItemStack::Count currentCount = 3;
+            const CItem::IngredientDisplay disp = ingredients[i];
+            ItemStack::Count currentCount = disp.count;
             int x = (((v16 + ((i & 1) * v14)) * 1.5f) + 4.0f);
-            int y = (((v17 + ((i & 1) * v15)) * 1.5f) + 23.0f);
+            int y = (((v17 + ((i >> 1) * v15)) * 1.5f) + 23.0f);
 
-            std::string subText = Util::toString(currentCount) + "/" + Util::toString(itemStack.m_count);
-            if (currentCount >= itemStack.m_count)
+            std::string subText = Util::toString(currentCount) + "/" + Util::toString(disp.itemStack.m_count);
+            if (currentCount >= disp.itemStack.m_count)
             {
                 font.drawShadow(subText, x, y, 0xFFF0F0F0);
             }

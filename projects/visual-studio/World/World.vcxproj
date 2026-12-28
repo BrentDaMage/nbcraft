@@ -290,6 +290,7 @@
     <ClCompile Include="$(MC_ROOT)\source\world\inventory\FillingContainer.cpp" />
     <ClCompile Include="$(MC_ROOT)\source\world\inventory\CreativeMenuBase.cpp" />
     <ClCompile Include="$(MC_ROOT)\source\world\inventory\CreativeMenu_Pocket.cpp" />
+    <ClCompile Include="$(MC_ROOT)\source\world\item\crafting\ItemPack.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="$(MC_ROOT)\source\world\entity\Entity.hpp" />
@@ -519,6 +520,7 @@
     <ClInclude Include="$(MC_ROOT)\source\world\inventory\FillingContainer.hpp" />
     <ClInclude Include="$(MC_ROOT)\source\world\inventory\CreativeMenuBase.hpp" />
     <ClInclude Include="$(MC_ROOT)\source\world\inventory\CreativeMenu_Pocket.hpp" />
+    <ClInclude Include="$(MC_ROOT)\source\world\item\crafting\ItemPack.hpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\NBT\NBT.vcxproj">

@@ -4,6 +4,7 @@ SingleInputRecipe::SingleInputRecipe(const ItemStack& ingredient, const ItemStac
     m_result(result)
 {
     m_ingredients.push_back(ingredient);
+    m_itemPack.add(ingredient);
 }
 
 SingleInputRecipe::~SingleInputRecipe()

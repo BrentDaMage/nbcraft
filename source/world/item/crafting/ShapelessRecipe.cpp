@@ -5,6 +5,11 @@ ShapelessRecipe::ShapelessRecipe(const ItemStack& result, const std::vector<Item
     m_result(result),
     m_ingredients(ingredients)
 {
+    for (size_t i = 0; i < m_ingredients.size(); i++)
+    {
+        const ItemStack& itemStack = m_ingredients[i];
+        m_itemPack.add(itemStack);
+    }
 }
 
 ShapelessRecipe::~ShapelessRecipe()

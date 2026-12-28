@@ -5,19 +5,25 @@
 #include "world/item/crafting/Recipe.hpp"
 #include "ScrollingPane.hpp"
 
-class CItem
+// "CraftItem", but "CItem" for short
+struct CItem
 {
-public:
-	const ItemStack* m_pItemStack;
+	struct IngredientDisplay
+	{
+		ItemStack itemStack;
+		ItemStack::Count count;
+	};
+
+	const ItemStack* pItemStack;
 	//_DWORD dword4;
 	//_DWORD dword8;
-	const Recipe* m_pRecipe;
-	std::string m_subtext;
-	std::string m_itemName2;
-	int m_unknown;
+	const Recipe* pRecipe;
+	std::string subtext;
+	std::string itemName2;
+	unsigned int maxCraftCount;
 	//_DWORD dword44;
-	int m_count;
-	//std::vector<ItemStack*> m_ingredients;
+	int count;
+	std::vector<IngredientDisplay> ingredients;
 };
 
 class ItemPane : public ScrollingPane
