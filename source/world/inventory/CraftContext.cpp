@@ -27,76 +27,72 @@ void CraftContext::HandleCompactItemStackList(std::vector<ItemStack>& compactLis
 	}
 }
 
-void CraftContext::HandleCompactInventoryList(std::vector<ItemStack>& compactList, Inventory* inventory, const ItemStack& carriedItem)
+void CraftContext::HandleCompactInventoryList(std::vector<ItemStack>& compactList, const Inventory& inventory, const ItemStack& carriedItem)
 {
-	HandleCompactItemStackList(compactList, inventory->getItems());
+	HandleCompactItemStackList(compactList, inventory.getItems());
 	if (!carriedItem.isEmpty()) handleCompactItemStackListAdd(compactList, carriedItem);
 }
 
-std::vector<ItemStack> CraftContext::getShapedIngredients(Recipe* recipe)
+std::vector<ItemStack> CraftContext::getShapedIngredients(const Recipe& recipe)
 {
-	if (!recipe) return std::vector<ItemStack>();
+	if (!recipe.isShaped())
+		return recipe.getIngredients();
 
-	if (!recipe->isShaped())
-		return recipe->getIngredients();
-
-	ShapedRecipe* shapedRecipe = (ShapedRecipe*)recipe;
+	const ShapedRecipe& shapedRecipe = (const ShapedRecipe&)recipe;
 
 	const int gridDimension = bIs2x2 ? 2 : 3;
-	const int rcpWidth = shapedRecipe->getWidth();
-	const int rcpHeight = shapedRecipe->getHeight();
+	const int rcpWidth = shapedRecipe.getWidth();
+	const int rcpHeight = shapedRecipe.getHeight();
 
 	std::vector<ItemStack> ingredientsGrid(gridDimension * gridDimension);
 
 	int rcpDimension = Mth::Max(rcpWidth, rcpHeight);
 	if (rcpDimension > gridDimension) return ingredientsGrid;
 	std::vector<ItemStack> ingredients(rcpDimension * rcpDimension);
-	for (size_t i = 0; i < recipe->getIngredients().size(); i++)
-		ingredients[rcpWidth < rcpHeight ? (i / rcpWidth) * rcpHeight + (i % rcpWidth) : i] = recipe->getIngredients()[i];
+	for (size_t i = 0; i < recipe.getIngredients().size(); i++)
+		ingredients[rcpWidth < rcpHeight ? (i / rcpWidth) * rcpHeight + (i % rcpWidth) : i] = recipe.getIngredients()[i];
 	for (size_t i = 0; i < ingredients.size(); i++)
 		ingredientsGrid[i > 1 && gridDimension > rcpDimension ? i + 1 : i] = ingredients[i];
 
 	return ingredientsGrid;
 }
 
-bool CraftContext::craft(Recipe* recipe)
+bool CraftContext::craft(const Recipe& recipe)
 {
 	if (!canCraft(recipe)) return false;
 
-	const std::vector<ItemStack>& invList = recipe->getIngredients();
+	const std::vector<ItemStack>& invList = recipe.getIngredients();
 
 	for (std::vector<ItemStack>::const_iterator it = invList.begin(); it != invList.end(); ++it)
 	{
 		const ItemStack& ing = *it;
 		if (ing.isEmpty()) continue;
-		pInventory->removeIngredient(ing);
+		inventory.removeIngredient(ing);
 		if (ing.getItem()->hasCraftingRemainingItem())
 		{
 			ItemStack remaining(ing.getItem()->getCraftingRemainingItem());
-			pInventory->add(remaining);
+			inventory.add(remaining);
 			if (!remaining.isEmpty())
-				pInventory->m_pPlayer->drop(remaining);
+				inventory.m_pPlayer->drop(remaining);
 		}
 	}
 
-	ItemStack resultItem = recipe->getResultItem();
-	pInventory->add(resultItem);
+	ItemStack resultItem = recipe.getResultItem();
+	inventory.add(resultItem);
 	if (!resultItem.isEmpty())
-		pInventory->m_pPlayer->drop(resultItem);
+		inventory.m_pPlayer->drop(resultItem);
 
 	return true;
 }
 
-bool CraftContext::canCraft(Recipe* recipe)
+bool CraftContext::canCraft(const Recipe& recipe)
 {
-	if (!recipe) return false;
-
 	bool canCraft = true;
 	bool isAllEmpty = true;
 	bool setsWarning = shouldSetWarning(recipe);
 	const std::vector<ItemStack>& ings = getShapedIngredients(recipe);
 	std::vector<ItemStack> invList;
-	HandleCompactInventoryList(invList, pInventory, pInventory->getCarried());
+	HandleCompactInventoryList(invList, inventory, inventory.getCarried());
 
 	for (size_t i1 = 0; i1 < ings.size(); i1++)
 	{

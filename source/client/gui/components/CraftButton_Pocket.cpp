@@ -1,4 +1,5 @@
 #include "CraftButton_Pocket.hpp"
+#include "GameMods.hpp"
 #include "common/Util.hpp"
 
 static const TextureAtlasSprite SPRITE_BUTTON          = TextureAtlasSprite(112, 0, 8, 67, "gui/spritesheet.png", 128, 128);
@@ -7,6 +8,9 @@ static const TextureAtlasSprite SPRITE_BUTTON_SELECTED = TextureAtlasSprite(120,
 CraftButton_Pocket::CraftButton_Pocket()
 	: Button(Util::EMPTY_STRING)
 {
+#ifdef ENH_EXTRA_POCKET_CRAFT_SOUNDS
+    m_bHasSound = false;
+#endif
 }
 
 void CraftButton_Pocket::renderBg(Minecraft* pMinecraft, const MenuPointer& pointer)

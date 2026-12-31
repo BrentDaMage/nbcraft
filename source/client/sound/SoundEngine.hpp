@@ -41,6 +41,8 @@ public:
     void playUI(const std::string& name, float volume = 1.0f, float pitch = 1.0f);
     void playMusic(const std::string& name);
 
+    bool hasSound(const std::string& name) const { return m_sounds.has(name); }
+
 public:
     SoundSystem* m_pSoundSystem;
 

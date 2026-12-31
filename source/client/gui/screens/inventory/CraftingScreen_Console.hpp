@@ -6,9 +6,6 @@
 
 class CraftingScreen_Console : public ContainerScreen
 {
-private:
-    static Container* creativeGrid;
-
 public:
     class CraftingTabLayout : public TabLayout
     {

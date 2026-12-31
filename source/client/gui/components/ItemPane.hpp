@@ -15,13 +15,9 @@ struct CItem
 	};
 
 	const ItemStack* pItemStack;
-	//_DWORD dword4;
-	//_DWORD dword8;
 	const Recipe* pRecipe;
-	std::string subtext;
-	std::string itemName2;
+	std::string name;
 	unsigned int maxCraftCount;
-	//_DWORD dword44;
 	int count;
 	std::vector<IngredientDisplay> ingredients;
 };

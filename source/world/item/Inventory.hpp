@@ -44,7 +44,7 @@ public:
 
 	bool hasUnlimitedResource(const ItemStack& item) const;
 
-    void tick();
+	void tick();
 
 	ItemStack& getArmor(Item::EquipmentSlot slotNo);
 	ItemStack& getSelectedItem();
@@ -54,9 +54,9 @@ public:
 	int removeIngredient(const ItemStack&);
 
 	void setCarried(const ItemStack& item);
-	ItemStack& getCarried();
+	ItemStack& getCarried() { return m_carried; }
 
-	const std::vector<ItemStack>& getItems();
+	const std::vector<ItemStack>& getItems() const { return m_items; }
 
 	void pickItem(int itemID, int data, int maxHotBarSlot);
 	void selectItem(int itemID, int maxHotBarSlot);

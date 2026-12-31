@@ -9,7 +9,7 @@ public:
 	CraftButton_Console(int slotIndex, ClientCraftContext* craftContext, int size = 54);
 
 protected:
-	void _renderResultItem(Minecraft*, Recipe*, int x, int y);
+	void _renderResultItem(Minecraft&, const Recipe&, int x, int y);
 	bool _canScroll();
 
 public:
@@ -20,7 +20,7 @@ public:
 	void handleScroll(float force) override;
 	bool areaNavigation(Minecraft*, AreaNavigation::Direction) override;
 
-	Recipe* getRecipe()
+	const Recipe* getRecipe()
 	{
 		if (isSelected())
 			return m_pCraftContext->selectedRecipes.empty() ? nullptr : m_pCraftContext->selectedRecipes[0];

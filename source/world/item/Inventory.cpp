@@ -309,16 +309,6 @@ void Inventory::setCarried(const ItemStack& carried)
 	//m_pPlayer->carriedChanged(carried);
 }
 
-ItemStack& Inventory::getCarried()
-{
-	return m_carried;
-}
-
-const std::vector<ItemStack>& Inventory::getItems()
-{
-	return m_items;
-}
-
 void Inventory::pickItem(int itemID, int data, int maxHotBarSlot)
 {
 	Item* selectItem = Item::items[itemID];

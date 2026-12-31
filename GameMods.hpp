@@ -55,6 +55,7 @@
 #define ENH_NEW_FEEDBACK_INDICATOR 	       // Use the new mesh-based interaction feedback indicator.
 #define ENH_FOV_MODIFIER 	               // Smooth FOV modifier - provides flying FOV boost and adjustable FOV slider
 #define ENH_SPAWN_EGGS                     // Adds spawn eggs to the Creative inventory for spawning mobs
+//#define ENH_EXTRA_POCKET_CRAFT_SOUNDS    // Uses contextual sounds (from Console) for the Pocket crafting screen rather than "random.click"
 
 // TODO: Implement this permanently?
 #define ENH_IMPROVED_SAVING     	       // Improve world saving. The original Minecraft doesn't always really save for some reason

@@ -12,16 +12,16 @@ struct ClientCraftContext : public CraftContext
 	Recipes::RecipeList selectedRecipes;
 	int8_t selectionOffset;
 
-	ClientCraftContext(Inventory* inv, std::vector<SlotDisplay>* slotDisplays, bool is2x2) 
+	ClientCraftContext(Inventory& inv, std::vector<SlotDisplay>* slotDisplays, bool is2x2) 
 		: CraftContext(inv, is2x2)
 		, slotDisplays(slotDisplays)
 		, selectionOffset(0)
 	{
 	}
 
-	bool craft(Recipe*) override;
+	bool craft(const Recipe&) override;
 
-	Recipe* getSelectedRecipe()
+	const Recipe* getSelectedRecipe()
 	{
 		int selectedIndex = selectionOffset == 1 ? 1 : selectionOffset == -1 ? selectedRecipes.size() - 1 : 0;
 		return selectedIndex >= 0 && size_t(selectedIndex) < selectedRecipes.size() ? selectedRecipes[selectedIndex] : nullptr;
@@ -40,6 +40,6 @@ struct ClientCraftContext : public CraftContext
 		std::rotate(selectedRecipes.begin(), selectedRecipes.end() - offset, selectedRecipes.end());
 	}
 
-	bool shouldSetWarning(Recipe* recipe) override { return getSelectedRecipe() == recipe; }
+	bool shouldSetWarning(const Recipe& recipe) override { return getSelectedRecipe() == &recipe; }
 	void setWarning(int, bool) override;
 };

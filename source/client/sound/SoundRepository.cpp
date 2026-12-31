@@ -37,7 +37,7 @@ bool SoundRepository::get(const std::string& name, SoundDesc& sd)
 		return false;
 	}
 
-	int index = Mth::random(int(iter->second.size()));
+	int index = iter->second.size() > 1 ? Mth::random(int(iter->second.size())) : 0;
 
 	sd = iter->second[index];
 

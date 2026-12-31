@@ -7,6 +7,7 @@
 #include "client/gui/components/Button.hpp"
 #include "client/gui/components/ImageButton.hpp"
 #include "client/gui/components/ItemPane.hpp"
+#include "world/inventory/CraftContext.hpp"
 #include "world/item/crafting/Recipes.hpp"
 
 // originally called CraftAutoScreen
@@ -69,4 +70,5 @@ protected:
     int m_gridHeight;
     ItemPane* m_pItemPane;
     IntRectangle m_itemPaneRect;
+    CraftContext m_craftContext;
 };

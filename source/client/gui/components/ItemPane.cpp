@@ -119,7 +119,7 @@ void ItemPane::renderBatch(std::vector<GridItem>& items, float a)
             {
                 x = Gui::FloorAlignToScreenPixel(xOffs + 2.0f);
                 y = Gui::FloorAlignToScreenPixel(yOffs + 6.0f);
-                font.drawShadow(cItem.subtext, x, y, 0xFFF0F0F0);
+                font.drawShadow(cItem.name, x, y, 0xFFF0F0F0);
 
                 {
                     MatrixStack::Ref matrix = MatrixStack::World.push();
@@ -134,11 +134,11 @@ void ItemPane::renderBatch(std::vector<GridItem>& items, float a)
             {
                 x = Gui::FloorAlignToScreenPixel(xOffs + 3.0f);
                 y = Gui::FloorAlignToScreenPixel(yOffs + 7.0f);
-                font.draw(cItem.subtext, x, y, 0xC0AAAAAA);
+                font.draw(cItem.name, x, y, 0xC0AAAAAA);
 
                 x = Gui::FloorAlignToScreenPixel(xOffs + 2.0f);
                 y = Gui::FloorAlignToScreenPixel(yOffs + 6.0f);
-                font.draw(cItem.subtext, x, y, 0xC0635558);
+                font.draw(cItem.name, x, y, 0xC0635558);
 
                 {
                     MatrixStack::Ref matrix = MatrixStack::World.push();

@@ -9,7 +9,7 @@
 CraftingScreen_Console::CraftingScreen_Console(Inventory* inventory, const TilePos& tilePos, bool is2x2) : ContainerScreen(new CraftingMenu(inventory, tilePos, is2x2))
     , m_tabLayout(this)
     , m_craftLayout(this)
-    , m_craftContext(inventory, &m_slotDisplays, is2x2)
+    , m_craftContext(*inventory, &m_slotDisplays, is2x2)
 {
     m_uiTheme = UI_CONSOLE;
     m_imageWidth = is2x2 ? 591 : 689;
@@ -62,7 +62,9 @@ void CraftingScreen_Console::handleUserAction(const ActionInfo& action)
 {
     if (m_pMinecraft->getOptions()->isAction(AID_MENU_OK, action))
     {
-        m_craftContext.craft(m_craftContext.getSelectedRecipe());
+        const Recipe* pRecipe = m_craftContext.getSelectedRecipe();
+        if (pRecipe)
+            m_craftContext.craft(*pRecipe);
     }
 
     ContainerScreen::handleUserAction(action);
@@ -117,7 +119,10 @@ void CraftingScreen_Console::_renderLabels()
 
     const int gridSize = ((CraftingMenu*)m_pMenu)->m_pCraftSlots->getContainerSize();
 
-    std::vector<ItemStack> ings = m_craftContext.getShapedIngredients(m_craftContext.getSelectedRecipe());
+    std::vector<ItemStack> ings;
+    const Recipe* pRecipe = m_craftContext.getSelectedRecipe();
+    if (pRecipe)
+        ings = m_craftContext.getShapedIngredients(*pRecipe); 
 
     for (int i = 0; i <= gridSize; ++i)
     {

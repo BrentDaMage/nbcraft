@@ -9,13 +9,13 @@ CraftButton_Console::CraftButton_Console(int groupIndex, ClientCraftContext* cra
 {
 }
 
-void CraftButton_Console::_renderResultItem(Minecraft* mc, Recipe* recipe, int x, int y)
+void CraftButton_Console::_renderResultItem(Minecraft& mc, const Recipe& recipe, int x, int y)
 {
 	MatrixStack::Ref matrix = MatrixStack::World.push();
 	float off = 3 * m_width / 50.0f;
 	matrix->translate(Vec3(x + off, y + off, 0.0f));
 	matrix->scale(m_width / 18);
-	ItemRenderer::singleton().renderGuiItem(*mc, recipe->getResultItem(), 0, 0, Color(1.0f, 1.0f, 1.0f, m_pCraftContext->canCraft(recipe) ? 1.0f : 0.5f));
+	ItemRenderer::singleton().renderGuiItem(mc, recipe.getResultItem(), 0, 0, Color(1.0f, 1.0f, 1.0f, m_pCraftContext->canCraft(recipe) ? 1.0f : 0.5f));
 }
 
 bool CraftButton_Console::_canScroll()
@@ -28,20 +28,21 @@ void CraftButton_Console::renderBg(Minecraft* pMinecraft, const MenuPointer& poi
 	if (!isSelected()) return;
 
 	Recipes::RecipeList& recipeList = m_pCraftContext->selectedRecipes;
+	Textures& textures = *pMinecraft->m_pTextures;
 
 	if (recipeList.size() > 2)
 	{
-		blitSprite(*pMinecraft->m_pTextures, "gui/console/CraftingPanels/Crafting_3SlotLargeV.png", m_xPos - 13, m_yPos - 102, 80, 258);
-		_renderResultItem(pMinecraft, recipeList[recipeList.size() - 1], m_xPos, m_yPos - m_height);
-		_renderResultItem(pMinecraft, recipeList[1], m_xPos, m_yPos + m_height);
+		blitSprite(textures, "gui/console/CraftingPanels/Crafting_3SlotLargeV.png", m_xPos - 13, m_yPos - 102, 80, 258);
+		_renderResultItem(*pMinecraft, *recipeList[recipeList.size() - 1], m_xPos, m_yPos - m_height);
+		_renderResultItem(*pMinecraft, *recipeList[1], m_xPos, m_yPos + m_height);
 	}
 	else if (recipeList.size() > 1)
 	{
-		blitSprite(*pMinecraft->m_pTextures, "gui/console/CraftingPanels/Crafting_2SlotLargeV.png", m_xPos - 13, m_yPos - 48, 80, 204);
-		_renderResultItem(pMinecraft, recipeList[1], m_xPos, m_yPos + m_height);
+		blitSprite(textures, "gui/console/CraftingPanels/Crafting_2SlotLargeV.png", m_xPos - 13, m_yPos - 48, 80, 204);
+		_renderResultItem(*pMinecraft, *recipeList[1], m_xPos, m_yPos + m_height);
 	}
 
-	blitSprite(*pMinecraft->m_pTextures, "gui/console/CraftingPanels/Craft_Highlight_L_Small.png", m_xPos - 9, m_yPos - 9 + (m_pCraftContext->selectionOffset * m_height), 72, 72);
+	blitSprite(textures, "gui/console/CraftingPanels/Craft_Highlight_L_Small.png", m_xPos - 9, m_yPos - 9 + (m_pCraftContext->selectionOffset * m_height), 72, 72);
 }
 
 void CraftButton_Console::render(Minecraft* pMinecraft, const MenuPointer& pointer)
@@ -55,10 +56,10 @@ void CraftButton_Console::render(Minecraft* pMinecraft, const MenuPointer& point
 
 	renderBg(pMinecraft, pointer);
 
-	Recipe* recipe = getRecipe();
+	const Recipe* recipe = getRecipe();
 
 	if (recipe)
-		_renderResultItem(pMinecraft, recipe, m_xPos, m_yPos);
+		_renderResultItem(*pMinecraft, *recipe, m_xPos, m_yPos);
 }
 
 bool CraftButton_Console::isHovered(Minecraft* mc, const MenuPointer& pointer)
@@ -95,7 +96,11 @@ void CraftButton_Console::pressed(Minecraft*, const MenuPointer& pointer)
 		m_pCraftContext->selectionOffset = 0;
 
 	if (isSelected())
-		m_pCraftContext->craft(m_pCraftContext->getSelectedRecipe());
+	{
+		const Recipe* pRecipe = m_pCraftContext->getSelectedRecipe();
+		if (pRecipe)
+			m_pCraftContext->craft(*pRecipe);
+	}
 }
 
 void CraftButton_Console::handleScroll(float force)

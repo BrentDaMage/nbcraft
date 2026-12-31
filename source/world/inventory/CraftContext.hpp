@@ -8,26 +8,26 @@ class ItemStack;
 
 struct CraftContext
 {
-	Inventory* pInventory;
+	Inventory& inventory;
 	bool bIs2x2;
 
-	CraftContext(Inventory* inv, bool is2x2)
-		: pInventory(inv)
+	CraftContext(Inventory& inv, bool is2x2)
+		: inventory(inv)
 		, bIs2x2(is2x2)
 	{
 	}
 
 	static void HandleCompactItemStackList(std::vector<ItemStack>& compactList, const std::vector<ItemStack>& items);
-	static void HandleCompactInventoryList(std::vector<ItemStack>& compactList, Inventory* inventory, const ItemStack& carriedItem);
+	static void HandleCompactInventoryList(std::vector<ItemStack>& compactList, const Inventory& inventory, const ItemStack& carriedItem);
 
-	std::vector<ItemStack> getShapedIngredients(Recipe* recipe);
+	std::vector<ItemStack> getShapedIngredients(const Recipe& recipe);
 
-	virtual bool craft(Recipe*);
+	virtual bool craft(const Recipe&);
 
-	bool canCraft(Recipe* recipe);
+	bool canCraft(const Recipe&);
 
 	//Display methods, overriden by ClientCraftContext
 
-	virtual bool shouldSetWarning(Recipe*) { return false; }
+	virtual bool shouldSetWarning(const Recipe&) { return false; }
 	virtual void setWarning(int, bool) {}
 };

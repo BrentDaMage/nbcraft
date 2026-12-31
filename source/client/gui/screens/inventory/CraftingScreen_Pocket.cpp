@@ -1,4 +1,5 @@
 #include "CraftingScreen_Pocket.hpp"
+#include "GameMods.hpp"
 #include "common/Util.hpp"
 #include "client/locale/Language.hpp"
 #include "client/renderer/entity/ItemRenderer.hpp"
@@ -49,6 +50,7 @@ CraftingScreen_Pocket::CraftingScreen_Pocket(Inventory& inventory, int gridWidth
     , m_gridWidth(gridWidth)
     , m_gridHeight(gridHeight)
     , m_pItemPane(nullptr)
+    , m_craftContext(inventory, gridWidth == 2 && gridHeight == 2)
 {
 }
 
@@ -191,7 +193,32 @@ void CraftingScreen_Pocket::_onItemSelected(CItem* pCItem, int categoryId)
 
 void CraftingScreen_Pocket::_craftSelectedItem()
 {
-    // @TODO
+    SoundEngine& soundEngine = *m_pMinecraft->m_pSoundEngine;
+
+    if (m_pSelectedItem && m_pSelectedItem->pRecipe)
+    {
+        if (m_pSelectedItem->maxCraftCount > 0)
+        {
+            const Recipe& recipe = *m_pSelectedItem->pRecipe;
+
+            if (m_craftContext.craft(recipe))
+            {
+#ifdef ENH_EXTRA_POCKET_CRAFT_SOUNDS
+                soundEngine.playUI("random.pop");
+#endif
+                _recheckRecipes();
+                return;
+            }
+        }
+    }
+
+#ifdef ENH_EXTRA_POCKET_CRAFT_SOUNDS
+    static bool hasCraftFailSound = soundEngine.hasSound(C_SOUND_UI_CRAFTFAIL);
+    if (hasCraftFailSound)
+        soundEngine.playUI(C_SOUND_UI_CRAFTFAIL);
+    else
+        soundEngine.playUI(C_SOUND_BTN_CLICK);
+#endif
 }
 
 void CraftingScreen_Pocket::_addItem(const Recipe& recipe, Recipes::Group_Pocket group)
@@ -204,10 +231,8 @@ void CraftingScreen_Pocket::_addItem(const Recipe& recipe, Recipes::Group_Pocket
     {
         pCItem->pItemStack = &resultItem;
         pCItem->pRecipe = &recipe;
-        pCItem->subtext = itemName;
-        pCItem->itemName2 = itemName;
+        pCItem->name = itemName;
         pCItem->maxCraftCount = 0;
-        //pCItem->dword44 = 0;
         pCItem->count = 0;
     }
 
@@ -428,10 +453,22 @@ void CraftingScreen_Pocket::init()
         for (size_t j = 0; j < recipeList.size(); j++)
         {
             Recipe* pRecipe = recipeList[j];
-            if (pRecipe && pRecipe->size() <= gridSize)
+            if (!pRecipe)
+                continue;
+
+            Recipe& recipe = *pRecipe;
+
+            if (recipe.size() > gridSize)
+                continue;
+
+            if (recipe.isShaped())
             {
-                _addItem(*pRecipe, (Recipes::Group_Pocket)i);
+                ShapedRecipe& shapedRecipe = (ShapedRecipe&)recipe;
+                if (shapedRecipe.getWidth() > m_gridWidth || shapedRecipe.getHeight() > m_gridHeight)
+                    continue;
             }
+
+            _addItem(recipe, (Recipes::Group_Pocket)i);
         }
     }
 

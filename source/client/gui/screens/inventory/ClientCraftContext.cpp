@@ -1,16 +1,18 @@
 #include "ClientCraftContext.hpp"
 #include "client/gui/screens/inventory/ContainerScreen.hpp"
 
-bool ClientCraftContext::craft(Recipe* recipe)
+bool ClientCraftContext::craft(const Recipe& recipe)
 {
 	Minecraft& mc = Minecraft::singleton();
+	SoundEngine& soundEngine = *mc.m_pSoundEngine;
+
 	if (CraftContext::craft(recipe)) 
 	{
-		mc. m_pSoundEngine->playUI("random.pop");
+		soundEngine.playUI("random.pop");
 		return true;
 	}
 	else
-		mc.m_pSoundEngine->playUI(C_SOUND_UI_CRAFTFAIL);
+		soundEngine.playUI(C_SOUND_UI_CRAFTFAIL);
 
 	return false;
 }

@@ -18,7 +18,8 @@ class SoundRepository
 public:
 	void add(const std::string& name, SoundDesc& sd);
 	bool get(const std::string& name, SoundDesc& sd);
+	bool has(const std::string& name) const { return m_repo.find(name) != m_repo.end();  }
 
-public:
+private:
 	std::map<std::string, std::vector<SoundDesc> > m_repo;
 };
