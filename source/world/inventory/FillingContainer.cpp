@@ -238,6 +238,9 @@ Container::StackID FillingContainer::_getSlotWithRemainingSpace(const ItemStack&
 		if (!slotItem.isStackable())
 			continue;
 
+		if (slotItem.m_count >= slotItem.getMaxStackSize())
+			continue;
+
 		if (slotItem.m_count >= getMaxStackSize())
 			continue;
 
@@ -370,7 +373,7 @@ bool FillingContainer::removeResource(const ItemStack& item)
 		else
 			stackId = _getNonEmptySlot(itemId, auxValue);
 
-		if (stackId < 0)
+		if (stackId < 0 || stackId == INVALID_SLOT)
 			return false;
 
 		ItemStack& slotItem = _getItem(stackId);
