@@ -58,6 +58,18 @@ void InventoryScreen_Pocket::_setupPositions()
 	m_clippingArea.y = 0;
 	m_clippingArea.w = Gui::InvGuiScale * Minecraft::GetWidthL();
 	m_clippingArea.h = Gui::GuiScale * 24.0f;
+
+	int v4 = m_width - 20;
+	if (m_width - 20 < 0)
+		v4 = m_width + 11;
+	int v5 = v4 >> 5;
+	v5 *= 32;
+	int v6 = m_width - v5;
+
+	IntRectangle areaRect(v6 / 2, 30, v5, m_height - 56);
+
+	m_inventoryPane->setPosition(areaRect, 4.0f);
+	m_inventoryPane->m_paddingX = v6 / 2;
 }
 
 void InventoryScreen_Pocket::_buttonClicked(Button* pButton)
@@ -74,30 +86,13 @@ void InventoryScreen_Pocket::_buttonClicked(Button* pButton)
 
 void InventoryScreen_Pocket::init()
 {
-    int v4 = m_width - 20;
-    if (m_width - 20 < 0)
-        v4 = m_width + 11;
-    int v5 = v4 >> 5;
-    //this->dword188 = v5;
-    v5 *= 32;
-    int v6 = m_width - v5;
-
-    IntRectangle areaRect(v6 / 2, 30, v5, m_height - 56);
 	ContainerMenu& containerMenu = *_getContainerMenu();
 
 	std::vector<Slot*>& hotbarSlots = containerMenu.getSlotsByGroup(Slot::HOTBAR);
 	std::vector<Slot*>& inventorySlots = containerMenu.getSlotsByGroup(Slot::INVENTORY);
 	int itemSlotsCount = hotbarSlots.size() + inventorySlots.size();
 
-	m_inventoryPane = new InventoryPane_Pocket(*this, *m_pMinecraft,
-		areaRect,
-        m_width,
-        4.0f,
-		itemSlotsCount
-	);
-	m_inventoryPane->m_paddingX = v6 / 2;
-	//this->dword184 = itemSlotsCount;
-	//this->dword180 = (itemSlotsCount - 1) / this->dword188 + 1;
+	m_inventoryPane = new InventoryPane_Pocket(*this, *m_pMinecraft, itemSlotsCount);
 
 	ImageDef exitImg;
 	{
@@ -117,8 +112,6 @@ void InventoryScreen_Pocket::init()
 	m_btnExit.m_width = 19;
 	m_btnExit.m_height = 19;
 	m_btnExit.m_bScaleOnPress = false;
-
-	_setupPositions();
 
 	_addElement(m_header);
 	_addElement(m_btnExit);
@@ -183,11 +176,6 @@ void InventoryScreen_Pocket::handleUserAction(const ActionInfo& info)
 	{
 		Screen::handleUserAction(info);
 	}
-}
-
-bool InventoryScreen_Pocket::isPauseScreen()
-{
-	return false;
 }
 
 bool InventoryScreen_Pocket::addItem(const InventoryPane_Pocket& pane, Container::SlotID slotId)

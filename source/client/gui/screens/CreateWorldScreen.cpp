@@ -11,14 +11,15 @@
 
 static char g_CreateWorldFilterArray[] = { '/','\n','\r','\x09','\0','\xC','`','?','*','\\','<','>','|','"',':' };
 
-CreateWorldScreen::CreateWorldScreen(Screen* parent) :
-	m_pParent(parent),
-	m_textName(this, 0, 0, 0, 0, "", "Unnamed world"),
-	m_textSeed(this, 0, 0, 0, 0, ""),
-	m_btnGameMode("Game Mode"),
-	m_btnBack("Cancel"),
-	m_btnCreate("Create New World"),
-	m_gameMode(GAME_TYPE_SURVIVAL)
+CreateWorldScreen::CreateWorldScreen(Screen* parent)
+	: m_pParent(parent)
+	, m_bCramped(false)
+	, m_textName(this, 0, 0, 0, 0, "", "Unnamed world")
+	, m_textSeed(this, 0, 0, 0, 0, "")
+	, m_btnGameMode("Game Mode")
+	, m_btnBack("Cancel")
+	, m_btnCreate("Create New World")
+	, m_gameMode(GAME_TYPE_SURVIVAL)
 {
 	m_bDeletePrevious = false;
 }
@@ -57,6 +58,48 @@ std::string CreateWorldScreen::GetUniqueLevelName(LevelStorageSource* pSource, c
 	return out;
 }
 
+void CreateWorldScreen::_setupPositions()
+{
+	m_bCramped = 100 + 32 + 58 + 16 > m_height;
+
+	bool touchscreen = m_pMinecraft->useTouchscreen();
+
+	m_textName.m_height = m_textSeed.m_height = 20;
+
+	// provide thicker buttons for pressing on touchscreen and match the rest of the ui
+	if (!touchscreen)
+		m_btnBack.m_height = m_btnCreate.m_height = m_btnGameMode.m_height = m_textName.m_height = m_textSeed.m_height = 20;
+
+	m_textName.m_width  = m_textSeed.m_width  = 200;
+	m_textName.m_xPos   = m_textSeed.m_xPos   = (m_width - 200) / 2;
+	m_textName.m_yPos = 60;
+	m_textSeed.m_yPos = 100;
+	m_btnGameMode.m_yPos  	= 140;
+	m_btnGameMode.m_width   = 150;
+	m_btnCreate.m_yPos  = m_height - 56;
+	m_btnCreate.m_yPos 	= m_btnBack.m_yPos 	  = m_height - 30 + ((touchscreen) ? 2 : 0); // on touchscreens, align the create/cancel buttons with previous screen's Y values
+	m_btnBack.m_xPos 	= (m_width / 2) + 5;
+	m_btnBack.m_width   = m_btnCreate.m_width = 150;
+
+	// 100 - yPos of textSeed
+	// 32  - offset + height of "Leave blank for random" text
+	// 58  - approximately the Y position of the create button
+	// 16  - extra offset for gamemode text to make sure it never overlaps with create new world / cancel
+	if (m_bCramped)
+	{
+		// crush everything down as much as we can
+		m_textName.m_yPos = 34;
+		m_textSeed.m_yPos = 69;
+		m_btnGameMode.m_yPos = m_textSeed.m_yPos + 24;
+		m_btnCreate.m_width -= 50;
+		m_btnBack.m_width -= 50;
+	}
+
+	// calculate after crush
+	m_btnGameMode.m_xPos = m_width / 2 - m_btnGameMode.m_width / 2;
+	m_btnCreate.m_xPos = m_width / 2 - m_btnCreate.m_width - 5;
+}
+
 void CreateWorldScreen::_buttonClicked(Button* pButton)
 {
 	if (pButton->getId() == m_btnBack.getId())
@@ -92,29 +135,8 @@ void CreateWorldScreen::_buttonClicked(Button* pButton)
 		m_gameMode = static_cast<GameType>((static_cast<int>(m_gameMode) + 1) % (GAME_TYPES_MAX + 1));
 }
 
-#define CRAMPED() (100 + 32 + 58 + 16 > m_height)
-
 void CreateWorldScreen::init()
 {
-	bool touchscreen = m_pMinecraft->useTouchscreen();
-
-	m_textName.m_height = m_textSeed.m_height = 20;
-
-	// provide thicker buttons for pressing on touchscreen and match the rest of the ui
-	if (!touchscreen)
-		m_btnBack.m_height = m_btnCreate.m_height = m_btnGameMode.m_height = m_textName.m_height = m_textSeed.m_height = 20;
-
-	m_textName.m_width  = m_textSeed.m_width  = 200;
-	m_textName.m_xPos   = m_textSeed.m_xPos   = (m_width - 200) / 2;
-	m_textName.m_yPos = 60;
-	m_textSeed.m_yPos = 100;
-	m_btnGameMode.m_yPos  	= 140;
-	m_btnGameMode.m_width   = 150;
-	m_btnCreate.m_yPos  = m_height - 56;
-	m_btnCreate.m_yPos 	= m_btnBack.m_yPos 	  = m_height - 30 + ((touchscreen) ? 2 : 0); // on touchscreens, align the create/cancel buttons with previous screen's Y values
-	m_btnBack.m_xPos 	= (m_width / 2) + 5;
-	m_btnBack.m_width   = m_btnCreate.m_width = 150;
-
 	_addElement(m_textName);
 	_addElement(m_textSeed);
 	_addElement(m_btnGameMode);
@@ -122,25 +144,6 @@ void CreateWorldScreen::init()
 	_addElement(m_btnBack);
 	m_textName.init(m_pFont);
 	m_textSeed.init(m_pFont);
-
-	// 100 - yPos of textSeed
-	// 32  - offset + height of "Leave blank for random" text
-	// 58  - approximately the Y position of the create button
-	// 16  - extra offset for gamemode text to make sure it never overlaps with create new world / cancel
-	bool crampedMode = CRAMPED();
-	if (crampedMode)
-	{
-		// crush everything down as much as we can
-		m_textName.m_yPos = 34;
-		m_textSeed.m_yPos = 69;
-		m_btnGameMode.m_yPos = m_textSeed.m_yPos + 24;
-		m_btnCreate.m_width -= 50;
-		m_btnBack.m_width -= 50;
-	}
-
-	// calculate after crush
-	m_btnGameMode.m_xPos = m_width / 2 - m_btnGameMode.m_width / 2;
-	m_btnCreate.m_xPos = m_width / 2 - m_btnCreate.m_width - 5;
 }
 
 void CreateWorldScreen::render(float f)
@@ -151,14 +154,12 @@ void CreateWorldScreen::render(float f)
 	const std::string gameTypeStr = GameTypeConv::GameTypeDescriptionToNonLocString(m_gameMode);
 	m_btnGameMode.setMessage("Game Mode: " + GameTypeConv::GameTypeToNonLocString(m_gameMode));
 
-	drawCenteredString(*m_pFont, "Create New World", m_width / 2, CRAMPED() ? 10 : 30, 0xFFFFFF);
+	drawCenteredString(*m_pFont, "Create New World", m_width / 2, m_bCramped ? 10 : 30, 0xFFFFFF);
 	drawString(*m_pFont, "World name",                    m_textName.m_xPos, m_textName.m_yPos - 10, 0xDDDDDD);
 	drawString(*m_pFont, "Seed for the World Generator",  m_textSeed.m_xPos, m_textSeed.m_yPos - 10, 0xDDDDDD);
-	
-	bool crampedMode = CRAMPED();
 
 	// Extra text not necessarily needed
-	if (crampedMode)
+	if (m_bCramped)
 		return;
 	
 	drawString(*m_pFont, "Leave blank for a random seed", m_textSeed.m_xPos, m_textSeed.m_yPos + 22, 0x999999);

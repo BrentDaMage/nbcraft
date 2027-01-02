@@ -18,6 +18,7 @@ public:
 	ChatScreen(bool slash = false);
 
 protected:
+	void _setupPositions() override;
 	void _buttonClicked(Button*) override;
 
 public:
@@ -27,7 +28,7 @@ public:
 	void handleUserAction(const ActionInfo& info) override;
     void handleTextChar(char) override;
 	void handleKeyboardClosed() override;
-	bool isPauseScreen() override;
+	bool isPauseScreen() const override { return false; }
 
 	void sendMessageAndExit();
 

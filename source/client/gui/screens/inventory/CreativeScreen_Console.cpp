@@ -25,10 +25,68 @@ CreativeScreen_Console::CreativeScreen_Console(Container* inventory) : Container
     _addTab("gui/console/icon_misc.png", "container.tab.misc");
 }
 
+void CreativeScreen_Console::_setupPositions()
+{
+    ContainerScreen::_setupPositions();
+
+    m_tabLayout.setPosition(m_leftPos, m_topPos - 3);
+}
+
+void CreativeScreen_Console::_addTab(const std::string& sprite, const std::string& name)
+{
+    m_tabLayout.m_elements.push_back(new TabButton(95, 78, name, SpriteDef(m_tabLayout.m_elements.empty() ? "gui/console/Graphics/Tab_Creative7_L.png" : m_tabLayout.m_elements.size() == 6 ? "gui/console/Graphics/Tab_Creative7_R.png" : "gui/console/Graphics/Tab_Creative7_M.png", IntRectangle()), SpriteDef(), SpriteDef(sprite, IntRectangle(0, 5, 48, 48))));
+}
+
+bool CreativeScreen_Console::_nextTab()
+{
+    m_tabLayout.areaNavigation(AreaNavigation::RIGHT);
+    return true;
+}
+
+bool CreativeScreen_Console::_prevTab()
+{
+    m_tabLayout.areaNavigation(AreaNavigation::LEFT);
+    return true;
+}
+
+void CreativeScreen_Console::_renderLabels()
+{
+    if (m_tabLayout.m_pSelectedElement)
+    {
+        const std::string& message = Language::get(m_tabLayout.m_pSelectedElement->getMessage());
+        m_pFont->drawScalable(message, m_imageWidth / 2 - m_pFont->width(message), 91, Color::TEXT_GREY);
+    }
+}
+
 void CreativeScreen_Console::_renderFg(float partialTicks)
 {
     ContainerScreen::_renderFg(partialTicks);
     m_tabLayout.renderSelected(m_pMinecraft, m_menuPointer);
+}
+
+void CreativeScreen_Console::_renderBg(float partialTicks)
+{
+    currentShaderColor = Color::WHITE;
+    blitTexture(*m_pMinecraft->m_pTextures, "gui/console/Graphics/Creative_Panel_7.png", m_leftPos, m_topPos, 0, 0, m_imageWidth, m_imageHeight, m_imageWidth, m_imageHeight);
+}
+
+SlotDisplay CreativeScreen_Console::_createSlotDisplay(const Slot& slot)
+{
+    constexpr int slotSize = 54;
+    if (slot.m_group == Slot::HOTBAR)
+    {
+        return SlotDisplay(83 + slot.m_stackId * slotSize, 414, slotSize, true);
+    }
+
+    int col = slot.m_stackId % 11;
+    int row = slot.m_stackId / 11;
+    return SlotDisplay(29 + col * slotSize, 124 + row * slotSize, slotSize, true);
+}
+
+void CreativeScreen_Console::init()
+{
+    ContainerScreen::init();
+    m_tabLayout.init(-3);
 }
 
 void CreativeScreen_Console::renderBackground()
@@ -118,57 +176,6 @@ void CreativeScreen_Console::slotClicked(Slot* slot, Container::SlotID slotId, M
             }
         }
     }
-}
-
-void CreativeScreen_Console::init()
-{
-    ContainerScreen::init();
-    m_tabLayout.init(m_leftPos, m_topPos - 3, -3);
-}
-
-void CreativeScreen_Console::_addTab(const std::string& sprite, const std::string& name)
-{
-    m_tabLayout.m_elements.push_back(new TabButton(95, 78, name, SpriteDef(m_tabLayout.m_elements.empty() ? "gui/console/Graphics/Tab_Creative7_L.png" : m_tabLayout.m_elements.size() == 6 ? "gui/console/Graphics/Tab_Creative7_R.png" : "gui/console/Graphics/Tab_Creative7_M.png", IntRectangle()), SpriteDef(), SpriteDef(sprite, IntRectangle(0, 5, 48, 48))));
-}
-
-bool CreativeScreen_Console::_nextTab()
-{
-    m_tabLayout.areaNavigation(AreaNavigation::RIGHT);
-    return true;
-}
-
-bool CreativeScreen_Console::_prevTab()
-{
-    m_tabLayout.areaNavigation(AreaNavigation::LEFT);
-    return true;
-}
-
-void CreativeScreen_Console::_renderLabels()
-{
-    if (m_tabLayout.m_pSelectedElement)
-    {
-        const std::string& message = Language::get(m_tabLayout.m_pSelectedElement->getMessage());
-        m_pFont->drawScalable(message, m_imageWidth / 2 - m_pFont->width(message), 91, Color::TEXT_GREY);
-    }
-}
-
-void CreativeScreen_Console::_renderBg(float partialTicks)
-{
-    currentShaderColor = Color::WHITE;
-    blitTexture(*m_pMinecraft->m_pTextures, "gui/console/Graphics/Creative_Panel_7.png", m_leftPos, m_topPos, 0, 0, m_imageWidth, m_imageHeight, m_imageWidth, m_imageHeight);
-}
-
-SlotDisplay CreativeScreen_Console::_createSlotDisplay(const Slot& slot)
-{
-    constexpr int slotSize = 54;
-    if (slot.m_group == Slot::HOTBAR)
-    {
-        return SlotDisplay(83 + slot.m_stackId * slotSize, 414, slotSize, true);
-    }
-
-    int col = slot.m_stackId % 11;
-    int row = slot.m_stackId / 11;
-    return SlotDisplay(29 + col * slotSize, 124 + row * slotSize, slotSize, true);
 }
 
 CreativeScreen_Console::CreativeTabLayout::CreativeTabLayout(CreativeScreen_Console* screen) : TabLayout(screen)

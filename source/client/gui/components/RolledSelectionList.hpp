@@ -15,7 +15,8 @@
 class RolledSelectionList : public GuiComponent
 {
 public:
-	RolledSelectionList(Minecraft*, int, int, int, int, int, int, int);
+	RolledSelectionList(Minecraft*);
+
 	virtual int getItemAtPosition(int, int);
 	virtual bool capXPosition();
 	virtual void tick();
@@ -38,6 +39,7 @@ public:
 	virtual void renderScrollBackground();
 	virtual void handleScrollWheel(float force);
 
+	void setPositions(int a, int b, int c, int d, int e, int f, int g);
 	int getItemAtXPositionRaw(int x);
 
 	// @NOTE: This is inlined.

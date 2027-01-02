@@ -15,6 +15,14 @@ DisconnectionScreen::DisconnectionScreen(const std::string& text) :
 {
 }
 
+void DisconnectionScreen::_setupPositions()
+{
+	m_btnOK.m_width = 128;
+
+	m_btnOK.m_xPos = (m_width / 2) - (m_btnOK.m_width / 2);
+	m_btnOK.m_yPos = m_height / 2;
+}
+
 void DisconnectionScreen::_buttonClicked(Button* pButton)
 {
 	m_pMinecraft->getScreenChooser()->pushStartScreen();;
@@ -22,11 +30,6 @@ void DisconnectionScreen::_buttonClicked(Button* pButton)
 
 void DisconnectionScreen::init()
 {
-	m_btnOK.m_width = 128;
-
-	m_btnOK.m_xPos = (m_width / 2) - (m_btnOK.m_width / 2);
-	m_btnOK.m_yPos = m_height / 2;
-
 	_addElement(m_btnOK);
 }
 

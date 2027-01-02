@@ -14,12 +14,12 @@
 
 #define C_ITEM_WIDTH C_SCROLLED_LIST_ITEM_WIDTH
 
-ScrolledSelectionList::ScrolledSelectionList(Minecraft* minecraft, int width, int height, int a5, int a6, int a7)
+ScrolledSelectionList::ScrolledSelectionList(Minecraft* minecraft)
 	: m_pMinecraft(minecraft)
-	, m_y0(float(a5))
-	, m_y1(float(a6))
-	, m_itemHeight(a7)
-	, m_x0(width)
+	, m_y0(0.0f)
+	, m_y1(0.0f)
+	, m_itemHeight(0)
+	, m_x0(0.0f)
 	, m_x1(0.0f)
 	, m_scrollAmount(0.0f)
 	, m_accumulatedScroll(0.0f)
@@ -34,8 +34,147 @@ ScrolledSelectionList::ScrolledSelectionList(Minecraft* minecraft, int width, in
 	, m_bRenderScrollbar(true)
 	, m_headerHeight(0)
 {
-	m_width = width;
-	m_height = height;
+}
+
+void ScrolledSelectionList::render(Minecraft* pMinecraft, const MenuPointer& pointer)
+{
+	mce::RenderContext& renderContext = mce::RenderContextImmediate::get();
+	const Timer& timer = pMinecraft->m_timer;
+
+	renderBackground(timer.m_partialTicks);
+
+	int nItems = getNumberOfItems();
+	Tesselator& t = Tesselator::instance;
+
+	checkInput(pointer);
+
+	if (m_accumulatedScroll)
+	{
+		float part = m_accumulatedScroll / 10;
+		m_scrollAmount += part;
+		m_accumulatedScroll = part < 0 ? Mth::Min(m_accumulatedScroll - part, 0.0f) : Mth::Max(m_accumulatedScroll - part, 0.0f);
+	}
+
+	capYPosition();
+
+	if (m_bDecelerating)
+	{
+		m_scrollAmount += m_scrollVelocity;
+		m_scrollVelocity *= 0.92f;
+		if (m_scrollVelocity > -0.1f && m_scrollVelocity < 0.1f)
+			m_bDecelerating = false;
+		capYPosition();
+	}
+
+	m_pMinecraft->m_pTextures->loadAndBindTexture("gui/background.png");
+
+	renderScrollBackground();
+
+	int itemX = m_width / 2 - (C_ITEM_WIDTH - 4) / 2;
+	int scrollY = int(m_y0 + 4 - float(int(m_scrollAmount)));
+
+	if (m_bRenderHeader)
+		renderHeader(itemX, scrollY, t);
+
+	// Note, X/Y are the lower left's X/Y coordinates, not the upper left's.
+	int lowerY = (Minecraft::GetHeightL() - int(m_y1 * Gui::GuiScale)) * Minecraft::GetRenderScaleMultiplier();
+	int upperY = (Minecraft::GetHeightL() - int(m_y0 * Gui::GuiScale)) * Minecraft::GetRenderScaleMultiplier();
+
+	{
+		mce::EnableScissorTest scissor(0, lowerY, Minecraft::GetWidthP(), upperY - lowerY);
+
+		for (int i = 0; i < nItems; i++)
+		{
+			float itemY = float(m_headerHeight + scrollY + i * m_itemHeight);
+			if (m_y1 < itemY)
+				continue;
+
+			float lowerY = itemY + m_itemHeight - 4;
+			if (lowerY < m_y0)
+				continue;
+
+			if (m_bRenderSelection && isSelectedItem(i))
+			{
+				t.begin(8);
+				t.color(0x808080);
+				t.vertexUV(float(m_width) / 2.0f - C_ITEM_WIDTH / 2.0f, lowerY + 2.0f, 0.0f, 0.0f, 1.0f);
+				t.vertexUV(float(m_width) / 2.0f + C_ITEM_WIDTH / 2.0f, lowerY + 2.0f, 0.0f, 1.0f, 1.0f);
+				t.vertexUV(float(m_width) / 2.0f + C_ITEM_WIDTH / 2.0f, itemY - 2.0f, 0.0f, 1.0f, 0.0f);
+				t.vertexUV(float(m_width) / 2.0f - C_ITEM_WIDTH / 2.0f, itemY - 2.0f, 0.0f, 0.0f, 0.0f);
+				t.color(0x000000);
+				t.vertexUV(float(m_width) / 2.0f - C_ITEM_WIDTH / 2.0f + 1, lowerY + 1.0f, 0.0f, 0.0f, 1.0f);
+				t.vertexUV(float(m_width) / 2.0f + C_ITEM_WIDTH / 2.0f - 1, lowerY + 1.0f, 0.0f, 1.0f, 1.0f);
+				t.vertexUV(float(m_width) / 2.0f + C_ITEM_WIDTH / 2.0f - 1, itemY - 1.0f, 0.0f, 1.0f, 0.0f);
+				t.vertexUV(float(m_width) / 2.0f - C_ITEM_WIDTH / 2.0f + 1, itemY - 1.0f, 0.0f, 0.0f, 0.0f);
+				t.draw(m_materials.ui_fill_gradient);
+			}
+
+			renderItem(i, itemX, int(itemY), m_itemHeight - 4, pointer, t);
+		}
+	}
+
+	renderHoleBackground(0.0f, m_y0,     255, 255);
+	renderHoleBackground(m_y1, m_height, 255, 255);
+
+	renderContext.setShadeMode(mce::SHADE_MODE_SMOOTH);
+
+	t.begin(8);
+	t.color(0x000000, 0);
+	t.vertexUV(m_x1, m_y0 + 4.0f, 0.0f, 0.0f, 1.0f);
+	t.vertexUV(m_x0, m_y0 + 4.0f, 0.0f, 1.0f, 1.0f);
+	t.color(0x000000, 255);
+	t.vertexUV(m_x0, m_y0, 0.0f, 1.0f, 0.0f);
+	t.vertexUV(m_x1, m_y0, 0.0f, 0.0f, 0.0f);
+
+	t.color(0x000000, 255);
+	t.vertexUV(m_x1, m_y1, 0.0f, 0.0f, 1.0f);
+	t.vertexUV(m_x0, m_y1, 0.0f, 1.0f, 1.0f);
+	t.color(0x000000, 0);
+	t.vertexUV(m_x0, m_y1 - 4.0f, 0.0f, 1.0f, 0.0f);
+	t.vertexUV(m_x1, m_y1 - 4.0f, 0.0f, 0.0f, 0.0f);
+	t.draw(m_materials.ui_fill_gradient);
+
+	int yDiff = getMaxPosition() - (m_y1 - m_y0 - 4);
+	if (m_bRenderScrollbar && yDiff > 0)
+	{
+		int barHeight = (m_y1 - m_y0) * (m_y1 - m_y0) / getMaxPosition();
+		if (barHeight < 32)
+			barHeight = 32;
+
+		if (barHeight > m_y1 - m_y0 - 8)
+			barHeight = m_y1 - m_y0 - 8;
+
+		int barTop = (int)m_scrollAmount * (m_y1 - m_y0 - barHeight) / yDiff + m_y0;
+		if (barTop < m_y0)
+			barTop = m_y0;
+
+		int barLeft = m_width / 2 + 124;
+		int barRight = barLeft + 6;
+
+		t.begin(12);
+		t.color(0x000000);
+		t.vertexUV(barLeft,  m_y1, 0.0f, 0.0f, 1.0f);
+		t.vertexUV(barRight, m_y1, 0.0f, 1.0f, 1.0f);
+		t.vertexUV(barRight, m_y0, 0.0f, 1.0f, 0.0f);
+		t.vertexUV(barLeft,  m_y0, 0.0f, 0.0f, 0.0f);
+
+		t.color(0x808080);
+		t.vertexUV(barLeft, (barTop + barHeight), 0.0f, 0.0f, 1.0f);
+		t.vertexUV(barRight, (barTop + barHeight), 0.0f, 1.0f, 1.0f);
+		t.vertexUV(barRight, barTop, 0.0f, 1.0f, 0.0f);
+		t.vertexUV(barLeft, barTop, 0.0f, 0.0f, 0.0f);
+
+		t.color(0xC0C0C0);
+		t.vertexUV(barLeft, (barTop + barHeight - 1), 0.0f, 0.0f, 1.0f);
+		t.vertexUV((barRight - 1), (barTop + barHeight - 1), 0.0f, 1.0f, 1.0f);
+		t.vertexUV((barRight - 1), barTop, 0.0f, 1.0f, 0.0f);
+		t.vertexUV(barLeft, barTop, 0.0f, 0.0f, 0.0f);
+		t.draw(m_materials.ui_fill_gradient);
+	}
+
+	renderDecorations(pointer);
+
+	renderContext.setShadeMode(mce::SHADE_MODE_FLAT);
 }
 
 void ScrolledSelectionList::setRenderSelection(bool b)
@@ -197,147 +336,6 @@ void ScrolledSelectionList::checkInput(const MenuPointer& pointer)
 	}
 }
 
-void ScrolledSelectionList::render(Minecraft* pMinecraft, const MenuPointer& pointer)
-{
-	mce::RenderContext& renderContext = mce::RenderContextImmediate::get();
-	const Timer& timer = pMinecraft->m_timer;
-
-	renderBackground(timer.m_partialTicks);
-
-	int nItems = getNumberOfItems();
-	Tesselator& t = Tesselator::instance;
-
-	checkInput(pointer);
-
-	if (m_accumulatedScroll)
-	{
-		float part = m_accumulatedScroll / 10;
-		m_scrollAmount += part;
-		m_accumulatedScroll = part < 0 ? Mth::Min(m_accumulatedScroll - part, 0.0f) : Mth::Max(m_accumulatedScroll - part, 0.0f);
-	}
-
-	capYPosition();
-
-	if (m_bDecelerating)
-	{
-		m_scrollAmount += m_scrollVelocity;
-		m_scrollVelocity *= 0.92f;
-		if (m_scrollVelocity > -0.1f && m_scrollVelocity < 0.1f)
-			m_bDecelerating = false;
-		capYPosition();
-	}
-
-	m_pMinecraft->m_pTextures->loadAndBindTexture("gui/background.png");
-
-	renderScrollBackground();
-
-	int itemX = m_width / 2 - (C_ITEM_WIDTH - 4) / 2;
-	int scrollY = int(m_y0 + 4 - float(int(m_scrollAmount)));
-
-	if (m_bRenderHeader)
-		renderHeader(itemX, scrollY, t);
-
-	// Note, X/Y are the lower left's X/Y coordinates, not the upper left's.
-	int lowerY = (Minecraft::GetHeightL() - int(m_y1 * Gui::GuiScale)) * Minecraft::GetRenderScaleMultiplier();
-	int upperY = (Minecraft::GetHeightL() - int(m_y0 * Gui::GuiScale)) * Minecraft::GetRenderScaleMultiplier();
-
-	{
-		mce::EnableScissorTest scissor(0, lowerY, Minecraft::GetWidthP(), upperY - lowerY);
-
-		for (int i = 0; i < nItems; i++)
-		{
-			float itemY = float(m_headerHeight + scrollY + i * m_itemHeight);
-			if (m_y1 < itemY)
-				continue;
-
-			float lowerY = itemY + m_itemHeight - 4;
-			if (lowerY < m_y0)
-				continue;
-
-			if (m_bRenderSelection && isSelectedItem(i))
-			{
-				t.begin(8);
-				t.color(0x808080);
-				t.vertexUV(float(m_width) / 2.0f - C_ITEM_WIDTH / 2.0f, lowerY + 2.0f, 0.0f, 0.0f, 1.0f);
-				t.vertexUV(float(m_width) / 2.0f + C_ITEM_WIDTH / 2.0f, lowerY + 2.0f, 0.0f, 1.0f, 1.0f);
-				t.vertexUV(float(m_width) / 2.0f + C_ITEM_WIDTH / 2.0f, itemY - 2.0f, 0.0f, 1.0f, 0.0f);
-				t.vertexUV(float(m_width) / 2.0f - C_ITEM_WIDTH / 2.0f, itemY - 2.0f, 0.0f, 0.0f, 0.0f);
-				t.color(0x000000);
-				t.vertexUV(float(m_width) / 2.0f - C_ITEM_WIDTH / 2.0f + 1, lowerY + 1.0f, 0.0f, 0.0f, 1.0f);
-				t.vertexUV(float(m_width) / 2.0f + C_ITEM_WIDTH / 2.0f - 1, lowerY + 1.0f, 0.0f, 1.0f, 1.0f);
-				t.vertexUV(float(m_width) / 2.0f + C_ITEM_WIDTH / 2.0f - 1, itemY - 1.0f, 0.0f, 1.0f, 0.0f);
-				t.vertexUV(float(m_width) / 2.0f - C_ITEM_WIDTH / 2.0f + 1, itemY - 1.0f, 0.0f, 0.0f, 0.0f);
-				t.draw(m_materials.ui_fill_gradient);
-			}
-
-			renderItem(i, itemX, int(itemY), m_itemHeight - 4, pointer, t);
-		}
-	}
-
-	renderHoleBackground(0.0f, m_y0,     255, 255);
-	renderHoleBackground(m_y1, m_height, 255, 255);
-
-	renderContext.setShadeMode(mce::SHADE_MODE_SMOOTH);
-
-	t.begin(8);
-	t.color(0x000000, 0);
-	t.vertexUV(m_x1, m_y0 + 4.0f, 0.0f, 0.0f, 1.0f);
-	t.vertexUV(m_x0, m_y0 + 4.0f, 0.0f, 1.0f, 1.0f);
-	t.color(0x000000, 255);
-	t.vertexUV(m_x0, m_y0, 0.0f, 1.0f, 0.0f);
-	t.vertexUV(m_x1, m_y0, 0.0f, 0.0f, 0.0f);
-
-	t.color(0x000000, 255);
-	t.vertexUV(m_x1, m_y1, 0.0f, 0.0f, 1.0f);
-	t.vertexUV(m_x0, m_y1, 0.0f, 1.0f, 1.0f);
-	t.color(0x000000, 0);
-	t.vertexUV(m_x0, m_y1 - 4.0f, 0.0f, 1.0f, 0.0f);
-	t.vertexUV(m_x1, m_y1 - 4.0f, 0.0f, 0.0f, 0.0f);
-	t.draw(m_materials.ui_fill_gradient);
-
-	int yDiff = getMaxPosition() - (m_y1 - m_y0 - 4);
-	if (m_bRenderScrollbar && yDiff > 0)
-	{
-		int barHeight = (m_y1 - m_y0) * (m_y1 - m_y0) / getMaxPosition();
-		if (barHeight < 32)
-			barHeight = 32;
-
-		if (barHeight > m_y1 - m_y0 - 8)
-			barHeight = m_y1 - m_y0 - 8;
-
-		int barTop = (int)m_scrollAmount * (m_y1 - m_y0 - barHeight) / yDiff + m_y0;
-		if (barTop < m_y0)
-			barTop = m_y0;
-
-		int barLeft = m_width / 2 + 124;
-		int barRight = barLeft + 6;
-
-		t.begin(12);
-		t.color(0x000000);
-		t.vertexUV(barLeft,  m_y1, 0.0f, 0.0f, 1.0f);
-		t.vertexUV(barRight, m_y1, 0.0f, 1.0f, 1.0f);
-		t.vertexUV(barRight, m_y0, 0.0f, 1.0f, 0.0f);
-		t.vertexUV(barLeft,  m_y0, 0.0f, 0.0f, 0.0f);
-
-		t.color(0x808080);
-		t.vertexUV(barLeft, (barTop + barHeight), 0.0f, 0.0f, 1.0f);
-		t.vertexUV(barRight, (barTop + barHeight), 0.0f, 1.0f, 1.0f);
-		t.vertexUV(barRight, barTop, 0.0f, 1.0f, 0.0f);
-		t.vertexUV(barLeft, barTop, 0.0f, 0.0f, 0.0f);
-
-		t.color(0xC0C0C0);
-		t.vertexUV(barLeft, (barTop + barHeight - 1), 0.0f, 0.0f, 1.0f);
-		t.vertexUV((barRight - 1), (barTop + barHeight - 1), 0.0f, 1.0f, 1.0f);
-		t.vertexUV((barRight - 1), barTop, 0.0f, 1.0f, 0.0f);
-		t.vertexUV(barLeft, barTop, 0.0f, 0.0f, 0.0f);
-		t.draw(m_materials.ui_fill_gradient);
-	}
-
-	renderDecorations(pointer);
-
-	renderContext.setShadeMode(mce::SHADE_MODE_FLAT);
-}
-
 void ScrolledSelectionList::renderHoleBackground(float a, float b, int c, int d)
 {
 	m_pMinecraft->m_pTextures->loadAndBindTexture("gui/background.png");
@@ -351,6 +349,16 @@ void ScrolledSelectionList::renderHoleBackground(float a, float b, int c, int d)
 	t.vertexUV(m_width, a, 0.0f, m_width / 32.0f, a / 32.0f);
 	t.vertexUV(0.0f,    a, 0.0f, 0.0f,            a / 32.0f);
 	t.draw(m_materials.ui_texture_and_color);
+}
+
+void ScrolledSelectionList::setPositions(int width, int height, int y0, int y1, int itemHeight)
+{
+	m_y0 = float(y0);
+	m_y1 = float(y1);
+	m_itemHeight = itemHeight;
+	m_x0 = width;
+	m_width = width;
+	m_height = height;
 }
 
 void ScrolledSelectionList::setRenderHeader(bool b, int i)

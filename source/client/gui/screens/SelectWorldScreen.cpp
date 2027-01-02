@@ -32,6 +32,19 @@ SelectWorldScreen::~SelectWorldScreen()
     SAFE_DELETE(m_pWorldSelectionList);
 }
 
+void SelectWorldScreen::_setupPositions()
+{
+	m_pWorldSelectionList->setPositions(m_width, m_height);
+
+	m_btnDelete.m_yPos   = m_btnBack.m_yPos   = m_btnCreateNew.m_yPos   = m_height - 28;
+	m_btnDelete.m_width  = m_btnBack.m_width  = m_btnCreateNew.m_width  = 84;
+	m_btnDelete.m_height = m_btnBack.m_height = m_btnCreateNew.m_height = 24;
+
+	m_btnDelete.m_xPos    = m_width / 2 - 130;
+	m_btnCreateNew.m_xPos = m_width / 2 - 42;
+	m_btnBack.m_xPos      = m_width / 2 + 46;
+}
+
 bool SelectWorldScreen::_areaNavigation(AreaNavigation::Direction dir)
 {
 	if (m_btnWorld.isSelected() && (dir == AreaNavigation::LEFT || dir == AreaNavigation::RIGHT))
@@ -47,21 +60,44 @@ bool SelectWorldScreen::_areaNavigation(AreaNavigation::Direction dir)
 	return Screen::_areaNavigation(dir);
 }
 
+void SelectWorldScreen::_buttonClicked(Button* pButton)
+{
+	if (pButton->getId() == m_btnCreateNew.getId())
+	{
+#ifndef ORIGINAL_CODE
+		m_pMinecraft->getScreenChooser()->pushCreateWorldScreen(this);
+#else
+		AppPlatform::singleton()->showDialog(AppPlatform::DLG_CREATE_WORLD);
+		AppPlatform::singleton()->createUserInput();
+		m_walkAnimPos = true;
+#endif
+	}
+
+	if (pButton->getId() == m_btnDelete.getId())
+	{
+		LevelSummary ls(m_pWorldSelectionList->m_items[m_pWorldSelectionList->m_selectedIndex]);
+		m_pMinecraft->setScreen(new DeleteWorldScreen(ls));
+	}
+
+	if (pButton->getId() == m_btnBack.getId())
+	{
+		// @TODO: m_pMinecraft->cancelLocateMultiplayer();
+		m_pMinecraft->getScreenChooser()->pushStartScreen();
+	}
+
+	if (pButton->getId() == m_btnWorld.getId())
+	{
+		m_pWorldSelectionList->selectItem(m_pWorldSelectionList->getItemAtPosition(m_width / 2, m_height / 2), false);
+	}
+}
+
 void SelectWorldScreen::init()
 {
 	SAFE_DELETE(m_pWorldSelectionList);
 
-	m_pWorldSelectionList = new WorldSelectionList(m_pMinecraft, m_width, m_height);
+	m_pWorldSelectionList = new WorldSelectionList(m_pMinecraft);
 	loadLevelSource();
 	m_pWorldSelectionList->commit();
-
-	m_btnDelete.m_yPos   = m_btnBack.m_yPos   = m_btnCreateNew.m_yPos   = m_height - 28;
-	m_btnDelete.m_width  = m_btnBack.m_width  = m_btnCreateNew.m_width  = 84;
-	m_btnDelete.m_height = m_btnBack.m_height = m_btnCreateNew.m_height = 24;
-
-	m_btnDelete.m_xPos    = m_width / 2 - 130;
-	m_btnCreateNew.m_xPos = m_width / 2 - 42;
-	m_btnBack.m_xPos      = m_width / 2 + 46;
 
 	_addElement(m_btnWorld);
 	_addElement(m_btnDelete);
@@ -69,11 +105,6 @@ void SelectWorldScreen::init()
 	_addElement(m_btnBack);
 
 	field_12C = m_menuPointer.isPressed;
-}
-
-bool SelectWorldScreen::isInGameScreen()
-{
-	return true;
 }
 
 void SelectWorldScreen::handleUserAction(const ActionInfo& button)
@@ -201,37 +232,6 @@ bool SelectWorldScreen::handleBackEvent(bool b)
 	// @TODO: m_pMinecraft->cancelLocateMultiplayer();
 	m_pMinecraft->getScreenChooser()->pushStartScreen();
 	return true;
-}
-
-void SelectWorldScreen::_buttonClicked(Button* pButton)
-{
-	if (pButton->getId() == m_btnCreateNew.getId())
-	{
-#ifndef ORIGINAL_CODE
-		m_pMinecraft->getScreenChooser()->pushCreateWorldScreen(this);
-#else
-		AppPlatform::singleton()->showDialog(AppPlatform::DLG_CREATE_WORLD);
-		AppPlatform::singleton()->createUserInput();
-		m_walkAnimPos = true;
-#endif
-	}
-
-	if (pButton->getId() == m_btnDelete.getId())
-	{
-		LevelSummary ls(m_pWorldSelectionList->m_items[m_pWorldSelectionList->m_selectedIndex]);
-		m_pMinecraft->setScreen(new DeleteWorldScreen(ls));
-	}
-
-	if (pButton->getId() == m_btnBack.getId())
-	{
-		// @TODO: m_pMinecraft->cancelLocateMultiplayer();
-		m_pMinecraft->getScreenChooser()->pushStartScreen();
-	}
-
-	if (pButton->getId() == m_btnWorld.getId())
-	{
-		m_pWorldSelectionList->selectItem(m_pWorldSelectionList->getItemAtPosition(m_width / 2, m_height / 2), false);
-	}
 }
 
 void SelectWorldScreen::handleScrollWheel(float force)

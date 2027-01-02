@@ -54,18 +54,12 @@ void VerticalLayout::selectElement(GuiElement* element)
 		m_pSelectedElement->setSelected(true);
 }
 
-void VerticalLayout::init(const IntRectangle& rect, int spacing, bool cyclic)
+void VerticalLayout::init(int spacing, bool cyclic)
 {
-	m_xPos = rect.x;
-	m_yPos = rect.y;
-	m_width = rect.w;
-	m_height = rect.h;
 	m_spacing = spacing;
 	m_bCyclic = cyclic;
 
 	m_pScreen->_addElement(*this, !m_elements.empty());
-
-	organize();
 }
 
 void VerticalLayout::organize()
@@ -116,6 +110,16 @@ void VerticalLayout::clear()
 	{
 		delete (*it);
 	}
+}
+
+void VerticalLayout::setPosition(const IntRectangle& rect)
+{
+	m_xPos = rect.x;
+	m_yPos = rect.y;
+	m_width = rect.w;
+	m_height = rect.h;
+
+	organize();
 }
 
 void VerticalLayout::startNavigation()

@@ -19,16 +19,17 @@ public:
     ~SelectWorldScreen();
 
 protected:
+	void _setupPositions() override;
 	bool _areaNavigation(AreaNavigation::Direction) override;
+	void _buttonClicked(Button* pButton) override;
 
 public:
 	void init() override;
-	bool isInGameScreen() override;
+	bool isInGameScreen() const override { return true; }
 	void handleUserAction(const ActionInfo&) override;
 	void tick() override;
 	void render(float f) override;
 	bool handleBackEvent(bool b) override;
-	void _buttonClicked(Button* pButton) override;
 	void handleScrollWheel(float force) override;
 
 public:

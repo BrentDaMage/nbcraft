@@ -10,6 +10,9 @@ class PanelScreen_Console : public Screen
 public:
 	PanelScreen_Console(Screen*);
 
+protected:
+	void _setupPositions() override;
+
 public:
 	void init() override;
 	void render(float f) override;

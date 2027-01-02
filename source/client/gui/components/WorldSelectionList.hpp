@@ -13,7 +13,7 @@
 class WorldSelectionList : public RolledSelectionList
 {
 public:
-	WorldSelectionList(Minecraft*, int, int);
+	WorldSelectionList(Minecraft*);
 
 	bool capXPosition() override;
 	void tick() override;
@@ -25,6 +25,7 @@ public:
 	void renderItem(int, int, int, int, Tesselator&) override;
 	void renderBackground() override;
 
+	void setPositions(int width, int height);
 	void commit();
 	void stepLeft();
 	void stepRight();
@@ -36,15 +37,11 @@ public:
 	float field_5C;
 	float field_60;
 	int m_selectedIndex;
-	int field_68;
 	std::vector<LevelSummary> m_items;
 	std::vector<std::vector<std::string> > m_vvs;
 	std::vector<std::string> m_previewImages;
 	bool field_90;
 	LevelSummary m_levelSummary;
-	int field_CC;
-	int field_D0;
-	int field_D4;
 	int field_D8;
 };
 

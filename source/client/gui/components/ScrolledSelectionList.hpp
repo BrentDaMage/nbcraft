@@ -16,8 +16,10 @@
 class ScrolledSelectionList : public GuiElement
 {
 public:
-	ScrolledSelectionList(Minecraft*, int, int, int, int, int);
+	ScrolledSelectionList(Minecraft* minecraft);
 	virtual ~ScrolledSelectionList() {}
+
+	void render(Minecraft* pMinecraft, const MenuPointer& pointer) override;
 
 	virtual void setRenderSelection(bool);
 	virtual int getNumberOfItems() = 0;
@@ -31,7 +33,6 @@ public:
 	virtual void clickedHeader(int x, int y);
 	virtual int getItemAtPosition(int x, int y);
 	virtual void capYPosition();
-	void render(Minecraft* pMinecraft, const MenuPointer& pointer) override;
 	virtual void renderHoleBackground(float, float, int, int);
 	virtual void checkInput(const MenuPointer& pointer);
 	virtual void onClickItem(int index, const MenuPointer& pointer, int relMouseX, int relPointerY, bool doubleClick);
@@ -40,6 +41,7 @@ public:
 	virtual void renderScrollBackground();
 	virtual void handleScrollWheel(float force);
 
+	void setPositions(int width, int height, int y0, int y1, int itemHeight);
 	void setRenderHeader(bool, int);
 
 	// @NOTE: This is inlined.
@@ -71,7 +73,6 @@ public:
 	int m_itemHeight;
 	float m_x0;
 	float m_x1;
-	int field_28;
 	float m_scrollAmount;
 	float m_accumulatedScroll;
 	float m_scrollBarGrabOffset;

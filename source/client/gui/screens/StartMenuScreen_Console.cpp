@@ -23,24 +23,47 @@ StartMenuScreen_Console::StartMenuScreen_Console() :
 	m_splash = SplashManager::singleton().getSplash();
 }
 
+void StartMenuScreen_Console::_setupPositions()
+{
+	constexpr int buttonsWidth = 450;
+	constexpr int buttonsHeight = 40;
+	constexpr int ySpacing = 50;
+	int y = m_height / 3 + 10;
+
+	const GuiElementList& buttons = _getElementsByType(GuiElement::TYPE_BUTTON);
+
+	for (size_t i = 0; i < buttons.size(); ++i)
+	{
+		Button& btn = dynamic_cast<Button&>(*buttons[i]);
+
+		btn.m_width = buttonsWidth;
+		btn.m_height = buttonsHeight;
+		btn.m_xPos = (m_width - btn.m_width) / 2;
+		btn.m_yPos = y + ySpacing * i;
+	}
+}
+
+void StartMenuScreen_Console::_buttonClicked(Button* btn)
+{
+	if (btn->getId() == m_btnPlayGame.getId())
+	{
+		m_pMinecraft->locateMultiplayer();
+		m_pMinecraft->setScreen(new SelectWorldScreen_Console(m_pMinecraft, this));
+	}
+	else if (btn->getId() == m_btnHelpAndOptions.getId())
+		m_pMinecraft->getScreenChooser()->pushOptionsScreen(this);
+	else if (btn->getId() == m_btnExitGame.getId())
+		m_pMinecraft->quit();
+}
+
 void StartMenuScreen_Console::init()
 {
-	Button* layoutButtons[] = { &m_btnPlayGame, &m_btnLeaderboards, &m_btnAchievements, &m_btnHelpAndOptions, &m_btnDownload, &m_btnExitGame };
-
-	int buttonsWidth = 450;
-	int buttonsHeight = 40;
-	int y = m_height / 3 + 10;
-	int ySpacing = 50;
-
-	for (size_t i = 0; i < 6; ++i)
-	{
-		Button* button = layoutButtons[i];
-		button->m_width = buttonsWidth;
-		button->m_height = buttonsHeight;
-		button->m_xPos = (m_width - button->m_width) / 2;
-		button->m_yPos = y + ySpacing * i;
-		_addElement(*button);
-	}
+	_addElement(m_btnPlayGame);
+	_addElement(m_btnLeaderboards);
+	_addElement(m_btnAchievements);
+	_addElement(m_btnHelpAndOptions);
+	_addElement(m_btnDownload);
+	_addElement(m_btnExitGame);
 }
 
 void StartMenuScreen_Console::render(float f)
@@ -60,19 +83,6 @@ void StartMenuScreen_Console::render(float f)
 	drawCenteredString(*m_pFont, m_splash, 0, -8, Color::YELLOW);
 	mtx.release();
 	Screen::render(f);
-}
-
-void StartMenuScreen_Console::_buttonClicked(Button* btn)
-{
-	if (btn->getId() == m_btnPlayGame.getId())
-	{
-		m_pMinecraft->locateMultiplayer();
-		m_pMinecraft->setScreen(new SelectWorldScreen_Console(m_pMinecraft, this));
-	}
-	else if (btn->getId() == m_btnHelpAndOptions.getId())
-		m_pMinecraft->getScreenChooser()->pushOptionsScreen(this);
-	else if (btn->getId() == m_btnExitGame.getId())
-		m_pMinecraft->quit();
 }
 
 bool StartMenuScreen_Console::validate(Minecraft* mc)

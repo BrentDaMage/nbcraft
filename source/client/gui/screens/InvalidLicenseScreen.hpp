@@ -15,7 +15,12 @@ class InvalidLicenseScreen : public Screen
 {
 public:
 	InvalidLicenseScreen(int error, bool bHasQuitButton);
+
+protected:
+	void _setupPositions() override;
 	void _buttonClicked(Button* pButton) override;
+	
+public:
 	void init() override;
 	void tick() override;
 	void render(float f) override;

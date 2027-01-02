@@ -176,12 +176,9 @@ void CraftingScreen_Pocket::_onItemSelected(CItem* pCItem, int categoryId)
             delete m_pItemPane;
         }
 
-        m_pItemPane = new ItemPane(*this, *m_pMinecraft,
-                m_itemPaneRect,
-                m_itemsByCategory[categoryId].size(),
-                m_height,
-                Minecraft::GetHeightL(),
-                true);
+        m_pItemPane = new ItemPane(*this, *m_pMinecraft, m_itemsByCategory[categoryId].size(), true);
+        m_pItemPane->setPosition(m_itemPaneRect, m_height, Minecraft::GetHeightL());
+
         m_categoryId = categoryId;
 
         if (hadElement)
@@ -290,10 +287,7 @@ void CraftingScreen_Pocket::_setupPositions()
     m_itemPaneRect.w = m_width - 100 - (btnSize + 12);
     m_itemPaneRect.h = m_height - 16;
 
-    int catId = m_categoryId;
-    m_categoryId = -1;
-
-    _buttonClicked(m_categoryButtons[m_pItemPane ? catId : 0]);
+    m_pItemPane->setPosition(m_itemPaneRect, m_height, Minecraft::GetHeightL());
 }
 
 void CraftingScreen_Pocket::_buttonClicked(Button* pButton)
@@ -474,7 +468,7 @@ void CraftingScreen_Pocket::init()
 
     _recheckRecipes();
 
-    _setupPositions();
+    _buttonClicked(m_categoryButtons[0]);
 
     _addElement(m_btnExit);
     _addElement(m_btnCraft);

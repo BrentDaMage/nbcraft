@@ -62,13 +62,16 @@ protected:
     virtual bool _selectSlotInDirection(AreaNavigation::Direction dir);
     virtual void _controllerDirectionChanged(GameController::StickID stickId, GameController::StickState stickState) override;
 
+protected:
+    void _setupPositions() override;
+
 public:
     void init() override;
     void render(float partialTicks) override;
     void onClose() override;
     void tick() override;
     bool closeOnPlayerHurt() const override { return true; }
-    bool isPauseScreen() override;
+    bool isPauseScreen() const override { return false; }
     void pointerPressed(const MenuPointer& pointer, MouseButtonType button) override;
     void pointerReleased(const MenuPointer& pointer, MouseButtonType button) override;
     void handlePointerPressed(bool isPressed) override;

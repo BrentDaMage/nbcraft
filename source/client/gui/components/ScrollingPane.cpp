@@ -21,14 +21,14 @@
 // The amount of time (in ms) to constitute a finger/mouse being held down
 #define C_HOLD_DURATION_MS 150
 
-ScrollingPane::ScrollingPane(Flags flags, const IntRectangle& areaRect, const IntRectangle& itemRect, int columns, int itemCount, float scale)
-    : GuiElement(areaRect)
-    , m_flags(flags)
+ScrollingPane::ScrollingPane(Flags flags, int columns, int itemCount)
+    : m_flags(flags)
+    , m_bHasColumns(columns > 0)
+    , m_rows(0)
     , m_columns(columns)
     , m_itemCount(itemCount)
-    , m_scale(scale)
-    , m_itemRect(itemRect)
-    , m_area(m_xPos, m_yPos, m_xPos + m_width, m_yPos + m_height)
+    , m_scale(1.0f)
+    , m_area(0, 0, 0, 0)
     , m_interactArea(m_area)
 {
     m_bDragging = false;
@@ -48,31 +48,11 @@ ScrollingPane::ScrollingPane(Flags flags, const IntRectangle& areaRect, const In
     m_bPressed = false;
     m_pointerPos = Vec2(-9999.0f, -9999.0f);
 
-    if (m_columns <= 0)
-    {
-        m_columns = m_width / m_itemRect.w;
-        if (m_columns <= 0)
-        {
-            LOG_W("Columns are 0! Area width is smaller than item width. Setting columns to 1.");
-            m_columns = 1;
-        }
-    }
-
-    m_rows = (m_itemCount - 1) / m_columns + 1;
-
     m_selectedById = new bool[m_itemCount];
     for (int i = 0; i < m_itemCount; i++)
     {
         m_selectedById[i] = false;
     }
-
-    m_scrollBarV.size = Vec2(C_SCROLLBAR_WIDTH, C_SCROLLBAR_HEIGHT);
-    m_scrollBarV.pos.x = (float)(m_xPos + m_width) - C_SCROLLBAR_WIDTH;
-    m_scrollBarV.pos.y = 0.0f;
-
-    m_scrollBarH.size = Vec2(C_SCROLLBAR_WIDTH, C_SCROLLBAR_HEIGHT);
-    m_scrollBarH.pos.x = 0.0f;
-    m_scrollBarH.pos.y = (float)(m_yPos + m_height) - C_SCROLLBAR_HEIGHT;
 }
 
 ScrollingPane::~ScrollingPane()
@@ -721,6 +701,39 @@ void ScrollingPane::translate(const Vec2& t)
     m_interactArea.bottom += y;*/
     m_scrollBarH.pos += t;
     m_scrollBarV.pos += t;
+}
+
+void ScrollingPane::setPosition(const IntRectangle& areaRect, const IntRectangle& itemRect, float scale)
+{
+    m_xPos = areaRect.x;
+    m_yPos = areaRect.y;
+    m_width = areaRect.w;
+    m_height = areaRect.h;
+
+    m_scale = scale;
+    m_itemRect = itemRect;
+    m_area = RectangleArea(m_xPos, m_yPos, m_xPos + m_width, m_yPos + m_height);
+    m_interactArea = m_area;
+
+    if (!m_bHasColumns)
+    {
+        m_columns = m_width / m_itemRect.w;
+        if (m_columns <= 0)
+        {
+            LOG_W("Columns are 0! Area width is smaller than item width. Setting columns to 1.");
+            m_columns = 1;
+        }
+    }
+
+    m_rows = (m_itemCount - 1) / m_columns + 1;
+
+    m_scrollBarV.size = Vec2(C_SCROLLBAR_WIDTH, C_SCROLLBAR_HEIGHT);
+    m_scrollBarV.pos.x = (float)(m_xPos + m_width) - C_SCROLLBAR_WIDTH;
+    m_scrollBarV.pos.y = 0.0f;
+
+    m_scrollBarH.size = Vec2(C_SCROLLBAR_WIDTH, C_SCROLLBAR_HEIGHT);
+    m_scrollBarH.pos.x = 0.0f;
+    m_scrollBarH.pos.y = (float)(m_yPos + m_height) - C_SCROLLBAR_HEIGHT;
 }
 
 bool ScrollingPane::getGridItemFor_slow(int id, GridItem& result)

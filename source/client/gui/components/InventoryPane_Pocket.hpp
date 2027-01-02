@@ -33,7 +33,7 @@ public:
 	};
 
 public:
-	InventoryPane_Pocket(ICallback& callback, Minecraft& mc, const IntRectangle& areaRect, int width, float paddingH, int itemCount);
+	InventoryPane_Pocket(ICallback& callback, Minecraft& mc, int itemCount);
 	~InventoryPane_Pocket();
 
 protected:
@@ -41,6 +41,7 @@ protected:
 
 public:
 	void tick();
+	void setPosition(const IntRectangle& areaRect, float paddingH);
 
 public:
 	void renderBatch(std::vector<GridItem>& items, float a) override;
@@ -48,8 +49,6 @@ public:
 
 protected:
 	Materials m_itemMaterials;
-	int m_widthOrSomething;
-	RectangleArea* m_pRectArea;
 	ICallback& m_callback;
 	Minecraft& m_minecraft;
 	Container::SlotID m_startingSlotId;

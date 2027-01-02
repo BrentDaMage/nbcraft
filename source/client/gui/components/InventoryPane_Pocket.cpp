@@ -15,23 +15,16 @@ InventoryPane_Pocket::Materials::Materials()
     MATERIAL_PTR(common, ui_item_glint);
 }
 
-InventoryPane_Pocket::InventoryPane_Pocket(ICallback& callback, Minecraft& mc, const IntRectangle& areaRect, int width, float paddingH, int itemCount)
-    : ScrollingPane(FLAG_NOSCROLLH | FLAG_SCROLLFADE, areaRect, IntRectangle(0, 0, 32, 32), 0, itemCount, Gui::GuiScale * Minecraft::GetRenderScaleMultiplier())
+InventoryPane_Pocket::InventoryPane_Pocket(ICallback& callback, Minecraft& mc, int itemCount)
+    : ScrollingPane(FLAG_NOSCROLLH | FLAG_SCROLLFADE, 0, itemCount)
     , m_callback(callback)
     , m_minecraft(mc)
     , m_startingSlotId(0)
 {
-    m_widthOrSomething = width;
-    m_pRectArea = new RectangleArea(0, 0, 0, 0);
     m_paddingX = 2;
     m_paddingY = 4;
     m_selectedId = -1;
     m_clickAnimTick = -1;
-
-    m_area.left = (float)areaRect.x - paddingH;
-    m_area.right = (float)(areaRect.w + areaRect.x) + paddingH;
-    m_area.top -= 6.0f;
-    m_area.bottom += 6.0;
 
     ContainerMenu* pMenu = callback.getContainerMenu(*this);
     if (pMenu)
@@ -43,12 +36,11 @@ InventoryPane_Pocket::InventoryPane_Pocket(ICallback& callback, Minecraft& mc, c
             if (pFirstSlot)
                 m_startingSlotId = pFirstSlot->m_id;
         }
-}
+    }
 }
 
 InventoryPane_Pocket::~InventoryPane_Pocket()
 {
-    SAFE_DELETE(m_pRectArea);
 }
 
 void InventoryPane_Pocket::_drawScrollBar(ScrollBar& scrollBar)
@@ -68,6 +60,16 @@ void InventoryPane_Pocket::_drawScrollBar(ScrollBar& scrollBar)
 void InventoryPane_Pocket::tick()
 {
     --m_clickAnimTick;
+}
+
+void InventoryPane_Pocket::setPosition(const IntRectangle& areaRect, float paddingH)
+{
+    ScrollingPane::setPosition(areaRect, IntRectangle(0, 0, 32, 32), Gui::GuiScale * Minecraft::GetRenderScaleMultiplier());
+
+    m_area.left = (float)areaRect.x - paddingH;
+    m_area.right = (float)(areaRect.w + areaRect.x) + paddingH;
+    m_area.top -= 6.0f;
+    m_area.bottom += 6.0;
 }
 
 void InventoryPane_Pocket::renderBatch(std::vector<GridItem>& items, float a)

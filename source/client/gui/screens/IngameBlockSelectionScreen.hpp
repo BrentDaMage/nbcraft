@@ -41,7 +41,7 @@ public:
 	void pointerReleased(const MenuPointer& pointer, MouseButtonType btn) override;
 	void removed() override;
     void handleUserAction(const ActionInfo&) override;
-	bool isPauseScreen() override;
+	bool isPauseScreen() const override { return false; }
 
 private:
 	Container::SlotID m_selectedSlot;

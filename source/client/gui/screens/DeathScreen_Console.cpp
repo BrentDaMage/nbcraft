@@ -11,16 +11,13 @@ DeathScreen_Console::DeathScreen_Console() :
 	m_header = Language::get("deadMenu.death");
 }
 
-void DeathScreen_Console::init()
+void DeathScreen_Console::_setupPositions()
 {
 	m_btnRespawn.m_xPos = m_width / 2 - m_btnRespawn.m_width / 2;
 	m_btnTitle.m_xPos = m_width / 2 - m_btnTitle.m_width / 2;
 
 	m_btnRespawn.m_yPos = m_height / 2 + 40;
 	m_btnTitle.m_yPos = m_btnRespawn.m_yPos + 50;
-
-	_addElement(m_btnRespawn);
-	_addElement(m_btnTitle);
 }
 
 void DeathScreen_Console::_buttonClicked(Button* pButton)
@@ -36,14 +33,15 @@ void DeathScreen_Console::_buttonClicked(Button* pButton)
 	}
 }
 
+void DeathScreen_Console::init()
+{
+	_addElement(m_btnRespawn);
+	_addElement(m_btnTitle);
+}
+
 void DeathScreen_Console::tick()
 {
 	m_tickCounter++;
-}
-
-bool DeathScreen_Console::isPauseScreen()
-{
-	return false;
 }
 
 void DeathScreen_Console::render(float f)

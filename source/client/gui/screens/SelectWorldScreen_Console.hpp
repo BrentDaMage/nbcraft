@@ -50,6 +50,10 @@ class SelectWorldScreen_Console : public PanelScreen_Console
 public:
 	SelectWorldScreen_Console(Minecraft*, Screen*);
 
+protected:
+	void _setupPositions() override;
+
+public:
 	void init() override;
 	void fillSaves(Minecraft*);
 	void fillServers();

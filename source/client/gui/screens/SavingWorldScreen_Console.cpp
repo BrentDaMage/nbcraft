@@ -3,11 +3,10 @@
 
 #ifdef ENH_IMPROVED_SAVING
 
-SavingWorldScreen_Console::SavingWorldScreen_Console(bool bCopyMap/*, Entity* pEnt*/)
+SavingWorldScreen_Console::SavingWorldScreen_Console(bool bCopyMap)
 {
 	m_bCopyMapAtEnd = bCopyMap;
 	m_timer = 0;
-	//m_pEntityToDeleteAfterSave = pEnt;
 	m_uiTheme = UI_CONSOLE;
 	
 }

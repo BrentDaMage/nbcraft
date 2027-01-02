@@ -33,7 +33,7 @@ public:
 	};
 
 public:
-	ItemPane(ICallback& callback, Minecraft& mc, const IntRectangle& areaRect, int itemCount, int bottom, int screenHeight, bool isVertical);
+	ItemPane(ICallback& callback, Minecraft& mc, int itemCount, bool isVertical);
 
 protected:
 	void _drawScrollBar(ScrollBar& scrollBar);
@@ -41,6 +41,9 @@ protected:
 public:
 	void renderBatch(std::vector<GridItem>& items, float a) override;
 	void onSelect(int id, bool isSelected) override;
+
+public:
+	void setPosition(const IntRectangle& areaRect, int bottom, int screenHeight);
 
 protected:
 	Minecraft& m_minecraft;

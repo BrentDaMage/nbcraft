@@ -9,11 +9,6 @@
 #include "ProgressScreen.hpp"
 #include "client/app/Minecraft.hpp"
 
-bool ProgressScreen::isInGameScreen()
-{
-	return false;
-}
-
 void ProgressScreen::render(float f)
 {
 	renderDirtBackground(0);

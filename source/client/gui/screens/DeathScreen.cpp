@@ -7,16 +7,13 @@ DeathScreen::DeathScreen() :
 	m_tickCounter = 0;
 }
 
-void DeathScreen::init()
+void DeathScreen::_setupPositions()
 {
 	m_btnRespawn.m_width = m_btnTitle.m_width = m_width / 4;
-	m_btnRespawn.m_xPos  = m_width / 2 - 10 - m_btnRespawn.m_width;
-	m_btnTitle.m_xPos    = m_width / 2 + 10;
+	m_btnRespawn.m_xPos = m_width / 2 - 10 - m_btnRespawn.m_width;
+	m_btnTitle.m_xPos = m_width / 2 + 10;
 
 	m_btnRespawn.m_yPos = m_btnTitle.m_yPos = m_height / 2;
-
-	_addElement(m_btnRespawn);
-	_addElement(m_btnTitle);
 }
 
 void DeathScreen::_buttonClicked(Button* pButton)
@@ -32,14 +29,15 @@ void DeathScreen::_buttonClicked(Button* pButton)
 	}
 }
 
+void DeathScreen::init()
+{
+	_addElement(m_btnRespawn);
+	_addElement(m_btnTitle);
+}
+
 void DeathScreen::tick()
 {
 	m_tickCounter++;
-}
-
-bool DeathScreen::isPauseScreen()
-{
-	return false;
 }
 
 void DeathScreen::render(float f)

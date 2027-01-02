@@ -11,43 +11,28 @@
 
 static float g_RolledSelectionListUnk, g_RolledSelectionListUnk2;
 
-RolledSelectionList::RolledSelectionList(Minecraft* minecraft, int a, int b, int c, int d, int e, int f, int g)
+RolledSelectionList::RolledSelectionList(Minecraft* minecraft)
+	: m_pMinecraft(minecraft)
+	, field_C(0.0f)
+	, field_10(0.0f)
+	, m_itemWidth(0)
+	, field_18(0)
+	, field_1C(0)
+	, field_20(0.0f)
+	, field_24(0.0f)
+	, field_28(-2)
+	, field_2C(0.0f)
+	, field_30(0.0f)
+	, field_34(0.0f)
+	, field_38(0.0f)
+	, field_3C(-1)
+	, m_bRenderSelection(true)
+	, m_bComponentSelected(false)
+	, field_44(0)
+	, field_48(false)
+	, field_4C(0)
+	, field_50(1)
 {
-	m_pMinecraft = minecraft;
-	m_itemWidth = g;
-	field_18 = a;
-	field_C = float(c);
-	field_10 = float(d);
-	field_1C = b;
-	field_20 = float(e);
-	field_24 = float(f);
-	field_28 = -2;
-	field_2C = 0.0f;
-	field_38 = 0.0f;
-	field_3C = -1;
-	m_bRenderSelection = true;
-	m_bComponentSelected = false;
-	field_44 = 0;
-	field_48 = false;
-	field_4C = 0;
-	field_50 = 1;
-	g_RolledSelectionListUnk = field_30 = field_34 = float(g - a) / 2.0f;
-}
-
-int RolledSelectionList::getItemAtXPositionRaw(int x)
-{
-	if (x < 0)
-		return -1;
-
-	// @NOTE: redundant check
-	int idx = x / m_itemWidth;
-	if (idx < 0)
-		return -1;
-
-	if (idx >= getNumberOfItems())
-		return -1;
-
-	return idx;
 }
 
 int RolledSelectionList::getItemAtPosition(int x, int y)
@@ -336,4 +321,32 @@ void RolledSelectionList::handleScrollWheel(float force)
 	float diff = 5.0f * force;
 	field_34 = field_30 = field_30 + diff;
 	field_28 = 0;
+}
+
+void RolledSelectionList::setPositions(int a, int b, int c, int d, int e, int f, int g)
+{
+	m_itemWidth = g;
+	field_18 = a;
+	field_C = float(c);
+	field_10 = float(d);
+	field_1C = b;
+	field_20 = float(e);
+	field_24 = float(f);
+	g_RolledSelectionListUnk = field_30 = field_34 = float(g - a) / 2.0f;
+}
+
+int RolledSelectionList::getItemAtXPositionRaw(int x)
+{
+	if (x < 0)
+		return -1;
+
+	// @NOTE: redundant check
+	int idx = x / m_itemWidth;
+	if (idx < 0)
+		return -1;
+
+	if (idx >= getNumberOfItems())
+		return -1;
+
+	return idx;
 }

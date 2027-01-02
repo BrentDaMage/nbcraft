@@ -20,14 +20,11 @@ static float WorldSelectionList_Static1(float a, float b, float c, float d)
 	return x2;
 }
 
-WorldSelectionList::WorldSelectionList(Minecraft* minecraft, int a, int b) :
-	RolledSelectionList(minecraft, a, b, 0, a, 26, b - 32, 120),
-	field_90(false),
-	field_CC(-1),
-	field_D0(0),
-	field_D8(0)
+WorldSelectionList::WorldSelectionList(Minecraft* minecraft)
+	: RolledSelectionList(minecraft)
+	, field_90(false)
+	, field_D8(0)
 {
-	field_68 = b;
 }
 
 bool WorldSelectionList::capXPosition()
@@ -44,7 +41,6 @@ bool WorldSelectionList::capXPosition()
 void WorldSelectionList::tick()
 {
 	RolledSelectionList::tick();
-	field_D0++;
 	if (Mouse::isButtonDown(MOUSE_BUTTON_LEFT) || !field_28)
 		return;
 
@@ -175,6 +171,11 @@ void WorldSelectionList::renderItem(int index, int xPos, int yPos, int width, Te
 
 void WorldSelectionList::renderBackground()
 {
+}
+
+void WorldSelectionList::setPositions(int width, int height)
+{
+	RolledSelectionList::setPositions(width, height, 0, width, 26, height - 32, 120);
 }
 
 void WorldSelectionList::commit()

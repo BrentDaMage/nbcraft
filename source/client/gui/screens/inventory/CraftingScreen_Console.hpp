@@ -21,14 +21,11 @@ public:
         }
     };
 
+public:
     CraftingScreen_Console(Inventory* inventory, const TilePos& tilePos, bool is2x2);
 
-    void renderBackground() override;
-    void onClose() override;
-    void handleUserAction(const ActionInfo& action) override;
-
 protected:
-    void init() override;
+    void _setupPositions() override;
     void _addTab(const std::string& name, const std::string& sprite);
     bool _areaNavigation(AreaNavigation::Direction) override;
     bool _nextTab() override;
@@ -37,6 +34,12 @@ protected:
     void _renderFg(float partialTicks) override;
     void _renderBg(float partialTicks) override;
     SlotDisplay _createSlotDisplay(const Slot& slot) override;
+
+public:
+    void init() override;
+    void renderBackground() override;
+    void onClose() override;
+    void handleUserAction(const ActionInfo& action) override;
 
 public:
     CraftingTabLayout m_tabLayout;

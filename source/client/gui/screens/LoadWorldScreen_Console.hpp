@@ -11,6 +11,7 @@ public:
 	LoadWorldScreen_Console(Options& options, Screen* parent, const LevelSummary& summary);
 
 protected:
+	void _setupPositions() override;
 	void _buttonClicked(Button* pButton) override;
 
 public:

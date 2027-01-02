@@ -9,7 +9,7 @@ class Entity;
 class SavingWorldScreen_Console : public ProgressScreen_Console
 {
 public:
-	SavingWorldScreen_Console(bool bCopyMap/*, Entity* pEntityToDeleteAfterSave*/);
+	SavingWorldScreen_Console(bool bCopyMap);
 
 	void tick() override;
 	void updateEvents() override;
@@ -18,7 +18,6 @@ public:
 public:
 	bool m_bCopyMapAtEnd;
 	int m_timer;
-	//Entity* m_pEntityToDeleteAfterSave;
 };
 
 #endif

@@ -22,6 +22,18 @@ InvalidLicenseScreen::InvalidLicenseScreen(int error, bool bHasQuitButton) :
 	m_bDeletePrevious = false;
 }
 
+void InvalidLicenseScreen::_setupPositions()
+{
+	field_E4 = m_height / 3;
+	if (m_bHasQuitButton)
+		field_E4 -= 24;
+
+	m_btnOk.m_xPos = m_btnBuy.m_xPos = (m_width - m_btnOk.m_width) / 2;
+
+	m_btnOk.m_yPos = field_E4 + 60;
+	m_btnBuy.m_yPos = field_E4 + 88;
+}
+
 void InvalidLicenseScreen::_buttonClicked(Button* pButton)
 {
 	if (pButton->getId() == m_btnOk.getId())
@@ -37,10 +49,6 @@ void InvalidLicenseScreen::_buttonClicked(Button* pButton)
 
 void InvalidLicenseScreen::init()
 {
-	field_E4 = m_height / 3;
-	if (m_bHasQuitButton)
-		field_E4 -= 24;
-
 	if (m_error > 1)
 	{
 		char str[20] = { 0 };
@@ -48,11 +56,6 @@ void InvalidLicenseScreen::init()
 		m_textLine1 = "License verification failed (error " + std::string(str) + ")";
 		m_textLine2 = "Try again later.";
 	}
-
-	m_btnOk.m_xPos = m_btnBuy.m_xPos = (m_width - m_btnOk.m_width) / 2;
-
-	m_btnOk.m_yPos  = field_E4 + 60;
-	m_btnBuy.m_yPos = field_E4 + 88;
 
 	_addElement(m_btnOk);
 	_addElement(m_btnBuy);

@@ -343,7 +343,19 @@ void Minecraft::setScreen(Screen* pScreen)
 
 	if (pScreen)
 	{
-		pScreen->init(this, Gui::GuiWidth, Gui::GuiHeight);
+		if (!pScreen->m_bInitialized)
+		{
+			pScreen->init(this, Gui::GuiWidth, Gui::GuiHeight);
+		}
+		else
+		{
+			if (pScreen->m_width != Gui::GuiWidth || pScreen->m_height != Gui::GuiHeight)
+			{
+				pScreen->setSize(Gui::GuiWidth, Gui::GuiHeight);
+			}
+
+			pScreen->clearPointerEventState();
+		}
 	}
 
 	sizeUpdate();

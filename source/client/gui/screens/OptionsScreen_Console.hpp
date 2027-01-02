@@ -26,6 +26,7 @@ public:
 	OptionsScreen_Console(Screen*);
 
 protected:
+	void _setupPositions() override;
 	void _buttonClicked(Button*) override;
 
 public:

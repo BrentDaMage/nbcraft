@@ -16,11 +16,15 @@ class DisconnectionScreen : public Screen
 public:
 	DisconnectionScreen(const std::string& text);
 
+protected:
+	void _setupPositions() override;
 	void _buttonClicked(Button* pButton) override;
+	
+public:
 	void init() override;
 	void render(float f) override;
 
-	bool isInGameScreen() override { return false; }
+	bool isInGameScreen() const override { return false; }
 
 private:
 	std::string m_text;

@@ -26,9 +26,10 @@ public:
     ID getIndex() const;
 
     virtual void onSelectElement(GuiElement*);
-    void init(int x, int y, int spacing = 0, AreaNavigation::Direction organizeDir = AreaNavigation::RIGHT, bool cyclic = true);
+    void init(int spacing = 0, AreaNavigation::Direction organizeDir = AreaNavigation::RIGHT, bool cyclic = true);
     void organize();
     void clear();
+    void setPosition(int x, int y);
 
     void startNavigation();
     bool areaNavigation(Minecraft* pMinecraft, AreaNavigation::Direction) override;

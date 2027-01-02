@@ -8,24 +8,17 @@
 static const TextureAtlasSprite SPRITE_BUTTON          = TextureAtlasSprite(20, 32, 8, 8, "gui/spritesheet.png", 128, 128);
 static const TextureAtlasSprite SPRITE_BUTTON_SELECTED = TextureAtlasSprite(28, 32, 8, 8, "gui/spritesheet.png", 128, 128);
 
-ItemPane::ItemPane(ICallback& callback, Minecraft& mc, const IntRectangle& areaRect, int itemCount, int bottom, int screenHeight, bool isVertical)
+ItemPane::ItemPane(ICallback& callback, Minecraft& mc, int itemCount, bool isVertical)
     : ScrollingPane(
         (isVertical ? FLAG_NOSCROLLH : FLAG_NOSCROLLV) | FLAG_SCROLLFADE,
-        areaRect,
-        isVertical ? IntRectangle(0, 0, areaRect.w, 22) : IntRectangle(0, 0, 32, areaRect.h),
         isVertical ? 1 : itemCount,
-        itemCount,
-        Gui::GuiScale
+        itemCount
     )
     , m_minecraft(mc)
     , m_callback(callback)
-    , m_screenHeight(screenHeight)
+    , m_screenHeight(0)
     , m_bVertical(isVertical)
 {
-    m_area.left -= 4.0f;
-    m_area.right += 4.0f;
-    m_area.top = 0.0f;
-    m_area.bottom = bottom;
 }
 
 void ItemPane::_drawScrollBar(ScrollBar& scrollBar)
@@ -198,4 +191,20 @@ void ItemPane::onSelect(int id, bool isSelected)
 {
     if (isSelected)
         m_callback.onItemSelected(*this, id);
+}
+
+void ItemPane::setPosition(const IntRectangle& areaRect, int bottom, int screenHeight)
+{
+    ScrollingPane::setPosition(
+        areaRect,
+        m_bVertical ? IntRectangle(0, 0, areaRect.w, 22) : IntRectangle(0, 0, 32, areaRect.h),
+        Gui::GuiScale
+    );
+
+    m_screenHeight = screenHeight;
+
+    m_area.left -= 4.0f;
+    m_area.right += 4.0f;
+    m_area.top = 0.0f;
+    m_area.bottom = bottom;
 }

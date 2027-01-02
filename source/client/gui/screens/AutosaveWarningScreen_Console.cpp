@@ -11,6 +11,19 @@ AutosaveWarningScreen_Console::AutosaveWarningScreen_Console(Screen* parent)
 	m_timer = 0;
 }
 
+void AutosaveWarningScreen_Console::_setupPositions()
+{
+	m_panel.w = 520;
+	m_panel.h = 420;
+	m_panel.x = (m_width - m_panel.w) / 2;
+	m_panel.y = (m_height - m_panel.h) / 2 + 50;
+
+	int left = m_panel.x + 60;
+
+	m_btnLoad.m_xPos = left;
+	m_btnLoad.m_yPos = m_panel.y + 340;
+}
+
 void AutosaveWarningScreen_Console::_buttonClicked(Button* pButton)
 {
 	if (pButton->getId() == m_btnLoad.getId())
@@ -21,21 +34,10 @@ void AutosaveWarningScreen_Console::_buttonClicked(Button* pButton)
 
 void AutosaveWarningScreen_Console::init()
 {
-	m_panel.w = 520;
-	m_panel.h = 420;
-	m_panel.x = (m_width - m_panel.w) / 2;
-	m_panel.y = (m_height - m_panel.h) / 2 + 50;
-
-	int left = m_panel.x + 60;
-
-
-	m_btnLoad.m_xPos = left;
-	m_btnLoad.m_yPos = m_panel.y + 340;
 	_addElement(m_btnLoad);
 
-	std::string text = Language::get("autosaveWarning.warning");
-
-	int maxTextWidth = 220;
+	const std::string& text = Language::get("autosaveWarning.warning");
+	constexpr int maxTextWidth = 220;
 
 	m_autosaveLine = m_pFont->split(text, maxTextWidth);
 	m_timer = m_pMinecraft->m_timer.m_lastUpdateTime;

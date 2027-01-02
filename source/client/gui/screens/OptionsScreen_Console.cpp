@@ -16,6 +16,26 @@ OptionsScreen_Console::OptionsScreen_Console(Screen* screen) :
 	m_uiTheme = UI_CONSOLE;
 }
 
+void OptionsScreen_Console::_setupPositions()
+{
+	constexpr int buttonsWidth = 450;
+	constexpr int buttonsHeight = 40;
+	constexpr int ySpacing = 50;
+	int y = m_height / 3 + 10;
+
+	const GuiElementList& buttons = _getElementsByType(GuiElement::TYPE_BUTTON);
+
+	for (size_t i = 0; i < buttons.size(); ++i)
+	{
+		Button& btn = dynamic_cast<Button&>(*buttons[i]);
+
+		btn.m_width = buttonsWidth;
+		btn.m_height = buttonsHeight;
+		btn.m_xPos = (m_width - btn.m_width) / 2;
+		btn.m_yPos = y + ySpacing * i;
+	}
+}
+
 void OptionsScreen_Console::_buttonClicked(Button* btn)
 {
 	if (btn->getId() == m_btnControls.getId())
@@ -35,22 +55,11 @@ void OptionsScreen_Console::_buttonClicked(Button* btn)
 
 void OptionsScreen_Console::init()
 {
-	Button* layoutButtons[] = { &m_btnHowToPlay, &m_btnControls, &m_btnSettings, &m_btnCredits, &m_btnResetToDefaults };
-
-	constexpr int buttonsWidth = 450;
-	constexpr int buttonsHeight = 40;
-	int y= m_height / 3 + 10;
-	constexpr int ySpacing = 50;
-
-	for (size_t i = 0; i < 5; ++i)
-	{
-		Button* button = layoutButtons[i];
-		button->m_width = buttonsWidth;
-		button->m_height = buttonsHeight;
-		button->m_xPos = (m_width - button->m_width) / 2;
-		button->m_yPos = y + ySpacing * i;
-		_addElement(*button);
-	}
+	_addElement(m_btnHowToPlay);
+	_addElement(m_btnControls);
+	_addElement(m_btnSettings);
+	_addElement(m_btnCredits);
+	_addElement(m_btnResetToDefaults);
 }
 
 void OptionsScreen_Console::render(float f)

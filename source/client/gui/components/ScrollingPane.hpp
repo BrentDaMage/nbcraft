@@ -66,7 +66,7 @@ public:
 	};
 
 public:
-	ScrollingPane(Flags flags, const IntRectangle& areaRect, const IntRectangle& itemRect, int columns, int itemCount, float scale);
+	ScrollingPane(Flags flags, int columns, int itemCount);
 	~ScrollingPane();
 
 protected:
@@ -97,6 +97,7 @@ protected:
 public:
 	void setSelected(int id, bool isSelected);
 	void translate(const Vec2& t);
+	void setPosition(const IntRectangle& areaRect, const IntRectangle& itemRect, float scale);
 	bool getGridItemFor_slow(int id, GridItem& result);
 	void render(Minecraft* pMinecraft, const MenuPointer& pointer) override;
 
@@ -120,6 +121,7 @@ public:
 
 protected:
 	Flags m_flags;
+	bool m_bHasColumns;
 	int m_columns;
 	int m_rows;
 	int m_itemCount;

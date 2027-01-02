@@ -7,9 +7,14 @@ class PauseScreen_Console : public Screen
 {
 public:
 	PauseScreen_Console();
+
+protected:
+	void _setupPositions() override;
+	void _buttonClicked(Button*) override;
+
+public:
 	void init() override;
 	void render(float) override;
-	void _buttonClicked(Button*) override;
 	bool validate(Minecraft*) override;
 
 private:

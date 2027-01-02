@@ -37,8 +37,8 @@ public:
 	}
 };
 
-OptionList::OptionList(Minecraft* pMinecraft, int width, int height, int something, int something2) :
-	ScrolledSelectionList(pMinecraft, width, height, something, something2, C_OPTION_ITEM_HEIGHT)
+OptionList::OptionList(Minecraft* pMinecraft)
+	: ScrolledSelectionList(pMinecraft)
 {
 	m_selectedItem = -1;
 	m_bRenderScrollbar = false;
@@ -147,6 +147,11 @@ void OptionList::onClickItem(int index, const MenuPointer& pointer, int relMouse
 			element->pressed(m_pMinecraft, pointer);
 		}
 	}
+}
+
+void OptionList::setPositions(int width, int height, int y0, int y1)
+{
+	ScrolledSelectionList::setPositions(width, height, y0, y1, C_OPTION_ITEM_HEIGHT);
 }
 
 void OptionList::clear()

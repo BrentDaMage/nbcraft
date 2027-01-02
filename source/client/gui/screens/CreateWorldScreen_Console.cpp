@@ -18,6 +18,36 @@ CreateWorldScreen_Console::CreateWorldScreen_Console(Options& options, Screen* p
 	m_inviteOnly.setEnabled(false);
 }
 
+void CreateWorldScreen_Console::_setupPositions()
+{
+	m_panel.w = 450;
+	m_panel.h = 400;
+	m_panel.x = (m_width - m_panel.w) / 2;
+	m_panel.y = (m_height - m_panel.h) / 2 + 45;
+
+	int left = m_panel.x + 25;
+	m_onlineGame.m_xPos = left;
+	m_onlineGame.m_yPos = m_panel.y + 17;
+
+	m_inviteOnly.m_xPos = left;
+	m_inviteOnly.m_yPos = m_panel.y + 53;
+
+	m_textName.m_xPos = left;
+	m_textName.m_yPos = m_panel.y + 113;
+
+	m_textSeed.m_xPos = left;
+	m_textSeed.m_yPos = m_panel.y + 188;
+
+	m_btnGameMode.m_xPos = left;
+	m_btnGameMode.m_yPos = m_panel.y + 252;
+
+	m_difficultySlider.m_xPos = left;
+	m_difficultySlider.m_yPos = m_panel.y + 300;
+
+	m_btnCreate.m_xPos = left;
+	m_btnCreate.m_yPos = m_panel.y + 340;
+}
+
 void CreateWorldScreen_Console::_buttonClicked(Button* pButton)
 {
 	if (pButton->getId() == m_btnCreate.getId())
@@ -51,38 +81,12 @@ void CreateWorldScreen_Console::_buttonClicked(Button* pButton)
 
 void CreateWorldScreen_Console::init()
 {
-	m_panel.w = 450;
-	m_panel.h = 400;
-	m_panel.x = (m_width - m_panel.w) / 2;
-	m_panel.y = (m_height - m_panel.h) / 2 + 45;
-
-	int left = m_panel.x + 25;
-	m_onlineGame.m_xPos = left;
-	m_onlineGame.m_yPos = m_panel.y + 17;
 	_addElement(m_onlineGame);
-
-	m_inviteOnly.m_xPos = left;
-	m_inviteOnly.m_yPos = m_panel.y + 53;
 	_addElement(m_inviteOnly);
-
-	m_textName.m_xPos = left;
-	m_textName.m_yPos = m_panel.y + 113;
 	_addElement(m_textName);
-
-	m_textSeed.m_xPos = left;
-	m_textSeed.m_yPos = m_panel.y + 188;
 	_addElement(m_textSeed);
-
-	m_btnGameMode.m_xPos = left;
-	m_btnGameMode.m_yPos = m_panel.y + 252;
 	_addElement(m_btnGameMode);
-
-	m_difficultySlider.m_xPos = left;
-	m_difficultySlider.m_yPos = m_panel.y + 300;
 	_addElement(m_difficultySlider);
-
-	m_btnCreate.m_xPos = left;
-	m_btnCreate.m_yPos = m_panel.y + 340;
 	_addElement(m_btnCreate);
 
 	m_textName.init(m_pFont);

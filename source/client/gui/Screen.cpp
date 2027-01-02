@@ -36,6 +36,7 @@ Screen::Screen()
 	m_height = 1;
 	m_bPassEvents = false;
 	m_bDeletePrevious = true;
+	m_bInitialized = false;
 	m_pMinecraft = nullptr;
 	m_pSelectedElement = nullptr;
 	m_pFont = nullptr;
@@ -74,6 +75,7 @@ void Screen::_addElement(GuiElement& element, bool navigable)
 	element.setNavigable(navigable);
 	element.m_uiTheme = m_uiTheme;
 	m_elements.push_back(&element);
+	m_elementsByType[element.getType()].push_back(&element);
 }
 
 bool Screen::_replaceElement(GuiElement& element, GuiElement::ID id)
@@ -85,7 +87,13 @@ bool Screen::_replaceElement(GuiElement& element, GuiElement::ID id)
 	element.setId(id);
 	element.m_uiTheme = m_uiTheme;
 	element.setNavigable(oldElement->isNavigable());
+
+	// ugly, but it works
+	GuiElementList& elementList = m_elementsByType[element.getType()];
+	GuiElementList::iterator itr = std::find(elementList.begin(), elementList.end(), oldElement);
+
 	oldElement = &element;
+	*itr = &element;
 
 	return true;
 }
@@ -155,11 +163,13 @@ void Screen::init(Minecraft* pMinecraft, int width, int height)
 	if (m_screenType == SCREEN_UNIVERSAL || (m_screenType == SCREEN_GENERIC && userTheme != UI_CONSOLE))
 		m_uiTheme = userTheme;
 
-	// @TODO: call init here instead
+	init();
 	setSize(width, height);
 	initMenuPointer();
 	_updateTabButtonSelection();
 	m_bLastPointerPressedState = false;
+
+	m_bInitialized = true;
 }
 
 void Screen::handleUserAction(const ActionInfo& action)
@@ -481,10 +491,7 @@ void Screen::setSize(int width, int height)
 	m_width = width;
 	m_height = height;
 
-	// @TODO: should be _setupPositions() instead
-	// not original code. Will need to re-init again
-	m_elements.clear();
-	init();
+	_setupPositions();
 }
 
 void Screen::centerMenuPointer()

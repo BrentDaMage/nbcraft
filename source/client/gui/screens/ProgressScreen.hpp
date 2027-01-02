@@ -15,6 +15,6 @@ class ProgressScreen : public Screen
 public:
 	void render(float f) override;
 	void updateEvents() override;
-	bool isInGameScreen() override;
+	bool isInGameScreen() const override { return false; }
 };
 

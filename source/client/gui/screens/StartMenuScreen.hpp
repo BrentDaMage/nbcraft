@@ -22,14 +22,14 @@ public:
 
 protected:
 	void _updateLicense();
+	void _setupPositions() override;
 	void _buttonClicked(Button*) override;
 	virtual void _setup();
     void _setupGenericPositions();
-	void _setupPositions();
 
 public:
 	void init() override;
-	bool isInGameScreen() override;
+	bool isInGameScreen() const override { return false; }
 	void render(float f) override;
 	void tick() override;
 

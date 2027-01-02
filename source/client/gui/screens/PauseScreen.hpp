@@ -15,17 +15,20 @@ class PauseScreen : public Screen
 {
 public:
 	PauseScreen();
-	void init() override;
-	void tick() override;
-	void render(float f) override;
+
+protected:
+	void _setupPositions() override;
 	void _buttonClicked(Button*) override;
+
+public:
+	void init() override;
+	void render(float f) override;
 	bool validate(Minecraft*) override;
 	
+public:
 	void updateServerVisibilityText();
 
 private:
-	//int m_oPos;
-	int field_40;
 	Button m_btnBack;
 	Button m_btnQuit;
 	Button m_btnQuitAndCopy;

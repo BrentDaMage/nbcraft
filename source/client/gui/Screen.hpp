@@ -84,6 +84,7 @@ protected:
 	void _renderPointer();
 	GuiElement* _getElement(GuiElement::ID id);
 	GuiElement* _getSelectedElement();
+	const GuiElementList& _getElementsByType(GuiElement::Type type) { return m_elementsByType[type]; }
 	bool _useController() const;
 
 public:
@@ -98,11 +99,12 @@ public:
 	bool prevTab();
 	int getYOffset();
 	unsigned int getCursorMoveThrottle() const { return 65; }
+	void clearPointerEventState() { m_bLastPointerPressedState = false; }
 	bool doElementTabbing() const;
 	void controllerStickEvent(GameController::StickID stickId, double deltaTime = 0.0);
 
 protected:
-	virtual void _setupPositions() {};
+	virtual void _setupPositions() {}
 	virtual bool _areaNavigation(AreaNavigation::Direction);
 	virtual void _processControllerDirection(GameController::StickID stickId);
 	virtual void _controllerDirectionChanged(GameController::StickID stickId, GameController::StickState stickState);
@@ -137,9 +139,9 @@ public:
 	virtual void renderDirtBackground(int vo);
 	virtual bool renderGameBehind() const { return true; }
 	virtual bool closeOnPlayerHurt() const { return false; }
-	virtual bool isPauseScreen() { return true; }
-	virtual bool isErrorScreen() { return false; }
-	virtual bool isInGameScreen() { return true; }
+	virtual bool isPauseScreen() const { return true; }
+	virtual bool isErrorScreen() const { return false; }
+	virtual bool isInGameScreen() const { return true; }
 	virtual void confirmResult(bool b, int i) {};
 	virtual void onTextBoxUpdated(int id) {};
 	virtual void pointerPressed(const MenuPointer& pointer, MouseButtonType btn);
@@ -163,6 +165,7 @@ protected:
 	Materials m_screenMaterials;
 	MenuPointer m_menuPointer;
 	bool m_bLastPointerPressedState;
+	HashMap<uint8_t, GuiElementList> m_elementsByType;
 
 public:
 	friend class VerticalLayout;
@@ -173,6 +176,7 @@ public:
 	bool m_bPassEvents;
 	//@NOTE: This should be enabled only if the the actual screen handles the deletion of the previous screen, otherwise, there will be a memory leak!
 	bool m_bDeletePrevious;
+	bool m_bInitialized;
 	Minecraft* m_pMinecraft;
 	GuiElementList m_elements;
 	GuiElement* m_pSelectedElement;

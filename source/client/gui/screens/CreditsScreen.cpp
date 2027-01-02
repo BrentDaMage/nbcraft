@@ -36,21 +36,25 @@ void CreditsScreen::_initCreditsText()
 	}
 }
 
-void CreditsScreen::init()
+void CreditsScreen::_setupPositions()
 {
 	m_btnBack.m_yPos = m_height - 28;
 	m_btnBack.m_width = 84;
 	m_btnBack.m_height = 24;
 
 	m_btnBack.m_xPos = m_width / 2 - m_btnBack.m_width / 2;
-
-	if (!_useController())
-		_addElement(m_btnBack);
 }
 
-bool CreditsScreen::isInGameScreen()
+void CreditsScreen::_buttonClicked(Button* pButton)
 {
-	return true;
+	if (pButton->getId() == m_btnBack.getId())
+		handleBackEvent(false);
+}
+
+void CreditsScreen::init()
+{
+	if (!_useController())
+		_addElement(m_btnBack);
 }
 
 void CreditsScreen::handleUserAction(const ActionInfo& info)
@@ -107,10 +111,4 @@ bool CreditsScreen::handleBackEvent(bool b)
 
 	m_pMinecraft->setScreen(m_pParent);
 	return true;
-}
-
-void CreditsScreen::_buttonClicked(Button* pButton)
-{
-	if (pButton->getId() == m_btnBack.getId())
-		handleBackEvent(false);
 }

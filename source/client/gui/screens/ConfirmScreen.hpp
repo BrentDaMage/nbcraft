@@ -17,7 +17,11 @@ public:
 	ConfirmScreen(Screen* pScreen, const std::string& line1, const std::string& line2, int x);
 	ConfirmScreen(Screen* pScreen, const std::string& line1, const std::string& line2, const std::string& ok, const std::string& cancel, int x);
 
+protected:
+	void _setupPositions() override;
 	void _buttonClicked(Button* pButton) override;
+
+public:
 	bool handleBackEvent(bool b) override;
 	void init() override;
 	void render(float f) override;

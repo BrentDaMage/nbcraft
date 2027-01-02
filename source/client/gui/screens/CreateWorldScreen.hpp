@@ -20,6 +20,7 @@ public:
 	CreateWorldScreen(Screen*);
 
 protected:
+	void _setupPositions() override;
 	void _buttonClicked(Button* pButton) override;
 
 public:
@@ -31,6 +32,7 @@ public:
 
 private:
 	Screen* m_pParent;
+	bool m_bCramped;
 
 public:
 	TextBox m_textName;

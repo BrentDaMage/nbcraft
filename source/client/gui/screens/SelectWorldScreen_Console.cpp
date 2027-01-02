@@ -10,20 +10,29 @@ SelectWorldScreen_Console::SelectWorldScreen_Console(Minecraft* mc, Screen* pare
 	fillSaves(mc);
 }
 
-void SelectWorldScreen_Console::init()
+void SelectWorldScreen_Console::_setupPositions()
 {
 	m_panel.w = 1040;
 	m_panel.h = 426;
 	m_panel.x = (m_width - m_panel.w) / 2;
 	m_panel.y = (m_height - m_panel.h) / 2 + 59;
+
 	m_startPanel.x = m_panel.x + 18;
 	m_startPanel.y = m_panel.y + 22;
 	m_startPanel.w = 500;
 	m_startPanel.h = 380;
+
 	m_joinPanel = m_startPanel;
 	m_joinPanel.x = m_panel.x + m_panel.w - m_joinPanel.w - 16;
-	m_layout.init(IntRectangle(m_startPanel.x + 20, m_startPanel.y + 42, 460, 300), 0);
-	m_joinLayout.init(IntRectangle(m_joinPanel.x + 20, m_joinPanel.y + 42, 460, 300), 0);
+
+	m_layout.setPosition(IntRectangle(m_startPanel.x + 20, m_startPanel.y + 42, 460, 300));
+	m_joinLayout.setPosition(IntRectangle(m_joinPanel.x + 20, m_joinPanel.y + 42, 460, 300));
+}
+
+void SelectWorldScreen_Console::init()
+{
+	m_layout.init(0);
+	m_joinLayout.init(0);
 }
 
 void SelectWorldScreen_Console::fillSaves(Minecraft* mc)

@@ -12,6 +12,7 @@ public:
 	CreateWorldScreen_Console(Options&, Screen*);
 
 protected:
+	void _setupPositions() override;
 	void _buttonClicked(Button* pButton) override;
 
 public:

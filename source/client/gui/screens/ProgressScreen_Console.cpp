@@ -4,11 +4,6 @@
 #include "client/renderer/LogoRenderer.hpp"
 #include "client/app/Minecraft.hpp"
 
-bool ProgressScreen_Console::isInGameScreen()
-{
-	return false;
-}
-
 void ProgressScreen_Console::init()
 {
 	m_uiTheme = UI_CONSOLE;

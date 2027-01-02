@@ -19,12 +19,13 @@ public:
 	~JoinGameScreen();
 
 protected:
+	void _setupPositions() override;
 	void _buttonClicked(Button* pButton) override;
 
 public:
 	bool handleBackEvent(bool b) override;
 	void init() override;
-	bool isInGameScreen() override;
+	bool isInGameScreen() const override { return false; }
 	void render(float f) override;
 	void tick() override;
 

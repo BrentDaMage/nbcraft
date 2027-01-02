@@ -24,6 +24,20 @@ JoinGameScreen::~JoinGameScreen()
 	SAFE_DELETE(m_pAvailableGamesList);
 }
 
+void JoinGameScreen::_setupPositions()
+{
+	m_btnBack.m_yPos = m_btnJoin.m_yPos = m_btnDirectConnect.m_yPos = m_height - 27;
+	m_btnBack.m_width = m_btnJoin.m_width = C_BUTTON_WIDTH;
+
+	m_btnJoin.m_xPos = (m_width / 2) - ((C_BUTTON_WIDTH / 2) + C_BUTTON_WIDTH) - 4;
+	m_btnDirectConnect.m_xPos = (m_width / 2) - (C_BUTTON_WIDTH / 2);
+	m_btnBack.m_xPos = (m_width / 2) + (C_BUTTON_WIDTH / 2) + 4;
+
+	m_btnDirectConnect.m_width = C_BUTTON_WIDTH;
+
+	m_pAvailableGamesList->setPositions(m_width, m_height, 24, m_height - 30, 28);
+}
+
 void JoinGameScreen::_buttonClicked(Button* pButton)
 {
 	if (pButton->getId() == m_btnJoin.getId())
@@ -63,29 +77,15 @@ bool JoinGameScreen::handleBackEvent(bool b)
 
 void JoinGameScreen::init()
 {
-	m_btnBack.m_yPos = m_btnJoin.m_yPos = m_btnDirectConnect.m_yPos = m_height - 27;
-	m_btnBack.m_width = m_btnJoin.m_width = C_BUTTON_WIDTH;
-
-	m_btnJoin.m_xPos = m_width / 2 - (C_BUTTON_WIDTH + (C_BUTTON_WIDTH / 2)) - 4;
-	m_btnDirectConnect.m_xPos = (m_width / 2) - (C_BUTTON_WIDTH / 2);
-	m_btnBack.m_xPos = m_width / 2 + 4 + (C_BUTTON_WIDTH / 2);
-
-	m_btnDirectConnect.m_width = C_BUTTON_WIDTH;
-
 	if (m_pMinecraft->m_pRakNetInstance)
 		m_pMinecraft->m_pRakNetInstance->clearServerList();
 
-	m_pAvailableGamesList = new AvailableGamesList(m_pMinecraft, m_width, m_height, 24, m_height - 30, 28);
+	m_pAvailableGamesList = new AvailableGamesList(m_pMinecraft);
 	_addElement(*m_pAvailableGamesList, false);
 
 	_addElement(m_btnJoin);
 	_addElement(m_btnDirectConnect);
 	_addElement(m_btnBack);
-}
-
-bool JoinGameScreen::isInGameScreen()
-{
-	return false;
 }
 
 void JoinGameScreen::render(float f)

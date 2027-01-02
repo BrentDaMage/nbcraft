@@ -11,13 +11,19 @@ PanelScreen_Console::PanelScreen_Console(Screen* parent) :
 	m_bDeletePrevious = false;
 }
 
-void PanelScreen_Console::init()
+void PanelScreen_Console::_setupPositions()
 {
 	m_panel.w = 354;
 	m_panel.h = 325;
 	m_panel.x = (m_width - m_panel.w) / 2;
 	m_panel.y = (m_height - m_panel.h) / 2 - 22;
-	m_layout.init(IntRectangle(m_panel.x + 15, m_panel.y + 14, 324, 272));
+
+	m_layout.setPosition(IntRectangle(m_panel.x + 15, m_panel.y + 14, 324, 272));
+}
+
+void PanelScreen_Console::init()
+{
+	m_layout.init();
 }
 
 void PanelScreen_Console::render(float f)

@@ -350,11 +350,6 @@ void IngameBlockSelectionScreen::handleUserAction(const ActionInfo& info)
 	}
 }
 
-bool IngameBlockSelectionScreen::isPauseScreen()
-{
-	return false;
-}
-
 void IngameBlockSelectionScreen::selectSlotAndClose()
 {
 	Inventory* pInv = getInventory();

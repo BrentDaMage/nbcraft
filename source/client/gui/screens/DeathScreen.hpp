@@ -17,13 +17,14 @@ public:
 	DeathScreen();
 
 protected:
+	void _setupPositions() override;
 	void _buttonClicked(Button* pButton) override;
 
 public:
 	void init() override;
 	void tick() override;
 	void render(float f) override;
-	bool isPauseScreen() override;
+	bool isPauseScreen() const override { return false; }
 
 private:
 	int m_tickCounter;

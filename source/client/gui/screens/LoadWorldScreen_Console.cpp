@@ -14,15 +14,7 @@ LoadWorldScreen_Console::LoadWorldScreen_Console(Options& options, Screen* paren
 	m_inviteOnly.setEnabled(false);
 }
 
-void LoadWorldScreen_Console::_buttonClicked(Button* pButton)
-{
-	if (pButton->getId() == m_btnLoad.getId())
-	{
-		m_pMinecraft->selectLevel(m_summary);
-	}
-}
-
-void LoadWorldScreen_Console::init()
+void LoadWorldScreen_Console::_setupPositions()
 {
 	m_panel.w = 450;
 	m_panel.h = 360;
@@ -33,18 +25,30 @@ void LoadWorldScreen_Console::init()
 
 	m_onlineGame.m_xPos = left;
 	m_onlineGame.m_yPos = m_panel.y + 130;
-	_addElement(m_onlineGame);
 
 	m_inviteOnly.m_xPos = left;
 	m_inviteOnly.m_yPos = m_onlineGame.m_yPos + 36;
-	_addElement(m_inviteOnly);
 
 	m_difficultySlider.m_xPos = left;
 	m_difficultySlider.m_yPos = m_onlineGame.m_yPos + 116;
-	_addElement(m_difficultySlider);
 
 	m_btnLoad.m_xPos = left;
 	m_btnLoad.m_yPos = m_difficultySlider.m_yPos + 50;
+}
+
+void LoadWorldScreen_Console::_buttonClicked(Button* pButton)
+{
+	if (pButton->getId() == m_btnLoad.getId())
+	{
+		m_pMinecraft->selectLevel(m_summary);
+	}
+}
+
+void LoadWorldScreen_Console::init()
+{
+	_addElement(m_onlineGame);
+	_addElement(m_inviteOnly);
+	_addElement(m_difficultySlider);
 	_addElement(m_btnLoad);
 }
 

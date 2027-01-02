@@ -24,7 +24,7 @@ public:
     void tick() override;
 	void removed() override;
 	void handleUserAction(const ActionInfo&) override;
-	bool isPauseScreen() override;
+	bool isPauseScreen() const override { return false; }
 
     // InventoryPane_Pocket::ICallback members
     bool addItem(const InventoryPane_Pocket& pane, Container::SlotID slotId) override;

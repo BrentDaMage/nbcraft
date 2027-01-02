@@ -13,7 +13,7 @@
 class OptionList : public ScrolledSelectionList
 {
 public:
-	OptionList(Minecraft*, int, int, int, int);
+	OptionList(Minecraft* pMinecraft);
 	~OptionList();
 
 	// Inherited from ScrolledSelectionList
@@ -27,6 +27,7 @@ public:
 	void onReleaseItem(int index, const MenuPointer& pointer) override;
 	void renderScrollBackground() override;
 
+	void setPositions(int width, int height, int y0, int y1);
 	void clear();
 	void refreshOptionValues();
 	void initDefaultMenu();

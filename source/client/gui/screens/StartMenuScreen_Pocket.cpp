@@ -36,8 +36,6 @@ void StartMenuScreen_Pocket::_setup()
 
 	image.uv.y += image.uv.h;
 	joinBtn->setImageDef(image, true);
-
-	_setupPositions();
 }
 
 void StartMenuScreen_Pocket::_setupPositions()

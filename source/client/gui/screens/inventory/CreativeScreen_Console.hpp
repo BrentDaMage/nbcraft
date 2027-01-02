@@ -23,13 +23,11 @@ public:
         }
     };
 
+public:
     CreativeScreen_Console(Container* inventory);
 
-    void renderBackground() override;
-    void slotClicked(Slot* slot, Container::SlotID slotId, MouseButtonType button, bool quick) override;
-
 protected:
-    void init() override;
+    void _setupPositions() override;
     void _addTab(const std::string& name, const std::string& sprite);
     bool _nextTab() override;
     bool _prevTab() override;
@@ -37,6 +35,11 @@ protected:
     void _renderFg(float partialTicks) override;
     void _renderBg(float partialTicks) override;
     SlotDisplay _createSlotDisplay(const Slot& slot) override;
+
+public:
+    void init() override;
+    void renderBackground() override;
+    void slotClicked(Slot* slot, Container::SlotID slotId, MouseButtonType button, bool quick) override;
 
 public:
     CreativeTabLayout m_tabLayout;

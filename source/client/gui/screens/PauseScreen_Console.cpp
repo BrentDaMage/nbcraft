@@ -18,31 +18,24 @@ PauseScreen_Console::PauseScreen_Console() :
 	m_uiTheme = UI_CONSOLE;
 }
 
-void PauseScreen_Console::init()
+void PauseScreen_Console::_setupPositions()
 {
-	Button* layoutButtons[] = { &m_btnResume, &m_btnHelpAndOptions, &m_btnLeaderboards, &m_btnAchievements, &m_btnSaveGame, &m_btnExitGame };
-
-	int buttonsWidth = 400;
-	int buttonsHeight = 40;
+	constexpr int buttonsWidth = 400;
+	constexpr int buttonsHeight = 40;
+	constexpr int ySpacing = 50;
 	int y = m_height / 3 + 10;
-	int ySpacing = 50;
 
-	for (size_t i = 0; i < 6; ++i)
+	const GuiElementList& buttons = _getElementsByType(GuiElement::TYPE_BUTTON);
+
+	for (size_t i = 0; i < buttons.size(); ++i)
 	{
-		Button* button = layoutButtons[i];
-		button->m_width = buttonsWidth;
-		button->m_height = buttonsHeight;
-		button->m_xPos = (m_width - button->m_width) / 2;
-		button->m_yPos = y + ySpacing * i;
-		_addElement(*button);
-	}
-}
+		Button& btn = dynamic_cast<Button&>(*buttons[i]);
 
-void PauseScreen_Console::render(float f)
-{
-	renderBackground();
-	LogoRenderer::singleton().render(f);
-	Screen::render(f);
+		btn.m_width = buttonsWidth;
+		btn.m_height = buttonsHeight;
+		btn.m_xPos = (m_width - btn.m_width) / 2;
+		btn.m_yPos = y + ySpacing * i;
+	}
 }
 
 void PauseScreen_Console::_buttonClicked(Button* btn)
@@ -55,6 +48,23 @@ void PauseScreen_Console::_buttonClicked(Button* btn)
 		m_pMinecraft->m_pLevel->saveGame(); // Minecraft auto-saves automatically when we hit the pause screen
 	else if (btn->getId() == m_btnExitGame.getId())
 		m_pMinecraft->leaveGame(false);
+}
+
+void PauseScreen_Console::init()
+{
+	_addElement(m_btnResume);
+	_addElement(m_btnHelpAndOptions);
+	_addElement(m_btnLeaderboards);
+	_addElement(m_btnAchievements);
+	_addElement(m_btnSaveGame);
+	_addElement(m_btnExitGame);
+}
+
+void PauseScreen_Console::render(float f)
+{
+	renderBackground();
+	LogoRenderer::singleton().render(f);
+	Screen::render(f);
 }
 
 bool PauseScreen_Console::validate(Minecraft* mc)

@@ -8,8 +8,8 @@
 
 #include "AvailableGamesList.hpp"
 
-AvailableGamesList::AvailableGamesList(Minecraft* a, int b, int c, int d, int e, int f) :
-    ScrolledSelectionList(a, b, c, d, e, f)
+AvailableGamesList::AvailableGamesList(Minecraft* minecraft)
+    : ScrolledSelectionList(minecraft)
 {
 }
 

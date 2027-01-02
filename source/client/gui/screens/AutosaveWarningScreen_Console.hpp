@@ -9,6 +9,7 @@ public:
 	AutosaveWarningScreen_Console(Screen*);
 
 protected:
+	void _setupPositions() override;
 	void _buttonClicked(Button* pButton) override;
 
 public:

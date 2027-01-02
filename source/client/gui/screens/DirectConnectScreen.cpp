@@ -16,6 +16,21 @@ DirectConnectScreen::DirectConnectScreen() :
 	m_btnJoin("Join Server")
 {}
 
+void DirectConnectScreen::_setupPositions()
+{
+	m_textAddress.m_width = m_btnJoin.m_width = m_btnCancel.m_width = 200;
+	m_textAddress.m_height = m_btnJoin.m_height = m_btnCancel.m_height = 20;
+
+	m_textAddress.m_xPos = (m_width  / 2) - (m_textAddress.m_width / 2);
+	m_textAddress.m_yPos = (m_height / 2) - 20;
+
+	m_btnJoin.m_xPos     = (m_width  / 2) - (m_btnJoin.m_width / 2);
+	m_btnJoin.m_yPos     = m_height - 55;
+
+	m_btnCancel.m_xPos   = (m_width / 2) - (m_btnCancel.m_width / 2);
+	m_btnCancel.m_yPos   = m_height - 30;
+}
+
 void DirectConnectScreen::_buttonClicked(Button* pButton)
 {
 	if (pButton->getId() == m_btnJoin.getId())
@@ -48,24 +63,7 @@ void DirectConnectScreen::_buttonClicked(Button* pButton)
 
 void DirectConnectScreen::init()
 {
-	m_textAddress.m_width = 200;
-	m_textAddress.m_height = 20;
-
-	m_btnJoin.m_width = 200;
-	m_btnJoin.m_height = 20;
-
-	m_btnCancel.m_width = 200;
-	m_btnCancel.m_height = 20;
-
-	m_textAddress.m_xPos = (m_width / 2) - (m_textAddress.m_width / 2);
-	m_textAddress.m_yPos = m_height / 2 - 20;
-
-	m_btnJoin.m_xPos = (m_width / 2) - (m_btnJoin.m_width / 2);
-	m_btnJoin.m_yPos = m_height - 55;
 	m_btnJoin.setEnabled(false);
-
-	m_btnCancel.m_xPos = (m_width / 2) - (m_btnCancel.m_width / 2);
-	m_btnCancel.m_yPos = m_height - 30;
 
 	_addElement(m_textAddress);
 	_addElement(m_btnJoin);

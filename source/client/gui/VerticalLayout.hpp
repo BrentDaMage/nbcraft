@@ -30,9 +30,10 @@ public:
     bool selectElementById(ID, bool sound = true);
     void selectElement(GuiElement*);
 
-    void init(const IntRectangle&, int spacing = 8, bool cyclic = true);
+    void init(int spacing = 8, bool cyclic = true);
     void organize();
     void clear();
+    void setPosition(const IntRectangle&);
 
     void startNavigation();
     bool areaNavigation(Minecraft*, AreaNavigation::Direction) override;

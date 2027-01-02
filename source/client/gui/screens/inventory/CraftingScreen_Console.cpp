@@ -31,50 +31,12 @@ CraftingScreen_Console::CraftingScreen_Console(Inventory* inventory, const TileP
     }
 }
 
-void CraftingScreen_Console::_renderFg(float partialTicks)
+void CraftingScreen_Console::_setupPositions()
 {
-    ContainerScreen::_renderFg(partialTicks);
-    m_tabLayout.renderSelected(m_pMinecraft, m_menuPointer);
-    m_craftLayout.renderSelected(m_pMinecraft, m_menuPointer);
-}
+    ContainerScreen::_setupPositions();
 
-void CraftingScreen_Console::renderBackground()
-{
-}
-
-void CraftingScreen_Console::onClose()
-{
-    const int gridSize = ((CraftingMenu*)m_pMenu)->m_pCraftSlots->getContainerSize();
-
-    for (int i = 1; i <= gridSize; ++i)
-    {
-        Slot* slot = m_pMenu->getSlot(i);
-
-        // just to be sure
-        if (!getSlotDisplay(i).isInteractable)
-            slot->set(ItemStack::EMPTY);
-    }
-
-    ContainerScreen::onClose();
-}
-
-void CraftingScreen_Console::handleUserAction(const ActionInfo& action)
-{
-    if (m_pMinecraft->getOptions()->isAction(AID_MENU_OK, action))
-    {
-        const Recipe* pRecipe = m_craftContext.getSelectedRecipe();
-        if (pRecipe)
-            m_craftContext.craft(*pRecipe);
-    }
-
-    ContainerScreen::handleUserAction(action);
-}
-
-void CraftingScreen_Console::init()
-{
-    ContainerScreen::init();
-    m_tabLayout.init(m_leftPos - 3, m_topPos - 5, -9);
-    m_craftLayout.init(m_leftPos + (m_craftContext.bIs2x2 ? 26 : 21), m_topPos + 140);
+    m_tabLayout.setPosition(m_leftPos - 3, m_topPos - 5);
+    m_craftLayout.setPosition(m_leftPos + (m_craftContext.bIs2x2 ? 26 : 21), m_topPos + 140);
 }
 
 void CraftingScreen_Console::_addTab(const std::string& sprite, const std::string& name)
@@ -152,6 +114,13 @@ void CraftingScreen_Console::_renderLabels()
     m_pFont->drawScalable(resultName, 16 + (m_craftContext.bIs2x2 ? 250 : 293) / 2 - m_pFont->width(resultName), 296, Color::TEXT_GREY);
 }
 
+void CraftingScreen_Console::_renderFg(float partialTicks)
+{
+    ContainerScreen::_renderFg(partialTicks);
+    m_tabLayout.renderSelected(m_pMinecraft, m_menuPointer);
+    m_craftLayout.renderSelected(m_pMinecraft, m_menuPointer);
+}
+
 void CraftingScreen_Console::_renderBg(float partialTicks)
 {
     currentShaderColor = Color::WHITE;
@@ -178,6 +147,45 @@ SlotDisplay CraftingScreen_Console::_createSlotDisplay(const Slot& slot)
     default:
         return SlotDisplay();
     }
+}
+
+void CraftingScreen_Console::init()
+{
+    ContainerScreen::init();
+    m_tabLayout.init(-9);
+    m_craftLayout.init();
+}
+
+void CraftingScreen_Console::renderBackground()
+{
+}
+
+void CraftingScreen_Console::onClose()
+{
+    const int gridSize = ((CraftingMenu*)m_pMenu)->m_pCraftSlots->getContainerSize();
+
+    for (int i = 1; i <= gridSize; ++i)
+    {
+        Slot* slot = m_pMenu->getSlot(i);
+
+        // just to be sure
+        if (!getSlotDisplay(i).isInteractable)
+            slot->set(ItemStack::EMPTY);
+    }
+
+    ContainerScreen::onClose();
+}
+
+void CraftingScreen_Console::handleUserAction(const ActionInfo& action)
+{
+    if (m_pMinecraft->getOptions()->isAction(AID_MENU_OK, action))
+    {
+        const Recipe* pRecipe = m_craftContext.getSelectedRecipe();
+        if (pRecipe)
+            m_craftContext.craft(*pRecipe);
+    }
+
+    ContainerScreen::handleUserAction(action);
 }
 
 CraftingScreen_Console::CraftingTabLayout::CraftingTabLayout(CraftingScreen_Console* screen) : TabLayout(screen)

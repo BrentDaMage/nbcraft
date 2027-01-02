@@ -240,12 +240,16 @@ void ContainerScreen::initMenuPointer()
     }
 }
 
+void ContainerScreen::_setupPositions()
+{
+    m_leftPos = (m_width - m_imageWidth) / 2;
+    m_topPos = (m_height - m_imageHeight) / 2;
+}
+
 void ContainerScreen::init()
 {
     Screen::init();
     m_pMinecraft->m_pLocalPlayer->m_pContainerMenu = m_pMenu;
-    m_leftPos = (m_width - m_imageWidth) / 2;
-    m_topPos = (m_height - m_imageHeight) / 2;
 
     m_slotDisplays.clear();
     for (std::vector<Slot*>::iterator it = m_pMenu->m_slots.begin(); it != m_pMenu->m_slots.end(); ++it)
@@ -393,11 +397,6 @@ void ContainerScreen::tick()
 
 void ContainerScreen::slotsChanged(Container* container)
 {
-}
-
-bool ContainerScreen::isPauseScreen()
-{
-    return false;
 }
 
 ContainerScreen::SlotNavigation::SlotNavigation(ContainerScreen* screen) : m_pScreen(screen)

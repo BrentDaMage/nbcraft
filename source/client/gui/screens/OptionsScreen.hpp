@@ -23,6 +23,7 @@ public:
 	~OptionsScreen();
 
 protected:
+	void _setupPositions() override;
 	bool _nextTab() override;
 	bool _prevTab() override;
 
@@ -40,6 +41,8 @@ private:
 	Screen* m_pParent;
 	OptionList* m_pList;
 	OptionsCategory m_currentCategory;
+
+	std::vector<Button*> m_tabButtons;
 
 	Button m_gameplayButton;
 	Button m_controlsButton;

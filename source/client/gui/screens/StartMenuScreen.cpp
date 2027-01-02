@@ -62,6 +62,45 @@ void StartMenuScreen::_updateLicense()
 	}
 }
 
+void StartMenuScreen::_setupPositions()
+{
+	int yPos = m_height / 2;
+
+	m_startButton->m_width = m_joinButton->m_width = 160;
+	m_optionsButton->m_width = m_buyButton.m_width = 78;
+
+	// Sync button heights
+	m_joinButton->m_height = m_optionsButton->m_height = m_buyButton.m_height = m_startButton->m_height;
+
+	m_joinButton->m_yPos = yPos + 25;
+	m_startButton->m_yPos = yPos - 3;
+
+	yPos += 53;
+
+	m_optionsButton->m_yPos = yPos;
+	m_buyButton.m_yPos = yPos;
+
+	m_startButton->m_xPos = (m_width - m_startButton->m_width) / 2;
+
+	int x1 = m_width - m_joinButton->m_width;
+
+	m_joinButton->m_xPos = x1 / 2;
+	m_optionsButton->m_xPos = x1 / 2;
+
+	m_buyButton.m_xPos = x1 / 2 + m_optionsButton->m_width + 4;
+
+#if !CAN_QUIT
+	// fill in empty space where quit/buy button would be
+	if (m_pMinecraft->useTouchscreen())
+	{
+		m_optionsButton->m_xPos = m_startButton->m_xPos;
+		m_optionsButton->m_width = m_startButton->m_width;
+	}
+#endif
+
+	_setupGenericPositions();
+}
+
 void StartMenuScreen::_buttonClicked(Button* pButton)
 {
 	if (pButton->getId() == m_startButton->getId())
@@ -105,8 +144,6 @@ void StartMenuScreen::_setup()
 	m_startButton   = new Button(0, 0, 160, 24, "Start Game");
 	m_joinButton    = new Button(0, 0, 160, 0,  "Join Game");
 	m_optionsButton = new Button(0, 0,  78, 0,  "Options");
-
-	_setupPositions();
 }
 
 void StartMenuScreen::_setupGenericPositions()
@@ -117,45 +154,8 @@ void StartMenuScreen::_setupGenericPositions()
     m_creditsButton.m_yPos   = bounds.y;
     m_creditsButton.m_width  = bounds.w;
     m_creditsButton.m_height = bounds.h;
-}
 
-void StartMenuScreen::_setupPositions()
-{
-	int yPos = m_height / 2;
-
-	m_startButton->m_width = m_joinButton->m_width = 160;
-	m_optionsButton->m_width = m_buyButton.m_width = 78;
-    
-    // Sync button heights
-	m_joinButton->m_height = m_optionsButton->m_height = m_buyButton.m_height = m_startButton->m_height;
-
-	m_joinButton->m_yPos = yPos + 25;
-	m_startButton->m_yPos = yPos - 3;
-
-	yPos += 53;
-
-	m_optionsButton->m_yPos = yPos;
-	m_buyButton.m_yPos = yPos;
-
-	m_startButton->m_xPos = (m_width - m_startButton->m_width) / 2;
-
-	int x1 = m_width - m_joinButton->m_width;
-
-	m_joinButton->m_xPos = x1 / 2;
-	m_optionsButton->m_xPos = x1 / 2;
-
-	m_buyButton.m_xPos = x1 / 2 + m_optionsButton->m_width + 4;
-
-#if !CAN_QUIT
-	// fill in empty space where quit/buy button would be
-	if (m_pMinecraft->useTouchscreen())
-	{
-		m_optionsButton->m_xPos = m_startButton->m_xPos;
-		m_optionsButton->m_width = m_startButton->m_width;
-	}
-#endif
-    
-    _setupGenericPositions();
+	m_versionTextX = (m_width - m_pFont->width(m_versionText)) / 2;
 }
 
 void StartMenuScreen::init()
@@ -185,18 +185,11 @@ void StartMenuScreen::init()
 #endif
 		;
 
-	m_versionTextX = (m_width - m_pFont->width(m_versionText)) / 2;
-
 #ifndef DEMO
 	m_buyButton.setMessage("Quit");
 #endif
 
 	_updateLicense();
-}
-
-bool StartMenuScreen::isInGameScreen()
-{
-	return false;
 }
 
 void StartMenuScreen::render(float f)

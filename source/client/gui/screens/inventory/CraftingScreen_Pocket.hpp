@@ -51,6 +51,7 @@ public:
 
     bool renderGameBehind() const override { return false; }
     bool closeOnPlayerHurt() const override { return true; }
+    bool isPauseScreen() const override { return false; }
 
     // ItemPane::ICallback members
     void onItemSelected(const ItemPane& itemPane, Container::StackID stackId) override;

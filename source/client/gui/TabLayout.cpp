@@ -60,17 +60,21 @@ void TabLayout::onSelectElement(GuiElement*)
 {
 }
 
-void TabLayout::init(int x, int y, int spacing, AreaNavigation::Direction organizeDir, bool cyclic)
+void TabLayout::init(int spacing, AreaNavigation::Direction organizeDir, bool cyclic)
 {
-	m_xPos = x;
-	m_yPos = y;
 	m_spacing = spacing;
 	m_organizeDir = organizeDir;
 	m_bCyclic = cyclic;
 
-	m_pScreen->_addElement(*this, false);
+	for (size_t i = 0; i < m_elements.size(); ++i)
+	{
+		m_elements[i]->setId(i);
+	}
 
-	organize();
+	if (!m_pSelectedElement)
+		startNavigation();
+
+	m_pScreen->_addElement(*this, false);
 }
 
 void TabLayout::organize()
@@ -78,33 +82,31 @@ void TabLayout::organize()
 	for (size_t i = 0; i < m_elements.size(); ++i)
 	{
 		GuiElement* element = m_elements[i];
-		element->setId(i);
-		if (i)
-		{
-			GuiElement* last = m_elements[i - 1];
-			element->m_xPos = last->m_xPos;
-			element->m_yPos = last->m_yPos;
-			switch (m_organizeDir)
-			{
-			case AreaNavigation::UP:
-				element->m_yPos -= element->m_height + m_spacing;
-			case AreaNavigation::DOWN:
-				element->m_yPos += last->m_height + m_spacing;
-			case AreaNavigation::LEFT:
-				element->m_xPos -= element->m_width + m_spacing;
-			case AreaNavigation::RIGHT:
-				element->m_xPos += last->m_width + m_spacing;
-			}
-		}
-		else
+
+		// set the initial element's position
+		if (i == 0)
 		{
 			element->m_xPos = m_xPos;
 			element->m_yPos = m_yPos;
+
+			continue;
+		}
+
+		GuiElement* last = m_elements[i - 1];
+		element->m_xPos = last->m_xPos;
+		element->m_yPos = last->m_yPos;
+		switch (m_organizeDir)
+		{
+		case AreaNavigation::UP:
+			element->m_yPos -= element->m_height + m_spacing;
+		case AreaNavigation::DOWN:
+			element->m_yPos += last->m_height + m_spacing;
+		case AreaNavigation::LEFT:
+			element->m_xPos -= element->m_width + m_spacing;
+		case AreaNavigation::RIGHT:
+			element->m_xPos += last->m_width + m_spacing;
 		}
 	}
-
-	if (!m_pSelectedElement)
-		startNavigation();
 }
 
 void TabLayout::clear()
@@ -118,6 +120,14 @@ void TabLayout::clear()
 	{
 		delete (*it);
 	}
+}
+
+void TabLayout::setPosition(int x, int y)
+{
+	m_xPos = x;
+	m_yPos = y;
+
+	organize();
 }
 
 void TabLayout::startNavigation()

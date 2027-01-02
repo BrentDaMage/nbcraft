@@ -14,7 +14,9 @@
 class AvailableGamesList : public ScrolledSelectionList
 {
 public:
-	AvailableGamesList(Minecraft*, int, int, int, int, int);
+	AvailableGamesList(Minecraft* minecraft);
+
+public:
 	int getNumberOfItems() override;
 	bool isSelectedItem(int i) override;
 	void renderBackground(float f) override;

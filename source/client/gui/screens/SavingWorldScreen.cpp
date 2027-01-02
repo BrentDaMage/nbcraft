@@ -10,11 +10,10 @@
 
 #ifdef ENH_IMPROVED_SAVING
 
-SavingWorldScreen::SavingWorldScreen(bool bCopyMap/*, Entity* pEnt*/)
+SavingWorldScreen::SavingWorldScreen(bool bCopyMap)
 {
 	m_bCopyMapAtEnd = bCopyMap;
 	m_timer = 0;
-	//m_pEntityToDeleteAfterSave = pEnt;
 }
 
 void SavingWorldScreen::render(float f)

@@ -14,13 +14,7 @@ ChatScreen::ChatScreen(bool slash) : m_textChat(this, 0, 0), m_btnSend(0, 0, "Se
 		m_textChat.setTextboxText("/");
 }
 
-void ChatScreen::_buttonClicked(Button* pButton)
-{
-	if (pButton->getId() == m_btnSend.getId())
-		sendMessageAndExit();
-}
-
-void ChatScreen::init()
+void ChatScreen::_setupPositions()
 {
 	m_btnSend.m_height = 20;
 	m_btnSend.m_width = 40;
@@ -30,7 +24,16 @@ void ChatScreen::init()
 	m_textChat.m_height = 20;
 	m_btnSend.m_yPos = m_height - 20;
 	m_btnSend.m_xPos = m_textChat.m_xPos + m_textChat.m_width;
-	
+}
+
+void ChatScreen::_buttonClicked(Button* pButton)
+{
+	if (pButton->getId() == m_btnSend.getId())
+		sendMessageAndExit();
+}
+
+void ChatScreen::init()
+{	
 	// set focus directly on the chat text box
 	m_textChat.init(m_pFont);
 	m_textChat.setSelected(true);
@@ -86,11 +89,6 @@ void ChatScreen::handleKeyboardClosed()
 		sendMessageAndExit();
 	else
 		Screen::handleKeyboardClosed();
-}
-
-bool ChatScreen::isPauseScreen()
-{
-	return false;
 }
 
 void ChatScreen::sendMessageAndExit()

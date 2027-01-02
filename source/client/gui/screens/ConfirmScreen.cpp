@@ -30,6 +30,17 @@ ConfirmScreen::ConfirmScreen(Screen* pScreen, const std::string& line1, const st
 
 // @NOTE: potential memory leak if pScreen is set and not destroyed!
 
+void ConfirmScreen::_setupPositions()
+{
+	m_btnOK.m_xPos = m_width / 2 - 4 - 120;
+	m_btnCancel.m_xPos = m_width / 2 + 4;
+
+	m_btnCancel.m_yPos = m_btnOK.m_yPos = m_height / 6 + 72;
+
+	m_btnOK.m_width = m_btnCancel.m_width = 120;
+	m_btnOK.m_height = m_btnCancel.m_height = 24;
+}
+
 void ConfirmScreen::_buttonClicked(Button* pButton)
 {
 	postResult(pButton->getId() == 0);
@@ -45,14 +56,6 @@ bool ConfirmScreen::handleBackEvent(bool b)
 
 void ConfirmScreen::init()
 {
-	m_btnOK.m_xPos = m_width / 2 - 4 - 120;
-	m_btnCancel.m_xPos = m_width / 2 + 4;
-
-	m_btnCancel.m_yPos = m_btnOK.m_yPos = m_height / 6 + 72;
-
-	m_btnOK.m_width  = m_btnCancel.m_width = 120;
-	m_btnOK.m_height = m_btnCancel.m_height = 24;
-
 	_addElement(m_btnOK);
 	_addElement(m_btnCancel);
 }

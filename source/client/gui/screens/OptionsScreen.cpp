@@ -32,6 +32,33 @@ OptionsScreen::~OptionsScreen()
 	SAFE_DELETE(m_pList);
 }
 
+void OptionsScreen::_setupPositions()
+{
+	m_pList->setPositions(m_width, m_height, 28, m_height - 28);
+
+	constexpr int buttonWidth = 64;
+	constexpr int buttonHeight = 20;
+	constexpr int buttonSpacing = 5;
+	int totalWidth = (buttonWidth * m_tabButtons.size()) + (buttonSpacing * (m_tabButtons.size() - 1));
+	int startX = (m_width - totalWidth) / 2;
+
+	m_backButton.m_width = 100;
+	m_backButton.m_height = 20;
+
+	m_backButton.m_xPos = (m_width - m_backButton.m_width) / 2;
+	m_backButton.m_yPos = m_height - m_backButton.m_height - (28 - m_backButton.m_height) / 2;
+
+	for (size_t i = 0; i < m_tabButtons.size(); ++i)
+	{
+		Button& btn = *m_tabButtons[i];
+
+		btn.m_width = buttonWidth;
+		btn.m_height = buttonHeight;
+		btn.m_xPos = startX + (buttonWidth + buttonSpacing) * i;
+		btn.m_yPos = 4;
+	}
+}
+
 bool OptionsScreen::_nextTab()
 {
 	OptionsCategory nextCat;
@@ -63,34 +90,16 @@ void OptionsScreen::init()
 	if (m_pList)
 		SAFE_DELETE(m_pList);
 
-	m_pList = new OptionList(m_pMinecraft, m_width, m_height, 28, m_height - 28);
+	m_pList = new OptionList(m_pMinecraft);
 	_addElement(*m_pList, false);
-	
-	Button* tabButtons[] = { &m_gameplayButton, &m_controlsButton, &m_videoButton};
-	constexpr int NUM_CATEGORY_BUTTONS = sizeof(tabButtons) / sizeof(tabButtons[0]);
-	constexpr int buttonWidth = 64;
-	constexpr int buttonHeight = 20;
-	constexpr int buttonSpacing = 5;
-	constexpr int totalWidth = (buttonWidth * NUM_CATEGORY_BUTTONS) + (buttonSpacing * (NUM_CATEGORY_BUTTONS - 1));
-	int startX = (m_width - totalWidth) / 2;
-	
-	m_backButton.m_width = 100;
-	m_backButton.m_height = 20;
 
-	m_backButton.m_xPos = (m_width - m_backButton.m_width) / 2;
-	m_backButton.m_yPos = m_height - m_backButton.m_height - (28 - m_backButton.m_height) / 2;
-	
-	for (int i = 0; i < NUM_CATEGORY_BUTTONS; ++i)
-	{
-		tabButtons[i]->m_width = buttonWidth;
-		tabButtons[i]->m_height = buttonHeight;
-		tabButtons[i]->m_xPos = startX + (buttonWidth + buttonSpacing) * i;
-		tabButtons[i]->m_yPos = 4;
-	}
+	m_tabButtons.push_back(&m_gameplayButton);
+	m_tabButtons.push_back(&m_controlsButton);
+	m_tabButtons.push_back(&m_videoButton);
 
-	for (int i = 0; i < NUM_CATEGORY_BUTTONS; ++i)
+	for (size_t i = 0; i < m_tabButtons.size(); ++i)
 	{
-		_addElement(*tabButtons[i], false);
+		_addElement(*m_tabButtons[i], false);
 	}
 
 	if (!_useController())
